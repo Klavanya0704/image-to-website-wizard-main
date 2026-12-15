@@ -176,7 +176,7 @@ export function Header() {
           <Sheet open={mobileOpen} onOpenChange={setMobileOpen}>
             <SheetTrigger asChild>
               <Button variant="ghost" size="icon" className="h-11 w-11 text-slate-800">
-                <Menu className="h-6 w-6" />
+                <Menu className="h-6 w-6 text-[#102A43] dark:text-white" />
                 <span className="sr-only">Toggle menu</span>
               </Button>
             </SheetTrigger>
@@ -312,15 +312,15 @@ export function Header() {
               <motion.button
                 whileHover={{ scale: 1.02 }}
                 whileTap={{ scale: 0.98 }}
-                className="h-[46px] px-3.5 rounded-full flex items-center gap-2 text-sm font-semibold text-[#102A43] hover:text-[#1560BD] hover:bg-[#F0F6FC] transition-colors focus:outline-none cursor-pointer"
+                className="h-[46px] px-3.5 rounded-full flex items-center gap-2 text-sm font-semibold text-[#102A43] dark:text-white hover:text-[#1560BD] dark:hover:text-[#FFE0A3] hover:bg-[#F0F6FC] dark:hover:bg-white/10 transition-colors focus:outline-none cursor-pointer"
               >
-                <div className="h-8 w-8 rounded-full bg-[#E8F1FA] flex items-center justify-center shrink-0">
-                  <User className="h-4.5 w-4.5 text-[#1560BD]" />
+                <div className="h-8 w-8 rounded-full bg-[#E8F1FA] dark:bg-white/15 flex items-center justify-center shrink-0">
+                  <User className="h-4.5 w-4.5 text-[#1560BD] dark:text-[#FFE0A3]" />
                 </div>
                 <span className="hidden sm:inline">
                   {user ? `Hi, ${displayName.split(" ")[0]}` : "Login / Signup"}
                 </span>
-                <ChevronDown className="h-3.5 w-3.5 text-slate-500 hidden sm:inline" />
+                <ChevronDown className="h-3.5 w-3.5 text-[#52667A] dark:text-slate-300 hidden sm:inline" />
               </motion.button>
             </DropdownMenuTrigger>
             <DropdownMenuContent align="end" className="w-56 mt-2">
@@ -386,7 +386,7 @@ export function Header() {
           {/* Wishlist Heart Icon */}
           <Link
             to="/wishlist"
-            className="relative h-11 w-11 rounded-full flex items-center justify-center text-slate-600 hover:text-blue-600 hover:bg-slate-50 transition-colors"
+            className="relative h-11 w-11 rounded-full flex items-center justify-center text-[#102A43] dark:text-white hover:text-[#1560BD] dark:hover:text-[#FFE0A3] hover:bg-[#F0F6FC] dark:hover:bg-white/10 transition-colors"
             title="Wishlist"
           >
             <motion.div whileHover={{ scale: 1.15 }} whileTap={{ scale: 0.85 }}>
@@ -402,11 +402,11 @@ export function Header() {
           {/* Cart Icon with Bounce Micro-Interaction */}
           <Link
             to="/cart"
-            className="relative h-11 w-11 rounded-full flex items-center justify-center text-[#102A43] hover:text-[#1560BD] hover:bg-[#F0F6FC] transition-colors group"
+            className="relative h-11 w-11 rounded-full flex items-center justify-center text-[#102A43] dark:text-white hover:text-[#1560BD] dark:hover:text-[#FFE0A3] hover:bg-[#F0F6FC] dark:hover:bg-white/10 transition-colors group"
             title="Cart"
           >
             <motion.div whileHover={{ scale: 1.15 }} whileTap={{ scale: 0.85 }}>
-              <ShoppingCart className="h-5 w-5 group-hover:text-[#1560BD] transition-colors" />
+              <ShoppingCart className="h-5 w-5 group-hover:text-[#1560BD] dark:group-hover:text-[#FFE0A3] transition-colors" />
             </motion.div>
             <AnimatePresence mode="wait">
               <motion.span
@@ -427,7 +427,7 @@ export function Header() {
       {/* =========================================================================
           ROW 2 — CATEGORY NAVIGATION BAR with Interactive Hover Physics & layoutId
          ========================================================================= */}
-      <div className="border-t border-slate-100 dark:border-slate-800 bg-white dark:bg-card shadow-2xs">
+      <div className="border-t border-[#D6E2EE] dark:border-white/10 bg-white dark:bg-[#102A43] shadow-2xs">
         <div className="mx-auto flex max-w-[1440px] items-center justify-between h-[66px] px-4 sm:px-8 overflow-x-auto no-scrollbar gap-2 sm:gap-3 lg:gap-4">
           {CATEGORIES.map((cat) => {
             const isCatActive =
@@ -443,13 +443,15 @@ export function Header() {
                     transition={{ duration: 0.2, ease: "easeOut" }}
                     className={`relative z-10 flex items-center gap-2.5 px-4 py-2.5 rounded-xl cursor-pointer transition-all duration-200 ${
                       isCatActive
-                        ? "text-[#1560BD] font-black"
-                        : "text-[#102A43] hover:text-[#1560BD] font-bold"
+                        ? "text-[#1560BD] dark:text-[#FFE0A3] font-black"
+                        : "text-[#102A43] dark:text-slate-100 hover:text-[#1560BD] dark:hover:text-[#FFE0A3] font-bold"
                     }`}
                   >
                     <Home
                       className={`w-4.5 h-4.5 category-icon transition-transform duration-200 group-hover:scale-115 ${
-                        isCatActive ? "text-[#1560BD]" : "text-[#52667A] group-hover:text-[#1560BD]"
+                        isCatActive
+                          ? "text-[#1560BD] dark:text-[#FFE0A3]"
+                          : "text-[#52667A] dark:text-slate-300 group-hover:text-[#1560BD] dark:group-hover:text-[#FFE0A3]"
                       }`}
                     />
                     <span className="category-text text-[13px] sm:text-sm group-hover:translate-x-0.5 transition-transform duration-200">
@@ -462,7 +464,7 @@ export function Header() {
                     <motion.div
                       layoutId="activeCategoryHeaderPill"
                       transition={{ type: "spring", stiffness: 400, damping: 30 }}
-                      className="absolute inset-0 rounded-xl bg-[#F0F6FC] dark:bg-blue-950/70 border border-[#D6E2EE] border-b-2 border-b-[#F5A623] shadow-2xs"
+                      className="absolute inset-0 rounded-xl bg-[#F0F6FC] dark:bg-white/10 border border-[#D6E2EE] dark:border-white/20 border-b-2 border-b-[#F5A623] shadow-2xs"
                     />
                   )}
                 </Link>
@@ -483,8 +485,8 @@ export function Header() {
                   transition={{ duration: 0.2, ease: "easeOut" }}
                   className={`relative z-10 flex items-center gap-2.5 px-4 py-2.5 rounded-xl cursor-pointer transition-all duration-200 ${
                     isCatActive
-                      ? "text-[#1560BD] font-black"
-                      : "text-[#102A43] hover:text-[#1560BD] font-bold"
+                      ? "text-[#1560BD] dark:text-[#FFE0A3] font-black"
+                      : "text-[#102A43] dark:text-slate-100 hover:text-[#1560BD] dark:hover:text-[#FFE0A3] font-bold"
                   }`}
                 >
                   <div

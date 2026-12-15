@@ -128,7 +128,7 @@ function Shop() {
 
   if (isLoading) {
     return (
-      <div className="min-h-screen bg-[#F8FAFC] dark:bg-background">
+      <div className="min-h-screen bg-[#F0F6FC] dark:bg-background">
         <div className="mx-auto max-w-[1440px] px-6 py-12">
           <div className="animate-pulse space-y-4">
             <div className="h-44 bg-blue-600/20 rounded-3xl w-full"></div>
@@ -147,7 +147,7 @@ function Shop() {
       initial={{ opacity: 0, y: 15 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.35 }}
-      className="min-h-screen bg-[#F8FAFC] dark:bg-background pb-20"
+      className="min-h-screen bg-[#F0F6FC] dark:bg-background pb-20"
     >
       {/* 1. Premium Blue-Gradient All Products Hero Banner */}
       <section className="mx-auto max-w-[1440px] px-4 sm:px-6 md:px-8 pt-6">
@@ -155,11 +155,11 @@ function Shop() {
           initial={{ opacity: 0, y: 15 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.35 }}
-          className="relative overflow-hidden rounded-3xl p-8 sm:p-10 shadow-md bg-gradient-to-r from-blue-900 via-blue-800 to-indigo-900 text-white border border-blue-700/40"
+          className="relative overflow-hidden rounded-3xl p-8 sm:p-10 shadow-md bg-gradient-to-r from-[#102A43] via-[#1560BD] to-[#2F7AD4] text-white border border-[#2F7AD4]/40"
         >
           {/* Subtle Decorative Glow */}
-          <div className="absolute -right-10 -top-10 h-72 w-72 rounded-full bg-blue-500/20 blur-3xl pointer-events-none" />
-          <div className="absolute left-1/3 -bottom-10 h-48 w-48 rounded-full bg-indigo-500/20 blur-2xl pointer-events-none" />
+          <div className="absolute -right-10 -top-10 h-72 w-72 rounded-full bg-[#F5A623]/20 blur-3xl pointer-events-none" />
+          <div className="absolute left-1/3 -bottom-10 h-48 w-48 rounded-full bg-[#2F7AD4]/25 blur-2xl pointer-events-none" />
 
           <div className="relative flex flex-col md:flex-row md:items-center justify-between gap-6 z-10">
             <div className="flex items-center gap-5">
@@ -231,14 +231,14 @@ function Shop() {
             >
               <div className="sticky top-28 rounded-3xl border border-slate-200/90 dark:border-slate-800 bg-white dark:bg-card p-6 shadow-xs space-y-6">
                 <div className="flex items-center justify-between pb-4 border-b border-slate-100 dark:border-slate-800">
-                  <h3 className="text-xs font-black uppercase tracking-wider text-[#0B1736] dark:text-white flex items-center gap-1.5">
-                    <SlidersHorizontal className="h-3.5 w-3.5 text-[#1455D9]" /> FILTERS
+                  <h3 className="text-xs font-black uppercase tracking-wider text-[#102A43] dark:text-white flex items-center gap-1.5">
+                    <SlidersHorizontal className="h-3.5 w-3.5 text-[#1560BD]" /> FILTERS
                   </h3>
                   <motion.button
                     whileHover={{ scale: 1.05 }}
                     whileTap={{ scale: 0.95 }}
                     onClick={handleResetFilters}
-                    className="flex items-center gap-1 text-xs font-bold text-[#1455D9] hover:underline cursor-pointer"
+                    className="flex items-center gap-1 text-xs font-bold text-[#1560BD] hover:underline cursor-pointer"
                   >
                     <RotateCcw className="h-3 w-3" /> Reset
                   </motion.button>
@@ -247,8 +247,8 @@ function Shop() {
                 {/* Price range */}
                 <div className="space-y-2">
                   <div className="flex justify-between items-center text-xs font-bold">
-                    <span className="uppercase text-[#52627A] dark:text-slate-400">MAX PRICE</span>
-                    <span className="font-black text-[#1455D9] bg-blue-50 dark:bg-blue-950/60 px-2 py-0.5 rounded-full border border-blue-100 dark:border-blue-900">
+                    <span className="uppercase text-[#52667A] dark:text-slate-400">MAX PRICE</span>
+                    <span className="font-black text-[#1560BD] bg-blue-50 dark:bg-blue-950/60 px-2 py-0.5 rounded-full border border-blue-100 dark:border-blue-900">
                       {inr(maxPrice)}
                     </span>
                   </div>
@@ -259,7 +259,7 @@ function Shop() {
                     value={maxPrice}
                     onChange={(e) => setMaxPrice(Number(e.target.value))}
                     aria-label="Filter by maximum price"
-                    className="w-full accent-[#1455D9] cursor-pointer"
+                    className="w-full accent-[#1560BD] cursor-pointer"
                   />
                   <div className="flex justify-between text-[10px] text-slate-400 font-semibold">
                     <span>{inr(0)}</span>
@@ -271,7 +271,7 @@ function Shop() {
 
                 {/* Availability */}
                 <div className="space-y-2">
-                  <label className="text-xs font-bold uppercase tracking-wider text-[#52627A] dark:text-slate-400 block">
+                  <label className="text-xs font-bold uppercase tracking-wider text-[#52667A] dark:text-slate-400 block">
                     AVAILABILITY
                   </label>
                   <label className="flex items-center gap-2.5 cursor-pointer group">
@@ -282,9 +282,9 @@ function Shop() {
                       onChange={(e) =>
                         setSelectedAvailability(e.target.checked ? "in-stock" : "all")
                       }
-                      className="h-4 w-4 rounded border-slate-300 text-blue-600 focus:ring-blue-500 accent-[#1455D9] cursor-pointer"
+                      className="h-4 w-4 rounded border-slate-300 text-blue-600 focus:ring-blue-500 accent-[#1560BD] cursor-pointer"
                     />
-                    <span className="text-xs font-semibold text-slate-700 dark:text-slate-300 group-hover:text-[#1455D9] transition-colors select-none">
+                    <span className="text-xs font-semibold text-slate-700 dark:text-slate-300 group-hover:text-[#1560BD] transition-colors select-none">
                       In Stock Only
                     </span>
                   </label>
@@ -294,14 +294,14 @@ function Shop() {
 
                 {/* Rating */}
                 <div className="space-y-2">
-                  <label className="text-xs font-bold uppercase tracking-wider text-[#52627A] dark:text-slate-400 block">
+                  <label className="text-xs font-bold uppercase tracking-wider text-[#52667A] dark:text-slate-400 block">
                     MINIMUM RATING
                   </label>
                   <select
                     value={minRating}
                     onChange={(e) => setMinRating(Number(e.target.value))}
                     aria-label="Filter by minimum rating"
-                    className="w-full rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-card px-3 py-2 text-xs font-semibold text-[#0B1736] dark:text-white focus:border-[#1455D9] focus:outline-none cursor-pointer shadow-2xs"
+                    className="w-full rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-card px-3 py-2 text-xs font-semibold text-[#102A43] dark:text-white focus:border-[#1560BD] focus:outline-none cursor-pointer shadow-2xs"
                   >
                     <option value="0">All Ratings</option>
                     <option value="4">4★ &amp; Above</option>
@@ -327,13 +327,17 @@ function Shop() {
               {/* Header toolbar */}
               <div className="flex flex-wrap items-center justify-between gap-4 pb-4 mb-6 border-b border-slate-200 dark:border-slate-800">
                 <div className="text-sm font-semibold text-slate-600 dark:text-slate-400">
-                  Showing <span className="font-bold text-[#0B1736] dark:text-white">{sortedProducts.length}</span> products
+                  Showing{" "}
+                  <span className="font-bold text-[#102A43] dark:text-white">
+                    {sortedProducts.length}
+                  </span>{" "}
+                  products
                 </div>
 
                 <div className="flex items-center gap-3">
                   <button
                     onClick={() => setMobileFiltersOpen(true)}
-                    className="flex lg:hidden items-center gap-1.5 rounded-xl border border-slate-200 bg-white px-3.5 py-2 text-xs font-bold text-[#0B1736] shadow-2xs cursor-pointer"
+                    className="flex lg:hidden items-center gap-1.5 rounded-xl border border-slate-200 bg-white px-3.5 py-2 text-xs font-bold text-[#102A43] shadow-2xs cursor-pointer"
                   >
                     <SlidersHorizontal className="h-3.5 w-3.5" /> Filters
                   </button>
@@ -346,7 +350,7 @@ function Shop() {
                       id="shop-sort"
                       value={sortBy}
                       onChange={(e) => setSortBy(e.target.value)}
-                      className="rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-card px-3.5 py-2 text-xs font-bold text-slate-800 dark:text-slate-200 focus:border-[#1455D9] focus:outline-none cursor-pointer shadow-2xs"
+                      className="rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-card px-3.5 py-2 text-xs font-bold text-slate-800 dark:text-slate-200 focus:border-[#1560BD] focus:outline-none cursor-pointer shadow-2xs"
                     >
                       <option value="featured">Featured First</option>
                       <option value="price-asc">Price: Low to High</option>
@@ -412,7 +416,7 @@ function Shop() {
                 <div className="space-y-2">
                   <div className="flex justify-between text-xs font-semibold">
                     <span className="text-muted-foreground">Max Price:</span>
-                    <span className="font-bold text-[#1455D9]">{inr(maxPrice)}</span>
+                    <span className="font-bold text-[#1560BD]">{inr(maxPrice)}</span>
                   </div>
                   <input
                     type="range"
@@ -420,7 +424,7 @@ function Shop() {
                     max={maxPriceLimit}
                     value={maxPrice}
                     onChange={(e) => setMaxPrice(Number(e.target.value))}
-                    className="w-full accent-[#1455D9]"
+                    className="w-full accent-[#1560BD]"
                   />
                 </div>
 
@@ -434,8 +438,10 @@ function Shop() {
                       type="checkbox"
                       id="in-stock-shop-mobile"
                       checked={selectedAvailability === "in-stock"}
-                      onChange={(e) => setSelectedAvailability(e.target.checked ? "in-stock" : "all")}
-                      className="h-4 w-4 rounded border-border text-primary focus:ring-primary accent-[#1455D9] cursor-pointer"
+                      onChange={(e) =>
+                        setSelectedAvailability(e.target.checked ? "in-stock" : "all")
+                      }
+                      className="h-4 w-4 rounded border-border text-primary focus:ring-primary accent-[#1560BD] cursor-pointer"
                     />
                     <label
                       htmlFor="in-stock-shop-mobile"
@@ -478,7 +484,7 @@ function Shop() {
                 </Button>
                 <Button
                   onClick={() => setMobileFiltersOpen(false)}
-                  className="flex-1 bg-[#1455D9] hover:bg-[#0F44B2] text-white font-bold text-xs py-2.5 cursor-pointer rounded-xl"
+                  className="flex-1 bg-[#1560BD] hover:bg-[#0F4C9A] text-white font-bold text-xs py-2.5 cursor-pointer rounded-xl"
                 >
                   Apply
                 </Button>

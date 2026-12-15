@@ -52,7 +52,7 @@ const CATEGORIES = [
     to: "/category/$slug",
     params: { slug: "3d-printing" },
     icon: Icon3DPrinter,
-    bgClass: "bg-blue-50 text-blue-600",
+    bgClass: "bg-[#E8F1FA] text-[#1560BD]",
   },
   {
     id: "laser-cutting",
@@ -60,7 +60,7 @@ const CATEGORIES = [
     to: "/category/$slug",
     params: { slug: "laser-cutting" },
     icon: IconLaserCutter,
-    bgClass: "bg-red-50 text-red-600",
+    bgClass: "bg-[#FFF4DC] text-[#D98A10]",
   },
   {
     id: "cnc-machining",
@@ -68,7 +68,7 @@ const CATEGORIES = [
     to: "/category/$slug",
     params: { slug: "cnc-machining" },
     icon: IconCncMilling,
-    bgClass: "bg-cyan-50 text-cyan-600",
+    bgClass: "bg-[#E8F1FA] text-[#0F4C9A]",
   },
   {
     id: "electronics",
@@ -76,7 +76,7 @@ const CATEGORIES = [
     to: "/category/$slug",
     params: { slug: "electronics" },
     icon: IconElectronics,
-    bgClass: "bg-emerald-50 text-emerald-600",
+    bgClass: "bg-[#E8F1FA] text-[#1560BD]",
   },
   {
     id: "drones-parts",
@@ -84,7 +84,7 @@ const CATEGORIES = [
     to: "/category/$slug",
     params: { slug: "drones-parts" },
     icon: IconDrone,
-    bgClass: "bg-purple-50 text-purple-600",
+    bgClass: "bg-[#E8F1FA] text-[#2F7AD4]",
   },
   {
     id: "acrylic-products",
@@ -92,7 +92,7 @@ const CATEGORIES = [
     to: "/category/$slug",
     params: { slug: "acrylic-products" },
     icon: IconAcrylic,
-    bgClass: "bg-indigo-50 text-indigo-600",
+    bgClass: "bg-[#F0F6FC] text-[#102A43]",
   },
   {
     id: "diy-kits",
@@ -100,7 +100,7 @@ const CATEGORIES = [
     to: "/category/$slug",
     params: { slug: "diy-kits" },
     icon: IconDiyKit,
-    bgClass: "bg-amber-50 text-amber-600",
+    bgClass: "bg-[#FFF4DC] text-[#D98A10]",
   },
 ];
 
@@ -144,7 +144,29 @@ export function Header() {
   };
 
   return (
-    <header className="sticky top-0 z-40 w-full bg-white/95 dark:bg-card/95 backdrop-blur-md border-b border-slate-200/80 dark:border-border shadow-xs transition-colors">
+    <header className="sticky top-0 z-40 w-full bg-white/95 dark:bg-card/95 backdrop-blur-md border-b border-[#D6E2EE] dark:border-border shadow-xs transition-colors">
+      {/* Top Royal Blue Announcement Bar */}
+      <div className="w-full bg-gradient-to-r from-[#0F4C9A] via-[#1560BD] to-[#2F7AD4] text-white">
+        <div className="mx-auto flex max-w-[1440px] items-center justify-between px-4 sm:px-6 lg:px-10 h-9 text-[11px] sm:text-xs font-medium">
+          <div className="flex items-center gap-2 truncate">
+            <Sparkles className="h-3.5 w-3.5 text-[#F5A623] shrink-0" />
+            <span className="truncate">
+              Welcome to AICTE IDEA Lab —{" "}
+              <span className="font-bold text-[#FFE0A3]">Innovation Meets Creation</span>
+            </span>
+          </div>
+          <div className="hidden sm:flex items-center gap-3 shrink-0 font-semibold text-white/90">
+            <Link to="/track-order" className="hover:text-[#FFE0A3] transition-colors">
+              Track Order
+            </Link>
+            <span className="text-white/40">|</span>
+            <Link to="/contact" className="hover:text-[#FFE0A3] transition-colors">
+              Support
+            </Link>
+          </div>
+        </div>
+      </div>
+
       {/* =========================================================================
           ROW 1 — TOP PRIMARY MAIN HEADER ROW (~86px Height)
          ========================================================================= */}
@@ -175,11 +197,11 @@ export function Header() {
                   onClick={() => setMobileOpen(false)}
                   className={`flex-1 flex items-center justify-center gap-2 py-2.5 rounded-full text-xs font-semibold ${
                     isStoreActive
-                      ? "border border-slate-200 bg-white text-slate-800 shadow-xs"
-                      : "bg-transparent text-slate-500"
+                      ? "border border-[#D6E2EE] bg-white text-[#102A43] shadow-xs"
+                      : "bg-transparent text-[#52667A]"
                   }`}
                 >
-                  <Store className="h-4 w-4 text-blue-600" />
+                  <Store className="h-4 w-4 text-[#1560BD]" />
                   <span>Store</span>
                 </Link>
 
@@ -188,8 +210,8 @@ export function Header() {
                   onClick={() => setMobileOpen(false)}
                   className={`flex-1 flex items-center justify-center gap-2 py-2.5 rounded-full text-xs font-semibold ${
                     isMakerspaceActive
-                      ? "bg-blue-600 text-white shadow-sm"
-                      : "bg-transparent text-slate-500"
+                      ? "bg-[#1560BD] text-white shadow-sm"
+                      : "bg-transparent text-[#52667A]"
                   }`}
                 >
                   <Sparkles className="h-4 w-4" />
@@ -204,8 +226,8 @@ export function Header() {
                     key={link.name}
                     to={link.to}
                     onClick={() => setMobileOpen(false)}
-                    className="block py-2.5 px-3 text-sm font-semibold rounded-lg text-slate-600 hover:text-blue-600 hover:bg-blue-50 transition-all"
-                    activeProps={{ className: "text-blue-600 bg-blue-50 font-bold" }}
+                    className="block py-2.5 px-3 text-sm font-semibold rounded-lg text-[#52667A] hover:text-[#1560BD] hover:bg-[#F0F6FC] transition-all"
+                    activeProps={{ className: "text-[#1560BD] bg-[#E8F1FA] font-bold" }}
                   >
                     {link.name}
                   </Link>
@@ -226,11 +248,11 @@ export function Header() {
             <motion.div whileHover={{ y: -2, scale: 1.02 }} whileTap={{ scale: 0.98 }}>
               <Link
                 to="/"
-                className={`h-[46px] border border-slate-200 bg-white text-slate-800 px-5 rounded-full font-semibold flex items-center gap-2 hover:bg-slate-50 hover:border-slate-300 transition-all text-sm cursor-pointer shadow-2xs ${
-                  isStoreActive ? "ring-2 ring-blue-500/20 border-slate-300 font-bold" : ""
+                className={`h-[46px] border border-[#D6E2EE] bg-white text-[#102A43] px-5 rounded-full font-semibold flex items-center gap-2 hover:bg-[#F0F6FC] hover:border-[#1560BD]/40 transition-all text-sm cursor-pointer shadow-2xs ${
+                  isStoreActive ? "ring-2 ring-[#F5A623]/30 border-[#1560BD]/40 font-bold" : ""
                 }`}
               >
-                <Store className="h-4.5 w-4.5 text-blue-600" />
+                <Store className="h-4.5 w-4.5 text-[#1560BD]" />
                 <span>Store</span>
               </Link>
             </motion.div>
@@ -238,9 +260,9 @@ export function Header() {
             <motion.div whileHover={{ y: -2, scale: 1.02 }} whileTap={{ scale: 0.98 }}>
               <Link
                 to="/makerspace"
-                className="h-[46px] bg-blue-600 hover:bg-blue-700 text-white px-5 rounded-full font-semibold flex items-center gap-2 shadow-xs hover:shadow transition-all text-sm cursor-pointer"
+                className="h-[46px] bg-[#1560BD] hover:bg-[#0F4C9A] text-white px-5 rounded-full font-semibold flex items-center gap-2 shadow-xs hover:shadow transition-all text-sm cursor-pointer"
               >
-                <Sparkles className="h-4.5 w-4.5 text-white" />
+                <Sparkles className="h-4.5 w-4.5 text-[#F5A623]" />
                 <span>Makerspace</span>
               </Link>
             </motion.div>
@@ -262,10 +284,10 @@ export function Header() {
               onFocus={() => setSearchFocused(true)}
               onBlur={() => setSearchFocused(false)}
               onChange={(e) => setSearchTerm(e.target.value)}
-              className={`w-full h-[52px] rounded-full pl-6 pr-14 text-sm font-medium text-slate-800 placeholder:text-slate-400 outline-none transition-all duration-300 shadow-2xs ${
+              className={`w-full h-[52px] rounded-full pl-6 pr-14 text-sm font-medium text-[#102A43] placeholder:text-[#52667A]/70 outline-none transition-all duration-300 shadow-2xs ${
                 searchFocused
-                  ? "bg-white border-2 border-blue-600 shadow-lg shadow-blue-500/10 ring-4 ring-blue-500/15"
-                  : "bg-slate-50/90 border border-slate-200 hover:border-slate-300"
+                  ? "bg-white border-2 border-[#1560BD] shadow-lg shadow-[#1560BD]/10 ring-4 ring-[#1560BD]/15"
+                  : "bg-[#F0F6FC]/90 border border-[#D6E2EE] hover:border-[#2F7AD4]/50"
               }`}
             />
             <motion.button
@@ -273,9 +295,11 @@ export function Header() {
               whileTap={{ scale: 0.92 }}
               whileHover={{ scale: 1.08 }}
               aria-label="Search"
-              className="h-10 w-10 bg-blue-600 hover:bg-blue-700 rounded-full text-white absolute right-1.5 top-1/2 -translate-y-1/2 transition-colors cursor-pointer flex items-center justify-center shadow-xs"
+              className="h-10 w-10 bg-[#F5A623] hover:bg-[#D98A10] rounded-full text-white absolute right-1.5 top-1/2 -translate-y-1/2 transition-colors cursor-pointer flex items-center justify-center shadow-sm"
             >
-              <Search className={`h-4.5 w-4.5 transition-transform duration-200 ${searchFocused ? "scale-110" : ""}`} />
+              <Search
+                className={`h-4.5 w-4.5 transition-transform duration-200 ${searchFocused ? "scale-110" : ""}`}
+              />
             </motion.button>
           </div>
         </form>
@@ -288,10 +312,10 @@ export function Header() {
               <motion.button
                 whileHover={{ scale: 1.02 }}
                 whileTap={{ scale: 0.98 }}
-                className="h-[46px] px-3.5 rounded-full flex items-center gap-2 text-sm font-semibold text-slate-800 hover:text-blue-600 hover:bg-slate-50 transition-colors focus:outline-none cursor-pointer"
+                className="h-[46px] px-3.5 rounded-full flex items-center gap-2 text-sm font-semibold text-[#102A43] hover:text-[#1560BD] hover:bg-[#F0F6FC] transition-colors focus:outline-none cursor-pointer"
               >
-                <div className="h-8 w-8 rounded-full bg-slate-100 flex items-center justify-center shrink-0">
-                  <User className="h-4.5 w-4.5 text-slate-700" />
+                <div className="h-8 w-8 rounded-full bg-[#E8F1FA] flex items-center justify-center shrink-0">
+                  <User className="h-4.5 w-4.5 text-[#1560BD]" />
                 </div>
                 <span className="hidden sm:inline">
                   {user ? `Hi, ${displayName.split(" ")[0]}` : "Login / Signup"}
@@ -369,7 +393,7 @@ export function Header() {
               <Heart className="h-5 w-5" />
             </motion.div>
             {wishlistCount > 0 && (
-              <span className="absolute top-1 right-1 flex h-4 min-w-[16px] px-1 items-center justify-center rounded-full bg-red-500 text-[10px] font-bold text-white shadow-xs">
+              <span className="absolute top-1 right-1 flex h-4 min-w-[16px] px-1 items-center justify-center rounded-full bg-[#F5A623] text-[10px] font-bold text-[#102A43] shadow-xs">
                 {wishlistCount}
               </span>
             )}
@@ -378,11 +402,11 @@ export function Header() {
           {/* Cart Icon with Bounce Micro-Interaction */}
           <Link
             to="/cart"
-            className="relative h-11 w-11 rounded-full flex items-center justify-center text-slate-600 hover:text-blue-600 hover:bg-slate-50 transition-colors group"
+            className="relative h-11 w-11 rounded-full flex items-center justify-center text-[#102A43] hover:text-[#1560BD] hover:bg-[#F0F6FC] transition-colors group"
             title="Cart"
           >
             <motion.div whileHover={{ scale: 1.15 }} whileTap={{ scale: 0.85 }}>
-              <ShoppingCart className="h-5 w-5 group-hover:text-blue-600 transition-colors" />
+              <ShoppingCart className="h-5 w-5 group-hover:text-[#1560BD] transition-colors" />
             </motion.div>
             <AnimatePresence mode="wait">
               <motion.span
@@ -391,7 +415,7 @@ export function Header() {
                 animate={{ scale: 1, opacity: 1 }}
                 exit={{ scale: 0.4, opacity: 0 }}
                 transition={{ type: "spring", stiffness: 600, damping: 20 }}
-                className="absolute top-1 right-1 flex h-5 min-w-[20px] px-1 items-center justify-center rounded-full bg-blue-600 text-[11px] font-bold text-white shadow-xs"
+                className="absolute top-1 right-1 flex h-5 min-w-[20px] px-1 items-center justify-center rounded-full bg-[#F5A623] text-[11px] font-extrabold text-[#102A43] shadow-xs"
               >
                 {cartCount > 0 ? cartCount : 0}
               </motion.span>
@@ -413,23 +437,19 @@ export function Header() {
 
             if (cat.isHome) {
               return (
-                <Link
-                  key={cat.id}
-                  to="/"
-                  className="relative group shrink-0 py-1"
-                >
+                <Link key={cat.id} to="/" className="relative group shrink-0 py-1">
                   <motion.div
                     whileHover={{ y: -3 }}
                     transition={{ duration: 0.2, ease: "easeOut" }}
                     className={`relative z-10 flex items-center gap-2.5 px-4 py-2.5 rounded-xl cursor-pointer transition-all duration-200 ${
                       isCatActive
-                        ? "text-[#1455D9] font-black"
-                        : "text-slate-700 hover:text-[#1455D9] font-bold"
+                        ? "text-[#1560BD] font-black"
+                        : "text-[#102A43] hover:text-[#1560BD] font-bold"
                     }`}
                   >
                     <Home
                       className={`w-4.5 h-4.5 category-icon transition-transform duration-200 group-hover:scale-115 ${
-                        isCatActive ? "text-[#1455D9]" : "text-slate-600 group-hover:text-[#1455D9]"
+                        isCatActive ? "text-[#1560BD]" : "text-[#52667A] group-hover:text-[#1560BD]"
                       }`}
                     />
                     <span className="category-text text-[13px] sm:text-sm group-hover:translate-x-0.5 transition-transform duration-200">
@@ -437,12 +457,12 @@ export function Header() {
                     </span>
                   </motion.div>
 
-                  {/* Animated Background Pill Indicator */}
+                  {/* Animated Background Pill + Gold Underline Indicator */}
                   {isCatActive && (
                     <motion.div
                       layoutId="activeCategoryHeaderPill"
                       transition={{ type: "spring", stiffness: 400, damping: 30 }}
-                      className="absolute inset-0 rounded-xl bg-blue-50 dark:bg-blue-950/70 border border-blue-200 dark:border-blue-800 shadow-2xs"
+                      className="absolute inset-0 rounded-xl bg-[#F0F6FC] dark:bg-blue-950/70 border border-[#D6E2EE] border-b-2 border-b-[#F5A623] shadow-2xs"
                     />
                   )}
                 </Link>
@@ -463,8 +483,8 @@ export function Header() {
                   transition={{ duration: 0.2, ease: "easeOut" }}
                   className={`relative z-10 flex items-center gap-2.5 px-4 py-2.5 rounded-xl cursor-pointer transition-all duration-200 ${
                     isCatActive
-                      ? "text-[#1455D9] font-black"
-                      : "text-slate-700 hover:text-[#1455D9] font-bold"
+                      ? "text-[#1560BD] font-black"
+                      : "text-[#102A43] hover:text-[#1560BD] font-bold"
                   }`}
                 >
                   <div
@@ -477,12 +497,12 @@ export function Header() {
                   </span>
                 </motion.div>
 
-                {/* Animated Background Pill Indicator */}
+                {/* Animated Background Pill + Gold Underline Indicator */}
                 {isCatActive && (
                   <motion.div
                     layoutId="activeCategoryHeaderPill"
                     transition={{ type: "spring", stiffness: 400, damping: 30 }}
-                    className="absolute inset-0 rounded-xl bg-blue-50 dark:bg-blue-950/70 border border-blue-200 dark:border-blue-800 shadow-2xs"
+                    className="absolute inset-0 rounded-xl bg-[#F0F6FC] dark:bg-blue-950/70 border border-[#D6E2EE] border-b-2 border-b-[#F5A623] shadow-2xs"
                   />
                 )}
               </Link>

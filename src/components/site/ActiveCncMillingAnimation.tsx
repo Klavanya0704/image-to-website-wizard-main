@@ -448,7 +448,7 @@ export function ActiveCncMillingAnimation({ className = "" }: { className?: stri
 
         // Contact Cutting Point Radiant Highlight
         ctx.save();
-        ctx.shadowColor = "#F59E0B";
+        ctx.shadowColor = "#F5A623";
         ctx.shadowBlur = 14;
         ctx.fillStyle = "#FFFFFF";
         ctx.beginPath();
@@ -498,7 +498,7 @@ export function ActiveCncMillingAnimation({ className = "" }: { className?: stri
         ctx.rotate(cp.rotation);
 
         if (cp.isSpark) {
-          ctx.fillStyle = "#F59E0B";
+          ctx.fillStyle = "#F5A623";
           ctx.shadowColor = "#F97316";
           ctx.shadowBlur = 8;
           ctx.globalAlpha = alpha;

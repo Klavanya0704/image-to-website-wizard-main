@@ -276,7 +276,7 @@ export function ActivePcbCurrentAnimation({ className = "" }: { className?: stri
 
         // Via Pad Rings along endpoints
         for (const pt of tr.points) {
-          ctx.fillStyle = "#F59E0B"; // Gold ENIG via
+          ctx.fillStyle = "#F5A623"; // Gold ENIG via
           ctx.beginPath();
           ctx.arc(pt.x, pt.y, 2.8, 0, Math.PI * 2);
           ctx.fill();
@@ -492,7 +492,7 @@ export function ActivePcbCurrentAnimation({ className = "" }: { className?: stri
       ctx.restore();
 
       // Pin 1 Indicator
-      ctx.fillStyle = "#F59E0B";
+      ctx.fillStyle = "#F5A623";
       ctx.beginPath();
       ctx.arc(procLeft + 8, procTop + 8, 2.5, 0, Math.PI * 2);
       ctx.fill();
@@ -522,7 +522,7 @@ export function ActivePcbCurrentAnimation({ className = "" }: { className?: stri
 
       drawLed(W - 40, 35, "#10B981", 1.2); // Green Power LED
       drawLed(W - 40, 50, "#00E5FF", 2.0); // Cyan Data LED
-      drawLed(W - 40, 65, "#F59E0B", 1.6); // Amber Activity LED
+      drawLed(W - 40, 65, "#F5A623", 1.6); // Amber Activity LED
       drawLed(40, 35, "#10B981", 1.0); // Left Power LED
 
       animationFrameId = requestAnimationFrame(render);

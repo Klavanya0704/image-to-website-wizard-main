@@ -37,56 +37,56 @@ const CATEGORY_CONFIGS: Record<string, CategoryConfig> = {
     showcaseImage: hero3dPrinterImg,
     imageAlt: "AICTE IDEA Lab 3D Printer Setup",
     countLabel: "Active Models",
-    accentGlow: "bg-purple-500/25",
-    backlight: "from-purple-500/35 via-cyan-500/25 to-blue-500/35",
+    accentGlow: "bg-[#2F7AD4]/25",
+    backlight: "from-[#1560BD]/35 via-[#2F7AD4]/25 to-[#F5A623]/30",
   },
   "laser-cutting": {
     supportingText: "From intricate engravings to precision-cut prototypes.",
     showcaseImage: heroLaserCutterImg,
     imageAlt: "AICTE IDEA Lab CO2 Laser Cutter",
     countLabel: "Active Designs",
-    accentGlow: "bg-amber-400/25",
-    backlight: "from-amber-500/35 via-cyan-500/25 to-blue-500/35",
+    accentGlow: "bg-[#F5A623]/25",
+    backlight: "from-[#F5A623]/35 via-[#2F7AD4]/25 to-[#1560BD]/35",
   },
   "cnc-machining": {
     supportingText: "Engineered for precision fabrication and rapid creation.",
     showcaseImage: heroCncMachiningImg,
     imageAlt: "AICTE IDEA Lab CNC Milling Center",
     countLabel: "Milled Parts",
-    accentGlow: "bg-sky-400/25",
-    backlight: "from-slate-400/35 via-cyan-500/25 to-blue-500/35",
+    accentGlow: "bg-[#2F7AD4]/25",
+    backlight: "from-[#102A43]/35 via-[#2F7AD4]/25 to-[#1560BD]/35",
   },
   electronics: {
     supportingText: "Build connected ideas from circuit to prototype.",
     showcaseImage: heroElectronicsImg,
     imageAlt: "AICTE IDEA Lab Electronics Prototyping Workbench",
     countLabel: "Circuit Modules",
-    accentGlow: "bg-emerald-400/25",
-    backlight: "from-emerald-500/35 via-cyan-500/25 to-blue-500/35",
+    accentGlow: "bg-[#F5A623]/20",
+    backlight: "from-[#1560BD]/35 via-[#F5A623]/25 to-[#2F7AD4]/35",
   },
   "drones-parts": {
     supportingText: "Build, customize and take your ideas to the sky.",
     showcaseImage: heroDronesImg,
     imageAlt: "AICTE IDEA Lab FPV Racing Drone Workshop",
     countLabel: "Flight Hardware",
-    accentGlow: "bg-violet-500/25",
-    backlight: "from-violet-500/35 via-cyan-500/25 to-blue-500/35",
+    accentGlow: "bg-[#2F7AD4]/25",
+    backlight: "from-[#0F4C9A]/35 via-[#2F7AD4]/25 to-[#F5A623]/25",
   },
   "acrylic-products": {
     supportingText: "Transparent design with precision-crafted detail.",
     showcaseImage: heroAcrylicImg,
     imageAlt: "AICTE IDEA Lab Optical Acrylic Showcase",
     countLabel: "Custom Designs",
-    accentGlow: "bg-teal-400/25",
-    backlight: "from-teal-500/35 via-purple-500/25 to-blue-500/35",
+    accentGlow: "bg-[#2F7AD4]/25",
+    backlight: "from-[#2F7AD4]/35 via-[#1560BD]/25 to-[#F5A623]/25",
   },
   "diy-kits": {
     supportingText: "Learn by building, experimenting and creating.",
     showcaseImage: heroDiyKitsImg,
     imageAlt: "AICTE IDEA Lab Hands-on STEM Robotics DIY Kit",
     countLabel: "Maker Kits",
-    accentGlow: "bg-orange-500/25",
-    backlight: "from-orange-500/35 via-amber-400/25 to-emerald-500/35",
+    accentGlow: "bg-[#F5A623]/25",
+    backlight: "from-[#F5A623]/35 via-[#2F7AD4]/25 to-[#1560BD]/35",
   },
 };
 
@@ -113,7 +113,7 @@ export function CategoryHero({ slug, category, productCount }: CategoryHeroProps
     imageAlt: `${category.name} Showcase`,
     countLabel: "Catalog Products",
     accentGlow: "bg-blue-500/25",
-    backlight: "from-blue-500/35 via-cyan-500/25 to-indigo-500/35",
+    backlight: "from-[#1560BD]/35 via-[#2F7AD4]/25 to-[#F5A623]/30",
   };
 
   return (
@@ -121,7 +121,7 @@ export function CategoryHero({ slug, category, productCount }: CategoryHeroProps
       ref={bannerRef}
       onMouseMove={handleMouseMove}
       onMouseLeave={handleMouseLeave}
-      className="relative overflow-hidden rounded-[22px] sm:rounded-[24px] bg-gradient-to-r from-[#03091e] via-[#071b4d] to-[#0d348a] text-white p-5 sm:p-7 lg:px-10 lg:py-7 mb-7 sm:mb-8 shadow-[0_10px_35px_rgba(7,27,77,0.35),0_0_20px_rgba(20,85,217,0.15)] border border-blue-500/30 cursor-default min-h-[220px] lg:h-[250px] flex items-center isolate"
+      className="relative overflow-hidden rounded-[22px] sm:rounded-[24px] bg-gradient-to-r from-[#102A43] via-[#1560BD] to-[#2F7AD4] text-white p-5 sm:p-7 lg:px-10 lg:py-7 mb-7 sm:mb-8 shadow-[0_10px_35px_rgba(16,42,67,0.28)] border border-[#2F7AD4]/40 cursor-default min-h-[220px] lg:h-[250px] flex items-center isolate"
     >
       {/* Background Maker Dot Matrix & Ambient Glows */}
       <div className="absolute inset-0 opacity-20 bg-[radial-gradient(#38bdf8_1px,transparent_1px)] [background-size:16px_16px] pointer-events-none" />
@@ -178,7 +178,9 @@ export function CategoryHero({ slug, category, productCount }: CategoryHeroProps
               <Sparkles className="h-3 w-3 text-amber-300 animate-pulse" />
               <span>✦ {category.badge}</span>
             </span>
-            <span className="text-[11px] sm:text-xs text-blue-200/80 font-bold">• AICTE IDEA LAB</span>
+            <span className="text-[11px] sm:text-xs text-blue-200/80 font-bold">
+              • AICTE IDEA LAB
+            </span>
           </motion.div>
 
           {/* Heading */}

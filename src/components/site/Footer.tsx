@@ -3,13 +3,13 @@ import { Facebook, Instagram, Linkedin, Youtube } from "lucide-react";
 
 export function Footer() {
   return (
-    <footer className="bg-[#0B1736] text-white border-t border-[#1E325C]">
+    <footer className="bg-[#102A43] text-white border-t border-[#1D3E60]">
       {/* Main Footer Links */}
       <div className="mx-auto max-w-[1400px] grid gap-8 px-6 py-12 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-5">
         {/* Col 1: Brand Info */}
         <div className="space-y-4">
           <p className="text-lg font-black tracking-tight text-white">ACTE IDEA LAB</p>
-          <p className="text-xs text-[#00AEEF] font-bold tracking-wider uppercase">
+          <p className="text-xs text-[#F5A623] font-bold tracking-wider uppercase">
             Innovate. Create. Inspire.
           </p>
           <p className="text-xs opacity-70 leading-relaxed max-w-xs">
@@ -59,7 +59,7 @@ export function Footer() {
 
         {/* Col 2: Quick Links */}
         <div>
-          <p className="text-sm font-semibold tracking-wide uppercase text-primary mb-4">
+          <p className="text-sm font-semibold tracking-wide uppercase text-[#F5A623] mb-4">
             Quick Links
           </p>
           <ul className="space-y-2.5 text-xs opacity-75">
@@ -98,7 +98,7 @@ export function Footer() {
 
         {/* Col 3: Categories */}
         <div>
-          <p className="text-sm font-semibold tracking-wide uppercase text-primary mb-4">
+          <p className="text-sm font-semibold tracking-wide uppercase text-[#F5A623] mb-4">
             Categories
           </p>
           <ul className="space-y-2.5 text-xs opacity-75">
@@ -170,7 +170,9 @@ export function Footer() {
 
         {/* Col 4: Support */}
         <div>
-          <p className="text-sm font-semibold tracking-wide uppercase text-primary mb-4">Support</p>
+          <p className="text-sm font-semibold tracking-wide uppercase text-[#F5A623] mb-4">
+            Support
+          </p>
           <ul className="space-y-2.5 text-xs opacity-75">
             <li>
               <Link to="/account" className="hover:text-primary transition-colors">
@@ -207,7 +209,7 @@ export function Footer() {
 
         {/* Col 5: Legal */}
         <div>
-          <p className="text-sm font-semibold tracking-wide uppercase text-primary mb-4">Legal</p>
+          <p className="text-sm font-semibold tracking-wide uppercase text-[#F5A623] mb-4">Legal</p>
           <ul className="space-y-2.5 text-xs opacity-75">
             <li>
               <Link to="/privacy-policy" className="hover:text-primary transition-colors">

@@ -143,7 +143,7 @@ function CategoryDetail() {
 
   if (isLoading) {
     return (
-      <div className="min-h-screen bg-[#F8FAFC] dark:bg-background">
+      <div className="min-h-screen bg-[#F0F6FC] dark:bg-background">
         <div className="mx-auto max-w-[1440px] px-6 sm:px-8 py-8">
           <div className="animate-pulse space-y-4 mb-8">
             <div className="h-8 w-48 bg-muted rounded"></div>
@@ -157,7 +157,7 @@ function CategoryDetail() {
 
   if (error) {
     return (
-      <div className="min-h-screen bg-[#F8FAFC] dark:bg-background">
+      <div className="min-h-screen bg-[#F0F6FC] dark:bg-background">
         <div className="mx-auto max-w-[1440px] px-6 sm:px-8 py-12">
           <ErrorState
             message="There was an error loading the product catalog. Please try again."
@@ -236,7 +236,7 @@ function CategoryDetail() {
       animate={{ opacity: 1, y: 0 }}
       exit={{ opacity: 0, y: -10 }}
       transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
-      className="min-h-screen bg-[#F8FAFC] dark:bg-background pb-16"
+      className="min-h-screen bg-[#F0F6FC] dark:bg-background pb-16"
     >
       <div className="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-8 pt-5 sm:pt-6 pb-4">
         {/* Rich Animated Category Hero Banner */}
@@ -250,7 +250,7 @@ function CategoryDetail() {
         <div className="mb-6 flex flex-wrap items-center justify-between gap-4 pb-4 border-b border-slate-200 dark:border-slate-800">
           <div className="flex items-center gap-2 text-sm font-semibold text-slate-600 dark:text-slate-400">
             <span>Showing</span>
-            <span className="font-bold text-[#0B1736] dark:text-white">{sortedProducts.length}</span>
+            <span className="font-bold text-[#102A43] dark:text-white">{sortedProducts.length}</span>
             <span>of {categoryProducts.length} products</span>
           </div>
 
@@ -262,7 +262,7 @@ function CategoryDetail() {
               id="sort-select"
               value={sortBy}
               onChange={(e) => setSortBy(e.target.value)}
-              className="rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-card px-3.5 py-2 text-xs font-bold text-slate-800 dark:text-slate-200 focus:border-[#1455D9] hover:border-blue-400 focus:outline-none cursor-pointer shadow-2xs transition-colors"
+              className="rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-card px-3.5 py-2 text-xs font-bold text-slate-800 dark:text-slate-200 focus:border-[#1560BD] hover:border-blue-400 focus:outline-none cursor-pointer shadow-2xs transition-colors"
             >
               <option value="featured">Featured First</option>
               <option value="price-asc">Price: Low to High</option>
@@ -291,14 +291,14 @@ function CategoryDetail() {
               className="hidden lg:block w-[280px] shrink-0 sticky top-32 rounded-3xl border border-slate-200/90 dark:border-slate-800 bg-white dark:bg-card p-5 shadow-xs"
             >
               <div className="flex items-center justify-between pb-3 border-b border-slate-100 dark:border-slate-800 mb-5">
-                <span className="text-xs font-bold uppercase tracking-wider text-[#0B1736] dark:text-white flex items-center gap-1.5">
-                  <SlidersHorizontal className="h-3.5 w-3.5 text-[#1455D9]" /> Filters
+                <span className="text-xs font-bold uppercase tracking-wider text-[#102A43] dark:text-white flex items-center gap-1.5">
+                  <SlidersHorizontal className="h-3.5 w-3.5 text-[#1560BD]" /> Filters
                 </span>
                 <motion.button
                   whileHover={{ y: -2, scale: 1.05 }}
                   whileTap={{ scale: 0.95 }}
                   onClick={handleResetFilters}
-                  className="text-[11px] font-bold text-[#1455D9] hover:underline cursor-pointer flex items-center gap-1"
+                  className="text-[11px] font-bold text-[#1560BD] hover:underline cursor-pointer flex items-center gap-1"
                 >
                   <RotateCcw className="h-3 w-3" /> Reset
                 </motion.button>
@@ -307,7 +307,7 @@ function CategoryDetail() {
               <div className="space-y-5">
                 {/* Search */}
                 <div>
-                  <label className="text-[11px] font-bold uppercase tracking-wider text-[#52627A] dark:text-slate-400 block mb-2">
+                  <label className="text-[11px] font-bold uppercase tracking-wider text-[#52667A] dark:text-slate-400 block mb-2">
                     Search in {category.name}
                   </label>
                   <div className="relative">
@@ -317,7 +317,7 @@ function CategoryDetail() {
                       placeholder="Filter title or spec..."
                       value={searchTerm}
                       onChange={(e) => setSearchTerm(e.target.value)}
-                      className="w-full rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50/70 dark:bg-card pl-8.5 pr-3 py-2 text-xs font-medium text-slate-800 dark:text-slate-200 placeholder:text-slate-400 focus:border-[#1455D9] hover:border-slate-300 focus:bg-white focus:outline-none transition-all"
+                      className="w-full rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50/70 dark:bg-card pl-8.5 pr-3 py-2 text-xs font-medium text-slate-800 dark:text-slate-200 placeholder:text-slate-400 focus:border-[#1560BD] hover:border-slate-300 focus:bg-white focus:outline-none transition-all"
                     />
                   </div>
                 </div>
@@ -327,10 +327,10 @@ function CategoryDetail() {
                 {/* Price Range Slider */}
                 <div>
                   <div className="flex items-center justify-between mb-2">
-                    <label className="text-[11px] font-bold uppercase tracking-wider text-[#52627A] dark:text-slate-400">
+                    <label className="text-[11px] font-bold uppercase tracking-wider text-[#52667A] dark:text-slate-400">
                       Max Price
                     </label>
-                    <span className="text-xs font-black text-[#1455D9] bg-blue-50 dark:bg-blue-950/60 px-2 py-0.5 rounded-full border border-blue-100 dark:border-blue-900">
+                    <span className="text-xs font-black text-[#1560BD] bg-blue-50 dark:bg-blue-950/60 px-2 py-0.5 rounded-full border border-blue-100 dark:border-blue-900">
                       {inr(maxPrice)}
                     </span>
                   </div>
@@ -341,7 +341,7 @@ function CategoryDetail() {
                     step="50"
                     value={maxPrice}
                     onChange={(e) => setMaxPrice(Number(e.target.value))}
-                    className="w-full accent-[#1455D9] cursor-pointer"
+                    className="w-full accent-[#1560BD] cursor-pointer"
                   />
                   <div className="flex justify-between text-[10px] font-semibold text-slate-400 mt-1">
                     <span>{inr(100)}</span>
@@ -353,7 +353,7 @@ function CategoryDetail() {
 
                 {/* Availability */}
                 <div>
-                  <label className="text-[11px] font-bold uppercase tracking-wider text-[#52627A] dark:text-slate-400 block mb-2.5">
+                  <label className="text-[11px] font-bold uppercase tracking-wider text-[#52667A] dark:text-slate-400 block mb-2.5">
                     Availability
                   </label>
                   <label className="flex items-center gap-2.5 cursor-pointer group hover:translate-x-0.5 transition-transform">
@@ -363,9 +363,9 @@ function CategoryDetail() {
                       onChange={(e) =>
                         setSelectedAvailability(e.target.checked ? "in-stock" : "all")
                       }
-                      className="h-4 w-4 rounded border-slate-300 text-[#1455D9] focus:ring-[#1455D9] accent-[#1455D9] cursor-pointer group-hover:scale-105 transition-transform"
+                      className="h-4 w-4 rounded border-slate-300 text-[#1560BD] focus:ring-[#1560BD] accent-[#1560BD] cursor-pointer group-hover:scale-105 transition-transform"
                     />
-                    <span className="text-xs font-semibold text-slate-700 dark:text-slate-300 select-none group-hover:text-[#1455D9] transition-colors">
+                    <span className="text-xs font-semibold text-slate-700 dark:text-slate-300 select-none group-hover:text-[#1560BD] transition-colors">
                       In Stock Only
                     </span>
                   </label>
@@ -375,14 +375,14 @@ function CategoryDetail() {
 
                 {/* Rating Filter */}
                 <div>
-                  <label className="text-[11px] font-bold uppercase tracking-wider text-[#52627A] dark:text-slate-400 block mb-2">
+                  <label className="text-[11px] font-bold uppercase tracking-wider text-[#52667A] dark:text-slate-400 block mb-2">
                     Minimum Rating
                   </label>
                   <select
                     value={minRating}
                     onChange={(e) => setMinRating(Number(e.target.value))}
                     aria-label="Filter by minimum rating"
-                    className="w-full rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-card px-3 py-2 text-xs font-semibold text-slate-800 dark:text-slate-200 focus:border-[#1455D9] hover:border-slate-400 focus:outline-none cursor-pointer transition-colors"
+                    className="w-full rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-card px-3 py-2 text-xs font-semibold text-slate-800 dark:text-slate-200 focus:border-[#1560BD] hover:border-slate-400 focus:outline-none cursor-pointer transition-colors"
                   >
                     <option value="0">All Ratings</option>
                     <option value="4">4★ &amp; Above</option>
@@ -397,12 +397,12 @@ function CategoryDetail() {
             <div className="flex-1 min-w-0">
               {/* Mobile Filter Toggle Button */}
               <div className="flex lg:hidden items-center justify-between pb-4 mb-4 border-b border-slate-200 dark:border-slate-800">
-                <span className="text-xs font-semibold text-[#52627A]">
+                <span className="text-xs font-semibold text-[#52667A]">
                   {sortedProducts.length} Products
                 </span>
                 <button
                   onClick={() => setMobileFiltersOpen(true)}
-                  className="flex items-center gap-1.5 rounded-xl border border-slate-200 bg-white px-3.5 py-2 text-xs font-bold text-[#0B1736] shadow-2xs cursor-pointer hover:border-blue-400 transition-colors"
+                  className="flex items-center gap-1.5 rounded-xl border border-slate-200 bg-white px-3.5 py-2 text-xs font-bold text-[#102A43] shadow-2xs cursor-pointer hover:border-blue-400 transition-colors"
                 >
                   <SlidersHorizontal className="h-3.5 w-3.5" /> Filters
                 </button>
@@ -462,7 +462,7 @@ function CategoryDetail() {
                 <div className="space-y-2">
                   <div className="flex justify-between text-xs font-semibold">
                     <span className="text-muted-foreground">Max Price:</span>
-                    <span className="font-bold text-[#1455D9]">{inr(maxPrice)}</span>
+                    <span className="font-bold text-[#1560BD]">{inr(maxPrice)}</span>
                   </div>
                   <input
                     type="range"
@@ -471,7 +471,7 @@ function CategoryDetail() {
                     step="50"
                     value={maxPrice}
                     onChange={(e) => setMaxPrice(Number(e.target.value))}
-                    className="w-full accent-[#1455D9]"
+                    className="w-full accent-[#1560BD]"
                   />
                 </div>
 
@@ -486,7 +486,7 @@ function CategoryDetail() {
                       id="in-stock-only-mobile"
                       checked={selectedAvailability === "in-stock"}
                       onChange={(e) => setSelectedAvailability(e.target.checked ? "in-stock" : "all")}
-                      className="h-4 w-4 rounded border-border text-primary focus:ring-primary accent-[#1455D9] cursor-pointer"
+                      className="h-4 w-4 rounded border-border text-primary focus:ring-primary accent-[#1560BD] cursor-pointer"
                     />
                     <label
                       htmlFor="in-stock-only-mobile"
@@ -529,7 +529,7 @@ function CategoryDetail() {
                 </Button>
                 <Button
                   onClick={() => setMobileFiltersOpen(false)}
-                  className="flex-1 bg-[#1455D9] hover:bg-[#0F44B2] text-white font-bold text-xs py-2.5 cursor-pointer rounded-xl"
+                  className="flex-1 bg-[#1560BD] hover:bg-[#0F4C9A] text-white font-bold text-xs py-2.5 cursor-pointer rounded-xl"
                 >
                   Apply
                 </Button>

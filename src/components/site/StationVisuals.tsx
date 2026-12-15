@@ -159,7 +159,7 @@ export function Station3DPrintingSimulation({ className = "" }: { className?: st
           {/* Brass V6 Extrusion Nozzle Tip */}
           <polygon
             points="194,62 206,62 201,73 199,73"
-            fill="#F59E0B"
+            fill="#F5A623"
             stroke="#D97706"
             strokeWidth="0.6"
           />
@@ -255,7 +255,7 @@ export function StationLaserCuttingSimulation({ className = "" }: { className?: 
         />
 
         {/* Burning Vector Cut Path Geometry (Geometric Rosette) */}
-        <g filter="url(#laserBeamGlow)" stroke="#F59E0B" strokeWidth="1.8" opacity="0.9">
+        <g filter="url(#laserBeamGlow)" stroke="#F5A623" strokeWidth="1.8" opacity="0.9">
           <circle cx="200" cy="174" r="28" strokeDasharray="6 3" />
           <polygon points="200,148 226,188 174,188" stroke="#EF4444" strokeWidth="1.5" />
           <polygon points="200,200 174,160 226,160" stroke="#EF4444" strokeWidth="1.5" />
@@ -305,7 +305,7 @@ export function StationLaserCuttingSimulation({ className = "" }: { className?: 
           <circle cx="-12" cy="146" r="1.5" fill="#FBBF24" className="animate-ping" />
           <circle cx="16" cy="144" r="1.2" fill="#FDE047" className="animate-ping" />
           <circle cx="-8" cy="138" r="1" fill="#FF0055" />
-          <circle cx="10" cy="136" r="1.2" fill="#F59E0B" />
+          <circle cx="10" cy="136" r="1.2" fill="#F5A623" />
         </g>
 
         {/* HUD Text */}
@@ -362,7 +362,7 @@ export function StationCNCMillingSimulation({ className = "" }: { className?: st
 
           <linearGradient id="carbideFlute" x1="0%" y1="0%" x2="100%" y2="0%">
             <stop offset="0%" stopColor="#94A3B8" />
-            <stop offset="50%" stopColor="#F8FAFC" />
+            <stop offset="50%" stopColor="#F0F6FC" />
             <stop offset="100%" stopColor="#475569" />
           </linearGradient>
         </defs>
@@ -440,7 +440,7 @@ export function StationCNCMillingSimulation({ className = "" }: { className?: st
           />
 
           {/* Cutter Tip Contact Spark Glow */}
-          <circle cx="0" cy="120" r="3.5" fill="#F59E0B" />
+          <circle cx="0" cy="120" r="3.5" fill="#F5A623" />
           <circle cx="-14" cy="112" r="1.5" fill="#FDE047" className="animate-ping" />
           <circle cx="18" cy="114" r="1.5" fill="#FFFFFF" className="animate-ping" />
         </g>
@@ -520,7 +520,7 @@ export function StationPCBSimulation({ className = "" }: { className?: string })
         </g>
 
         {/* Gold Plated Vias */}
-        <g fill="#F59E0B" stroke="#B45309" strokeWidth="0.8">
+        <g fill="#F5A623" stroke="#B45309" strokeWidth="0.8">
           <circle cx="140" cy="165" r="2.5" />
           <circle cx="135" cy="185" r="2.5" />
           <circle cx="260" cy="165" r="2.5" />

@@ -269,10 +269,10 @@ export function IconDiyKit({ className = "w-7 h-7" }: { className?: string }) {
       <line x1="7" y1="19" x2="33" y2="19" stroke="#D97706" strokeWidth="2" strokeLinecap="round" />
       {/* Protruding Tools / Components */}
       {/* Gear / Lightbulb 1 */}
-      <circle cx="15" cy="13" r="3" stroke="#F59E0B" strokeWidth="2" fill="#FDE68A" />
+      <circle cx="15" cy="13" r="3" stroke="#F5A623" strokeWidth="2" fill="#FDE68A" />
       <line x1="15" y1="16" x2="15" y2="19" stroke="#D97706" strokeWidth="1.8" />
       {/* Wrench / Tool 2 */}
-      <circle cx="25" cy="13" r="3" stroke="#F59E0B" strokeWidth="2" fill="#FDE68A" />
+      <circle cx="25" cy="13" r="3" stroke="#F5A623" strokeWidth="2" fill="#FDE68A" />
       <line x1="25" y1="16" x2="25" y2="19" stroke="#D97706" strokeWidth="1.8" />
     </svg>
   );

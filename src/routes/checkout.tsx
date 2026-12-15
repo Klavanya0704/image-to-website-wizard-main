@@ -124,7 +124,7 @@ function ConfettiCanvas() {
     const colors = [
       "#10B981",
       "#34D399",
-      "#F59E0B",
+      "#F5A623",
       "#EF4444",
       "#3B82F6",
       "#8B5CF6",
@@ -189,7 +189,7 @@ function ConfettiCanvas() {
           vx: Math.cos(angle) * speed,
           vy: Math.sin(angle) * speed,
           size: 5 + Math.random() * 7,
-          color: colors[Math.floor(Math.random() * colors.length)] ?? "#F59E0B",
+          color: colors[Math.floor(Math.random() * colors.length)] ?? "#F5A623",
           rotation: Math.random() * Math.PI * 2,
           vRotation: (Math.random() - 0.5) * 0.3,
           shape: Math.random() > 0.5 ? "rect" : "circle",

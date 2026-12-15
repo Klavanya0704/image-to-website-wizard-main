@@ -52,7 +52,7 @@ const LAB_STATIONS = [
     fallbackImage: "/images/stations/3d-printing.jpg",
     formats: ".STL, .OBJ, .3MF, .STEP",
     precision: "±0.05mm",
-    badgeColor: "bg-[#1455D9] text-white",
+    badgeColor: "bg-[#1560BD] text-white",
   },
   {
     id: "laser-cutting",
@@ -94,7 +94,7 @@ const LAB_STATIONS = [
     fallbackImage: "/images/stations/pcb-prototype.jpg",
     formats: ".GERBER, .ZIP, .BRD",
     precision: "6mil Trace/Space",
-    badgeColor: "bg-emerald-600 text-white",
+    badgeColor: "bg-[#1560BD] text-white",
   },
 ];
 
@@ -145,10 +145,10 @@ function MakerspacePage() {
   };
 
   return (
-    <div className="bg-[#F8FAFC] dark:bg-background pb-20 space-y-12 sm:space-y-16">
+    <div className="bg-[#F0F6FC] dark:bg-background pb-20 space-y-12 sm:space-y-16">
       {/* 1. Hero Section */}
       <section className="mx-auto max-w-[1400px] px-4 sm:px-6 pt-6">
-        <div className="relative overflow-hidden rounded-[28px] sm:rounded-[36px] bg-gradient-to-r from-[#0B1736] via-[#0F2356] to-[#1455D9] p-8 sm:p-12 lg:p-16 text-white shadow-xl">
+        <div className="relative overflow-hidden rounded-[28px] sm:rounded-[36px] bg-gradient-to-r from-[#102A43] via-[#0F2356] to-[#1560BD] p-8 sm:p-12 lg:p-16 text-white shadow-xl">
           <div className="relative z-10 max-w-3xl space-y-4">
             <div className="inline-flex items-center gap-2 rounded-full bg-white/10 backdrop-blur-md px-3.5 py-1 text-xs font-bold uppercase tracking-wider text-blue-200 border border-white/15">
               <Sparkles className="h-3.5 w-3.5 text-amber-400" />
@@ -172,7 +172,7 @@ function MakerspacePage() {
                   const el = document.getElementById("fabrication-form");
                   if (el) el.scrollIntoView({ behavior: "smooth" });
                 }}
-                className="inline-flex items-center gap-2 rounded-xl bg-[#00E5FF] hover:bg-[#00c9e0] text-[#0B1736] font-extrabold px-6 py-3 text-sm shadow-md transition-transform active:scale-95 cursor-pointer"
+                className="inline-flex items-center gap-2 rounded-xl bg-[#00E5FF] hover:bg-[#00c9e0] text-[#102A43] font-extrabold px-6 py-3 text-sm shadow-md transition-transform active:scale-95 cursor-pointer"
               >
                 <Zap className="h-4 w-4 fill-current" />
                 <span>Submit Fabrication Job</span>
@@ -192,13 +192,13 @@ function MakerspacePage() {
       {/* 2. Lab Stations Grid with Staggered Framer Motion Entry */}
       <section className="mx-auto max-w-[1400px] px-4 sm:px-6 space-y-6">
         <div className="text-center max-w-2xl mx-auto space-y-2">
-          <span className="text-xs font-bold uppercase tracking-wider text-[#1455D9]">
+          <span className="text-xs font-bold uppercase tracking-wider text-[#1560BD]">
             FACILITY CAPABILITIES
           </span>
-          <h2 className="text-2xl sm:text-3xl font-black text-[#0B1736] dark:text-white tracking-tight">
+          <h2 className="text-2xl sm:text-3xl font-black text-[#102A43] dark:text-white tracking-tight">
             High-Precision Fabrication Stations
           </h2>
-          <p className="text-xs sm:text-sm text-[#52627A] dark:text-slate-400">
+          <p className="text-xs sm:text-sm text-[#52667A] dark:text-slate-400">
             Select a station below to review tolerances, supported CAD formats, and request rapid
             prototyping.
           </p>
@@ -223,8 +223,8 @@ function MakerspacePage() {
                 onClick={() => setSelectedStation(st.id)}
                 className={`group relative flex flex-col justify-between rounded-2xl border bg-white dark:bg-card overflow-hidden transition-all duration-500 ease-[cubic-bezier(0.34,1.56,0.64,1)] hover:-translate-y-2.5 hover:shadow-2xl cursor-pointer ${
                   isSelected
-                    ? "border-[#1455D9] ring-4 ring-[#1455D9] scale-[1.02] shadow-2xl shadow-blue-500/20 z-10"
-                    : "border-[#DCE5F2] dark:border-slate-800 hover:border-blue-300 dark:hover:border-blue-800"
+                    ? "border-[#1560BD] ring-4 ring-[#1560BD] scale-[1.02] shadow-2xl shadow-blue-500/20 z-10"
+                    : "border-[#D6E2EE] dark:border-slate-800 hover:border-blue-300 dark:hover:border-blue-800"
                 }`}
               >
                 {/* 1. Dedicated Full-Width Image / Simulation Header (h-48 w-full object-cover rounded-t-xl) */}
@@ -279,20 +279,20 @@ function MakerspacePage() {
 
                 {/* 2. Card Body Content */}
                 <div className="p-5 flex flex-col justify-between flex-1 space-y-4">
-                  <p className="text-xs text-[#52627A] dark:text-slate-400 leading-relaxed line-clamp-3">
+                  <p className="text-xs text-[#52667A] dark:text-slate-400 leading-relaxed line-clamp-3">
                     {st.description}
                   </p>
 
-                  <div className="pt-3 border-t border-[#DCE5F2]/70 dark:border-slate-800/70 space-y-2">
-                    <div className="flex items-center justify-between text-[11px] font-semibold text-[#52627A] dark:text-slate-400">
+                  <div className="pt-3 border-t border-[#D6E2EE]/70 dark:border-slate-800/70 space-y-2">
+                    <div className="flex items-center justify-between text-[11px] font-semibold text-[#52667A] dark:text-slate-400">
                       <span>Precision:</span>
-                      <span className="font-bold text-[#0B1736] dark:text-white">
+                      <span className="font-bold text-[#102A43] dark:text-white">
                         {st.precision}
                       </span>
                     </div>
-                    <div className="flex items-center justify-between text-[11px] font-semibold text-[#52627A] dark:text-slate-400">
+                    <div className="flex items-center justify-between text-[11px] font-semibold text-[#52667A] dark:text-slate-400">
                       <span>Formats:</span>
-                      <span className="font-bold text-[#1455D9] truncate max-w-[140px]">
+                      <span className="font-bold text-[#1560BD] truncate max-w-[140px]">
                         {st.formats}
                       </span>
                     </div>
@@ -304,8 +304,8 @@ function MakerspacePage() {
                       }}
                       className={`w-full mt-3 flex items-center justify-center gap-1.5 rounded-xl py-2.5 text-xs font-bold transition-all duration-200 hover:scale-[1.02] active:scale-95 cursor-pointer shadow-xs ${
                         isSelected
-                          ? "bg-[#1455D9] text-white shadow-md ring-2 ring-[#1455D9]/30"
-                          : "bg-slate-100 dark:bg-slate-800 text-[#0B1736] dark:text-white hover:bg-[#1455D9] hover:text-white"
+                          ? "bg-[#1560BD] text-white shadow-md ring-2 ring-[#1560BD]/30"
+                          : "bg-slate-100 dark:bg-slate-800 text-[#102A43] dark:text-white hover:bg-[#1560BD] hover:text-white"
                       }`}
                     >
                       <span>{isSelected ? "Station Selected ✓" : "Request Fabrication"}</span>
@@ -320,17 +320,17 @@ function MakerspacePage() {
 
       {/* 3. Interactive Instant Fabrication Request Form */}
       <section id="fabrication-form" className="mx-auto max-w-[1400px] px-4 sm:px-6">
-        <div className="rounded-[28px] bg-white dark:bg-card border border-[#DCE5F2] dark:border-border p-6 sm:p-10 lg:p-12 shadow-sm grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12">
+        <div className="rounded-[28px] bg-white dark:bg-card border border-[#D6E2EE] dark:border-border p-6 sm:p-10 lg:p-12 shadow-sm grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12">
           {/* Left Info Column */}
           <div className="lg:col-span-5 space-y-6">
             <div className="space-y-2">
-              <span className="text-xs font-bold uppercase tracking-wider text-[#1455D9]">
+              <span className="text-xs font-bold uppercase tracking-wider text-[#1560BD]">
                 STEP-BY-STEP WORKFLOW
               </span>
-              <h2 className="text-2xl sm:text-3xl font-black text-[#0B1736] dark:text-white tracking-tight">
+              <h2 className="text-2xl sm:text-3xl font-black text-[#102A43] dark:text-white tracking-tight">
                 Submit Your Project for Lab Fabrication
               </h2>
-              <p className="text-xs sm:text-sm text-[#52627A] dark:text-slate-400 leading-relaxed">
+              <p className="text-xs sm:text-sm text-[#52667A] dark:text-slate-400 leading-relaxed">
                 Upload your CAD models (.STL, .DXF, .STEP, .GERBER) or technical drawings. Our lab
                 mentors and engineering technicians will review geometry, verify tolerances, and
                 begin manufacturing.
@@ -339,42 +339,42 @@ function MakerspacePage() {
 
             <div className="space-y-4">
               <div className="flex items-start gap-3">
-                <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-[#EBF2FE] text-[#1455D9] font-bold text-xs">
+                <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-[#E8F1FA] text-[#1560BD] font-bold text-xs">
                   1
                 </div>
                 <div>
-                  <h4 className="text-sm font-bold text-[#0B1736] dark:text-white">
+                  <h4 className="text-sm font-bold text-[#102A43] dark:text-white">
                     Design &amp; File Review
                   </h4>
-                  <p className="text-xs text-[#52627A] dark:text-slate-400">
+                  <p className="text-xs text-[#52667A] dark:text-slate-400">
                     Automated mesh verification &amp; material optimization.
                   </p>
                 </div>
               </div>
 
               <div className="flex items-start gap-3">
-                <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-[#EBF2FE] text-[#1455D9] font-bold text-xs">
+                <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-[#E8F1FA] text-[#1560BD] font-bold text-xs">
                   2
                 </div>
                 <div>
-                  <h4 className="text-sm font-bold text-[#0B1736] dark:text-white">
+                  <h4 className="text-sm font-bold text-[#102A43] dark:text-white">
                     Instant Quote &amp; Approval
                   </h4>
-                  <p className="text-xs text-[#52627A] dark:text-slate-400">
+                  <p className="text-xs text-[#52667A] dark:text-slate-400">
                     Receive precise material weight, laser run-time &amp; pricing.
                   </p>
                 </div>
               </div>
 
               <div className="flex items-start gap-3">
-                <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-[#EBF2FE] text-[#1455D9] font-bold text-xs">
+                <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-[#E8F1FA] text-[#1560BD] font-bold text-xs">
                   3
                 </div>
                 <div>
-                  <h4 className="text-sm font-bold text-[#0B1736] dark:text-white">
+                  <h4 className="text-sm font-bold text-[#102A43] dark:text-white">
                     Rapid Execution &amp; Dispatch
                   </h4>
-                  <p className="text-xs text-[#52627A] dark:text-slate-400">
+                  <p className="text-xs text-[#52667A] dark:text-slate-400">
                     Manufactured with lab-grade precision and quality inspection.
                   </p>
                 </div>
@@ -382,10 +382,10 @@ function MakerspacePage() {
             </div>
 
             <div className="rounded-2xl bg-blue-50/70 dark:bg-blue-950/40 border border-blue-200 dark:border-blue-900/40 p-4 space-y-2">
-              <div className="flex items-center gap-2 text-xs font-black text-[#1455D9] dark:text-blue-400">
+              <div className="flex items-center gap-2 text-xs font-black text-[#1560BD] dark:text-blue-400">
                 <ShieldCheck className="h-4 w-4" /> 15% Student &amp; Academic Discount
               </div>
-              <p className="text-[11px] text-[#52627A] dark:text-slate-300">
+              <p className="text-[11px] text-[#52667A] dark:text-slate-300">
                 All registered college students with valid institute ID get subsidized machine time
                 and subsidized raw material rates.
               </p>
@@ -397,7 +397,7 @@ function MakerspacePage() {
             <form onSubmit={handleSubmit} className="space-y-4">
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
-                  <label className="text-xs font-bold text-[#0B1736] dark:text-white block mb-1.5">
+                  <label className="text-xs font-bold text-[#102A43] dark:text-white block mb-1.5">
                     Your Full Name *
                   </label>
                   <input
@@ -406,12 +406,12 @@ function MakerspacePage() {
                     value={name}
                     onChange={(e) => setName(e.target.value)}
                     placeholder="e.g. Rahul Sharma"
-                    className="w-full rounded-xl border border-[#DCE5F2] dark:border-border bg-[#F8FAFD] dark:bg-card px-4 py-2.5 text-xs sm:text-sm text-[#0B1736] dark:text-white outline-none focus:border-[#1455D9] focus:ring-2 focus:ring-[#1455D9]/15"
+                    className="w-full rounded-xl border border-[#D6E2EE] dark:border-border bg-[#F8FAFD] dark:bg-card px-4 py-2.5 text-xs sm:text-sm text-[#102A43] dark:text-white outline-none focus:border-[#1560BD] focus:ring-2 focus:ring-[#1560BD]/15"
                   />
                 </div>
 
                 <div>
-                  <label className="text-xs font-bold text-[#0B1736] dark:text-white block mb-1.5">
+                  <label className="text-xs font-bold text-[#102A43] dark:text-white block mb-1.5">
                     College / Organization Email *
                   </label>
                   <input
@@ -420,13 +420,13 @@ function MakerspacePage() {
                     value={email}
                     onChange={(e) => setEmail(e.target.value)}
                     placeholder="e.g. rahul@sasi.ac.in"
-                    className="w-full rounded-xl border border-[#DCE5F2] dark:border-border bg-[#F8FAFD] dark:bg-card px-4 py-2.5 text-xs sm:text-sm text-[#0B1736] dark:text-white outline-none focus:border-[#1455D9] focus:ring-2 focus:ring-[#1455D9]/15"
+                    className="w-full rounded-xl border border-[#D6E2EE] dark:border-border bg-[#F8FAFD] dark:bg-card px-4 py-2.5 text-xs sm:text-sm text-[#102A43] dark:text-white outline-none focus:border-[#1560BD] focus:ring-2 focus:ring-[#1560BD]/15"
                   />
                 </div>
               </div>
 
               <div>
-                <label className="text-xs font-bold text-[#0B1736] dark:text-white block mb-1.5">
+                <label className="text-xs font-bold text-[#102A43] dark:text-white block mb-1.5">
                   Select Fabrication Station *
                 </label>
                 <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
@@ -437,8 +437,8 @@ function MakerspacePage() {
                       onClick={() => setSelectedStation(st.id)}
                       className={`rounded-xl py-2 px-3 text-center text-xs font-bold transition-all border ${
                         selectedStation === st.id
-                          ? "border-[#1455D9] bg-[#1455D9] text-white shadow-xs"
-                          : "border-[#DCE5F2] dark:border-slate-800 bg-[#F8FAFD] dark:bg-card text-[#52627A] hover:border-slate-300"
+                          ? "border-[#1560BD] bg-[#1560BD] text-white shadow-xs"
+                          : "border-[#D6E2EE] dark:border-slate-800 bg-[#F8FAFD] dark:bg-card text-[#52667A] hover:border-slate-300"
                       }`}
                     >
                       {st.title.split(" ")[0]} {st.title.split(" ")[1]}
@@ -448,7 +448,7 @@ function MakerspacePage() {
               </div>
 
               <div>
-                <label className="text-xs font-bold text-[#0B1736] dark:text-white block mb-1.5">
+                <label className="text-xs font-bold text-[#102A43] dark:text-white block mb-1.5">
                   Project Description &amp; Technical Requirements
                 </label>
                 <textarea
@@ -456,17 +456,17 @@ function MakerspacePage() {
                   value={projectDesc}
                   onChange={(e) => setProjectDesc(e.target.value)}
                   placeholder="Mention desired material (PLA, Acrylic, Aluminum), quantity, infill percentage, or specific tolerances required..."
-                  className="w-full rounded-xl border border-[#DCE5F2] dark:border-border bg-[#F8FAFD] dark:bg-card p-4 text-xs sm:text-sm text-[#0B1736] dark:text-white outline-none focus:border-[#1455D9] focus:ring-2 focus:ring-[#1455D9]/15 resize-none"
+                  className="w-full rounded-xl border border-[#D6E2EE] dark:border-border bg-[#F8FAFD] dark:bg-card p-4 text-xs sm:text-sm text-[#102A43] dark:text-white outline-none focus:border-[#1560BD] focus:ring-2 focus:ring-[#1560BD]/15 resize-none"
                 />
               </div>
 
               <div>
-                <label className="text-xs font-bold text-[#0B1736] dark:text-white block mb-1.5">
+                <label className="text-xs font-bold text-[#102A43] dark:text-white block mb-1.5">
                   Attach CAD / Vector Blueprint File (Optional)
                 </label>
                 <div
                   onClick={() => fileInputRef.current?.click()}
-                  className="border-2 border-dashed border-[#DCE5F2] dark:border-slate-800 hover:border-[#1455D9] rounded-2xl p-6 text-center cursor-pointer transition-colors bg-[#F8FAFD] dark:bg-card"
+                  className="border-2 border-dashed border-[#D6E2EE] dark:border-slate-800 hover:border-[#1560BD] rounded-2xl p-6 text-center cursor-pointer transition-colors bg-[#F8FAFD] dark:bg-card"
                 >
                   <input
                     ref={fileInputRef}
@@ -476,11 +476,11 @@ function MakerspacePage() {
                     accept=".stl,.obj,.3mf,.step,.dxf,.svg,.pdf,.zip"
                   />
                   <div className="flex flex-col items-center gap-1.5">
-                    <UploadCloud className="h-8 w-8 text-[#1455D9]" />
-                    <span className="text-xs sm:text-sm font-bold text-[#0B1736] dark:text-white">
+                    <UploadCloud className="h-8 w-8 text-[#1560BD]" />
+                    <span className="text-xs sm:text-sm font-bold text-[#102A43] dark:text-white">
                       {fileName ? fileName : "Click to upload STL, DXF, STEP, or ZIP"}
                     </span>
-                    <span className="text-[10px] text-[#52627A] dark:text-slate-400">
+                    <span className="text-[10px] text-[#52667A] dark:text-slate-400">
                       Supports files up to 50MB for slicing and analysis
                     </span>
                   </div>
@@ -490,7 +490,7 @@ function MakerspacePage() {
               <Button
                 type="submit"
                 disabled={isSubmitting}
-                className="w-full rounded-xl bg-[#1455D9] hover:bg-[#0F44B2] text-white font-bold py-3 text-sm shadow-md transition-transform active:scale-98 cursor-pointer flex items-center justify-center gap-2"
+                className="w-full rounded-xl bg-[#1560BD] hover:bg-[#0F4C9A] text-white font-bold py-3 text-sm shadow-md transition-transform active:scale-98 cursor-pointer flex items-center justify-center gap-2"
               >
                 {isSubmitting ? (
                   <span>Evaluating Files &amp; Submitting...</span>

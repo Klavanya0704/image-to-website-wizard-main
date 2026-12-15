@@ -64,50 +64,50 @@ const categories = [
   {
     name: "3D Printing",
     icon: Box,
-    bg: "bg-[#EBF2FE]",
-    iconColor: "text-[#1455D9]",
+    bg: "bg-[#E8F1FA]",
+    iconColor: "text-[#1560BD]",
     slug: "3d-printing",
   },
   {
     name: "Laser Cutting",
     icon: Scissors,
-    bg: "bg-[#FEECEB]",
-    iconColor: "text-[#E52320]",
+    bg: "bg-[#FFF4DC]",
+    iconColor: "text-[#D98A10]",
     slug: "laser-cutting",
   },
   {
     name: "CNC Machining",
     icon: Settings,
-    bg: "bg-[#EDF8EE]",
-    iconColor: "text-[#16A34A]",
+    bg: "bg-[#E8F1FA]",
+    iconColor: "text-[#0F4C9A]",
     slug: "cnc-machining",
   },
   {
     name: "Electronics",
     icon: Cpu,
-    bg: "bg-[#F3EEFE]",
-    iconColor: "text-[#7C3AED]",
+    bg: "bg-[#E8F1FA]",
+    iconColor: "text-[#1560BD]",
     slug: "electronics",
   },
   {
     name: "Drones & Parts",
     icon: Plane,
-    bg: "bg-[#E6F7FE]",
-    iconColor: "text-[#00AEEF]",
+    bg: "bg-[#E8F1FA]",
+    iconColor: "text-[#2F7AD4]",
     slug: "drones-parts",
   },
   {
     name: "Acrylic Products",
     icon: Layers,
-    bg: "bg-[#FEEBEF]",
-    iconColor: "text-[#E11D48]",
+    bg: "bg-[#F0F6FC]",
+    iconColor: "text-[#102A43]",
     slug: "acrylic-products",
   },
   {
     name: "DIY Kits",
     icon: Gift,
-    bg: "bg-[#FEF6E6]",
-    iconColor: "text-[#D97706]",
+    bg: "bg-[#FFF4DC]",
+    iconColor: "text-[#D98A10]",
     slug: "diy-kits",
   },
 ];
@@ -119,7 +119,7 @@ function Index() {
   const popularLaser = allProducts.filter((p) => p.categorySlug === "laser-cutting").slice(0, 4);
 
   return (
-    <div className="bg-[#F8FAFC] dark:bg-background pb-20 space-y-10 sm:space-y-14">
+    <div className="bg-[#F0F6FC] dark:bg-background pb-20 space-y-10 sm:space-y-14">
       {/* 1. Full-Width Edge-to-Edge 2-Slide Animated Hero Carousel */}
       <HeroCarousel />
 
@@ -130,16 +130,16 @@ function Index() {
       <section id="categories" className="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-8">
         <div className="mb-6 flex items-end justify-between">
           <div>
-            <div className="text-xs font-bold uppercase tracking-wider text-[#1455D9]">
+            <div className="text-xs font-bold uppercase tracking-wider text-[#1560BD]">
               Fabrication Capabilities
             </div>
-            <h2 className="text-2xl sm:text-3xl font-black text-[#0B1736] dark:text-white tracking-tight">
+            <h2 className="text-2xl sm:text-3xl font-black text-[#102A43] dark:text-white tracking-tight">
               Explore Our Makerspace Categories
             </h2>
           </div>
           <Link
             to="/shop"
-            className="text-xs sm:text-sm font-bold text-[#1455D9] hover:underline flex items-center gap-1"
+            className="text-xs sm:text-sm font-bold text-[#1560BD] hover:text-[#0F4C9A] hover:underline flex items-center gap-1"
           >
             View All <ArrowRight className="h-4 w-4" />
           </Link>
@@ -161,14 +161,14 @@ function Index() {
                   viewport={{ once: true }}
                   transition={{ delay: idx * 0.04, duration: 0.3 }}
                   whileHover={{ y: -6, scale: 1.02 }}
-                  className="flex flex-col items-center justify-center p-4 sm:p-5 rounded-2xl border border-slate-200/90 dark:border-slate-800 bg-white dark:bg-card shadow-xs hover:shadow-lg hover:border-blue-300 dark:hover:border-blue-700 transition-all duration-300 text-center cursor-pointer h-full"
+                  className="flex flex-col items-center justify-center p-4 sm:p-5 rounded-2xl border border-[#D6E2EE] dark:border-slate-800 bg-white dark:bg-card shadow-xs hover:shadow-lg hover:border-[#2F7AD4] transition-all duration-300 text-center cursor-pointer h-full"
                 >
                   <div
                     className={`flex h-13 w-13 items-center justify-center rounded-2xl ${cat.bg} ${cat.iconColor} mb-3 group-hover:scale-110 transition-transform duration-300 shadow-inner`}
                   >
                     <Icon className="h-6 w-6" />
                   </div>
-                  <span className="text-xs sm:text-sm font-extrabold text-[#0B1736] dark:text-white group-hover:text-[#1455D9] transition-colors leading-tight">
+                  <span className="text-xs sm:text-sm font-extrabold text-[#102A43] dark:text-white group-hover:text-[#1560BD] transition-colors leading-tight">
                     {cat.name}
                   </span>
                 </motion.div>
@@ -182,16 +182,16 @@ function Index() {
       <section className="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-8">
         <div className="mb-6 flex items-end justify-between">
           <div>
-            <div className="flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-[#1455D9]">
-              <Sparkles className="h-4 w-4" /> Fresh From The Lab
+            <div className="flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-[#1560BD]">
+              <Sparkles className="h-4 w-4 text-[#F5A623]" /> Fresh From The Lab
             </div>
-            <h2 className="text-2xl sm:text-3xl font-black text-[#0B1736] dark:text-white tracking-tight">
+            <h2 className="text-2xl sm:text-3xl font-black text-[#102A43] dark:text-white tracking-tight">
               Featured Lab Innovations
             </h2>
           </div>
           <Link
             to="/shop"
-            className="text-xs sm:text-sm font-bold text-[#1455D9] hover:underline flex items-center gap-1"
+            className="text-xs sm:text-sm font-bold text-[#1560BD] hover:text-[#0F4C9A] hover:underline flex items-center gap-1"
           >
             Shop All ({allProducts.length}) <ArrowRight className="h-4 w-4" />
           </Link>
@@ -210,19 +210,21 @@ function Index() {
         <div>
           <div className="mb-6 flex items-end justify-between">
             <div>
-              <div className="text-xs font-bold uppercase tracking-wider text-blue-600">
+              <div className="text-xs font-bold uppercase tracking-wider text-[#1560BD]">
                 Additive Manufacturing
               </div>
-              <h3 className="text-xl sm:text-2xl font-black text-[#0B1736] dark:text-white">
+              <h3 className="text-xl sm:text-2xl font-black text-[#102A43] dark:text-white">
                 3D Printed Designs &amp; Prototypes
               </h3>
             </div>
             <Link
               to="/category/$slug"
               params={{ slug: "3d-printing" }}
-              className="text-xs sm:text-sm font-bold text-[#1455D9] hover:underline flex items-center gap-1"
+              className="text-xs sm:text-sm font-bold text-[#1560BD] hover:underline flex items-center gap-1"
             >
-              Explore 3D Printing ({allProducts.filter((p) => p.categorySlug === "3d-printing").length}) <ArrowRight className="h-4 w-4" />
+              Explore 3D Printing (
+              {allProducts.filter((p) => p.categorySlug === "3d-printing").length}){" "}
+              <ArrowRight className="h-4 w-4" />
             </Link>
           </div>
 
@@ -237,19 +239,21 @@ function Index() {
         <div>
           <div className="mb-6 flex items-end justify-between">
             <div>
-              <div className="text-xs font-bold uppercase tracking-wider text-red-600">
+              <div className="text-xs font-bold uppercase tracking-wider text-[#D98A10]">
                 CO2 Precision Cutting
               </div>
-              <h3 className="text-xl sm:text-2xl font-black text-[#0B1736] dark:text-white">
+              <h3 className="text-xl sm:text-2xl font-black text-[#102A43] dark:text-white">
                 Laser Cut &amp; Engraved Creations
               </h3>
             </div>
             <Link
               to="/category/$slug"
               params={{ slug: "laser-cutting" }}
-              className="text-xs sm:text-sm font-bold text-[#1455D9] hover:underline flex items-center gap-1"
+              className="text-xs sm:text-sm font-bold text-[#1560BD] hover:underline flex items-center gap-1"
             >
-              Explore Laser Cutting ({allProducts.filter((p) => p.categorySlug === "laser-cutting").length}) <ArrowRight className="h-4 w-4" />
+              Explore Laser Cutting (
+              {allProducts.filter((p) => p.categorySlug === "laser-cutting").length}){" "}
+              <ArrowRight className="h-4 w-4" />
             </Link>
           </div>
 
@@ -267,41 +271,41 @@ function Index() {
           initial={{ opacity: 0, y: 15 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
-          className="rounded-3xl bg-white dark:bg-card border border-[#DCE5F2] dark:border-border p-6 sm:p-8 shadow-xs"
+          className="rounded-3xl bg-white dark:bg-card border border-[#D6E2EE] dark:border-border p-6 sm:p-8 shadow-xs"
         >
-          <div className="grid grid-cols-2 lg:grid-cols-4 gap-6 divide-y sm:divide-y-0 sm:divide-x divide-[#DCE5F2] dark:divide-border">
+          <div className="grid grid-cols-2 lg:grid-cols-4 gap-6 divide-y sm:divide-y-0 sm:divide-x divide-[#D6E2EE] dark:divide-border">
             <div className="flex flex-col items-center justify-center text-center pt-2 sm:pt-0">
-              <span className="text-3xl sm:text-4xl font-black text-[#1455D9] tracking-tight">
+              <span className="text-3xl sm:text-4xl font-black text-[#1560BD] tracking-tight">
                 500+
               </span>
-              <span className="text-xs sm:text-sm font-bold text-[#52627A] dark:text-slate-400 mt-1">
+              <span className="text-xs sm:text-sm font-bold text-[#52667A] dark:text-slate-400 mt-1">
                 Prototypes Fabricated
               </span>
             </div>
 
             <div className="flex flex-col items-center justify-center text-center pt-4 sm:pt-0 sm:pl-6">
-              <span className="text-3xl sm:text-4xl font-black text-[#1455D9] tracking-tight">
+              <span className="text-3xl sm:text-4xl font-black text-[#1560BD] tracking-tight">
                 3,500+
               </span>
-              <span className="text-xs sm:text-sm font-bold text-[#52627A] dark:text-slate-400 mt-1">
+              <span className="text-xs sm:text-sm font-bold text-[#52667A] dark:text-slate-400 mt-1">
                 Student Innovators
               </span>
             </div>
 
             <div className="flex flex-col items-center justify-center text-center pt-4 sm:pt-0 sm:pl-6">
-              <span className="text-3xl sm:text-4xl font-black text-[#1455D9] tracking-tight">
+              <span className="text-3xl sm:text-4xl font-black text-[#1560BD] tracking-tight">
                 114
               </span>
-              <span className="text-xs sm:text-sm font-bold text-[#52627A] dark:text-slate-400 mt-1">
+              <span className="text-xs sm:text-sm font-bold text-[#52667A] dark:text-slate-400 mt-1">
                 Verified Products
               </span>
             </div>
 
             <div className="flex flex-col items-center justify-center text-center pt-4 sm:pt-0 sm:pl-6">
-              <span className="text-3xl sm:text-4xl font-black text-[#1455D9] tracking-tight">
+              <span className="text-3xl sm:text-4xl font-black text-[#1560BD] tracking-tight">
                 100%
               </span>
-              <span className="text-xs sm:text-sm font-bold text-[#52627A] dark:text-slate-400 mt-1">
+              <span className="text-xs sm:text-sm font-bold text-[#52667A] dark:text-slate-400 mt-1">
                 AICTE IDEA Lab Certified
               </span>
             </div>
@@ -315,20 +319,21 @@ function Index() {
           initial={{ opacity: 0, y: 15 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
-          className="rounded-3xl bg-white dark:bg-card border border-[#DCE5F2] dark:border-border p-6 sm:p-10 lg:p-12 shadow-xs"
+          className="rounded-3xl bg-white dark:bg-card border border-[#D6E2EE] dark:border-border p-6 sm:p-10 lg:p-12 shadow-xs"
         >
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
             <div className="lg:col-span-6 space-y-3 text-center lg:text-left">
-              <h3 className="text-2xl sm:text-3xl lg:text-4xl font-black text-[#0B1736] dark:text-white tracking-tight">
-                Have a Custom Idea? <span className="text-[#1455D9]">We Make It Real.</span>
+              <h3 className="text-2xl sm:text-3xl lg:text-4xl font-black text-[#102A43] dark:text-white tracking-tight">
+                Have a Custom Idea? <span className="text-[#1560BD]">We Make It Real.</span>
               </h3>
-              <p className="text-xs sm:text-sm text-[#52627A] dark:text-slate-400 font-medium max-w-lg leading-relaxed">
-                Upload your CAD model or sketch. Our engineers and makerspace machinery will fabricate it to exact tolerances.
+              <p className="text-xs sm:text-sm text-[#52667A] dark:text-slate-400 font-medium max-w-lg leading-relaxed">
+                Upload your CAD model or sketch. Our engineers and makerspace machinery will
+                fabricate it to exact tolerances.
               </p>
               <div className="pt-2">
                 <Link
                   to="/makerspace"
-                  className="inline-flex items-center gap-2 rounded-xl bg-[#1455D9] hover:bg-[#0F44B2] text-white px-6 py-3 text-xs font-bold shadow-sm transition-all"
+                  className="inline-flex items-center gap-2 rounded-full bg-[#F5A623] hover:bg-[#D98A10] text-[#102A43] px-6 py-3 text-xs font-extrabold shadow-sm transition-all"
                 >
                   Launch Makerspace Studio <ArrowRight className="h-4 w-4" />
                 </Link>
@@ -337,49 +342,47 @@ function Index() {
 
             <div className="lg:col-span-6 grid grid-cols-2 sm:grid-cols-4 gap-4 sm:gap-6 text-center">
               <div className="flex flex-col items-center space-y-1.5">
-                <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-[#EBF2FE] text-[#1455D9]">
+                <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-[#E8F1FA] text-[#1560BD]">
                   <Compass className="h-5 w-5" />
                 </div>
-                <span className="text-xs font-bold text-[#0B1736] dark:text-white">
-                  Custom CAD
-                </span>
-                <span className="text-[10px] text-[#52627A] dark:text-slate-400 font-medium">
+                <span className="text-xs font-bold text-[#102A43] dark:text-white">Custom CAD</span>
+                <span className="text-[10px] text-[#52667A] dark:text-slate-400 font-medium">
                   3D &amp; Vector
                 </span>
               </div>
 
               <div className="flex flex-col items-center space-y-1.5">
-                <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-[#EBF2FE] text-[#1455D9]">
+                <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-[#E8F1FA] text-[#1560BD]">
                   <Users className="h-5 w-5" />
                 </div>
-                <span className="text-xs font-bold text-[#0B1736] dark:text-white">
+                <span className="text-xs font-bold text-[#102A43] dark:text-white">
                   Lab Engineers
                 </span>
-                <span className="text-[10px] text-[#52627A] dark:text-slate-400 font-medium">
+                <span className="text-[10px] text-[#52667A] dark:text-slate-400 font-medium">
                   Expert guidance
                 </span>
               </div>
 
               <div className="flex flex-col items-center space-y-1.5">
-                <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-[#EBF2FE] text-[#1455D9]">
+                <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-[#E8F1FA] text-[#1560BD]">
                   <Award className="h-5 w-5" />
                 </div>
-                <span className="text-xs font-bold text-[#0B1736] dark:text-white">
+                <span className="text-xs font-bold text-[#102A43] dark:text-white">
                   Lab Verified
                 </span>
-                <span className="text-[10px] text-[#52627A] dark:text-slate-400 font-medium">
+                <span className="text-[10px] text-[#52667A] dark:text-slate-400 font-medium">
                   Quality check
                 </span>
               </div>
 
               <div className="flex flex-col items-center space-y-1.5">
-                <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-[#EBF2FE] text-[#1455D9]">
+                <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-[#E8F1FA] text-[#1560BD]">
                   <Truck className="h-5 w-5" />
                 </div>
-                <span className="text-xs font-bold text-[#0B1736] dark:text-white">
+                <span className="text-xs font-bold text-[#102A43] dark:text-white">
                   Fast Dispatch
                 </span>
-                <span className="text-[10px] text-[#52627A] dark:text-slate-400 font-medium">
+                <span className="text-[10px] text-[#52667A] dark:text-slate-400 font-medium">
                   Direct shipping
                 </span>
               </div>

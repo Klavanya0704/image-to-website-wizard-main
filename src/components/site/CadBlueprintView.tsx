@@ -24,8 +24,8 @@ export function CadBlueprintView({ product }: CadBlueprintViewProps) {
         className="absolute inset-0 pointer-events-none opacity-25"
         style={{
           backgroundImage: `
-            linear-gradient(to right, #00AEEF 1px, transparent 1px),
-            linear-gradient(to bottom, #00AEEF 1px, transparent 1px),
+            linear-gradient(to right, #2F7AD4 1px, transparent 1px),
+            linear-gradient(to bottom, #2F7AD4 1px, transparent 1px),
             linear-gradient(to right, rgba(0, 174, 239, 0.2) 1px, transparent 1px),
             linear-gradient(to bottom, rgba(0, 174, 239, 0.2) 1px, transparent 1px)
           `,
@@ -70,7 +70,7 @@ export function CadBlueprintView({ product }: CadBlueprintViewProps) {
               markerHeight="6"
               orient="auto"
             >
-              <path d="M 10 0 L 0 5 L 10 10 z" fill="#00AEEF" />
+              <path d="M 10 0 L 0 5 L 10 10 z" fill="#2F7AD4" />
             </marker>
             <marker
               id="dim-arrow-end"
@@ -81,7 +81,7 @@ export function CadBlueprintView({ product }: CadBlueprintViewProps) {
               markerHeight="6"
               orient="auto"
             >
-              <path d="M 0 0 L 10 5 L 0 10 z" fill="#00AEEF" />
+              <path d="M 0 0 L 10 5 L 0 10 z" fill="#2F7AD4" />
             </marker>
             {/* Infill Pattern (Honeycomb) */}
             <pattern
@@ -95,7 +95,7 @@ export function CadBlueprintView({ product }: CadBlueprintViewProps) {
               <path
                 d="M8 0 L16 4.5 L16 13.5 L8 18 L0 13.5 L0 4.5 Z M8 18 L16 22.5 L16 31.5 L8 36 L0 31.5 L0 22.5 Z"
                 fill="none"
-                stroke="#00AEEF"
+                stroke="#2F7AD4"
                 strokeWidth="0.6"
                 strokeOpacity="0.4"
               />
@@ -127,7 +127,7 @@ export function CadBlueprintView({ product }: CadBlueprintViewProps) {
                 width="60"
                 height="180"
                 fill="none"
-                stroke="#00AEEF"
+                stroke="#2F7AD4"
                 strokeWidth="1.2"
                 strokeDasharray="4,4"
               />
@@ -166,7 +166,7 @@ export function CadBlueprintView({ product }: CadBlueprintViewProps) {
                     y1="60"
                     x2="105"
                     y2="240"
-                    stroke="#00AEEF"
+                    stroke="#2F7AD4"
                     strokeWidth="1"
                     markerStart="url(#dim-arrow-start)"
                     markerEnd="url(#dim-arrow-end)"
@@ -176,7 +176,7 @@ export function CadBlueprintView({ product }: CadBlueprintViewProps) {
                     y1="60"
                     x2="100"
                     y2="60"
-                    stroke="#00AEEF"
+                    stroke="#2F7AD4"
                     strokeWidth="0.8"
                     strokeDasharray="2,2"
                   />
@@ -185,7 +185,7 @@ export function CadBlueprintView({ product }: CadBlueprintViewProps) {
                     y1="240"
                     x2="100"
                     y2="240"
-                    stroke="#00AEEF"
+                    stroke="#2F7AD4"
                     strokeWidth="0.8"
                     strokeDasharray="2,2"
                   />
@@ -199,7 +199,7 @@ export function CadBlueprintView({ product }: CadBlueprintViewProps) {
                     y1="45"
                     x2="270"
                     y2="45"
-                    stroke="#00AEEF"
+                    stroke="#2F7AD4"
                     strokeWidth="1"
                     markerStart="url(#dim-arrow-start)"
                     markerEnd="url(#dim-arrow-end)"
@@ -214,7 +214,7 @@ export function CadBlueprintView({ product }: CadBlueprintViewProps) {
                     y1="255"
                     x2="230"
                     y2="255"
-                    stroke="#00AEEF"
+                    stroke="#2F7AD4"
                     strokeWidth="1"
                     markerStart="url(#dim-arrow-start)"
                     markerEnd="url(#dim-arrow-end)"
@@ -260,7 +260,7 @@ export function CadBlueprintView({ product }: CadBlueprintViewProps) {
                 rx="55"
                 ry="12"
                 fill="none"
-                stroke="#00AEEF"
+                stroke="#2F7AD4"
                 strokeWidth="1"
                 strokeDasharray="3,3"
               />
@@ -270,7 +270,7 @@ export function CadBlueprintView({ product }: CadBlueprintViewProps) {
                 rx="85"
                 ry="16"
                 fill="none"
-                stroke="#00AEEF"
+                stroke="#2F7AD4"
                 strokeWidth="1"
                 strokeDasharray="3,3"
               />
@@ -311,7 +311,7 @@ export function CadBlueprintView({ product }: CadBlueprintViewProps) {
                     y1="50"
                     x2="80"
                     y2="260"
-                    stroke="#00AEEF"
+                    stroke="#2F7AD4"
                     strokeWidth="1"
                     markerStart="url(#dim-arrow-start)"
                     markerEnd="url(#dim-arrow-end)"
@@ -326,7 +326,7 @@ export function CadBlueprintView({ product }: CadBlueprintViewProps) {
                     y1="285"
                     x2="290"
                     y2="285"
-                    stroke="#00AEEF"
+                    stroke="#2F7AD4"
                     strokeWidth="1"
                     markerStart="url(#dim-arrow-start)"
                     markerEnd="url(#dim-arrow-end)"
@@ -408,7 +408,7 @@ export function CadBlueprintView({ product }: CadBlueprintViewProps) {
                     y1="40"
                     x2="310"
                     y2="40"
-                    stroke="#00AEEF"
+                    stroke="#2F7AD4"
                     strokeWidth="1"
                     markerStart="url(#dim-arrow-start)"
                     markerEnd="url(#dim-arrow-end)"
@@ -423,7 +423,7 @@ export function CadBlueprintView({ product }: CadBlueprintViewProps) {
                     y1="55"
                     x2="325"
                     y2="245"
-                    stroke="#00AEEF"
+                    stroke="#2F7AD4"
                     strokeWidth="1"
                     markerStart="url(#dim-arrow-start)"
                     markerEnd="url(#dim-arrow-end)"

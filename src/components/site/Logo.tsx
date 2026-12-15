@@ -11,9 +11,9 @@ export function Logo({ inverted = false }: { inverted?: boolean }) {
           {/* Top Yellow/Amber Accent */}
           <path d="M12 10L18 6L24 10L18 16L12 10Z" fill="#F5B000" />
           {/* Center Sky Blue Fold */}
-          <path d="M18 16L24 10L30 26H25L18 16Z" fill="#00AEEF" />
+          <path d="M18 16L24 10L30 26H25L18 16Z" fill="#2F7AD4" />
           {/* Right Royal Blue Fold */}
-          <path d="M17 20L18 16L25 26H19L17 20Z" fill="#1455D9" />
+          <path d="M17 20L18 16L25 26H19L17 20Z" fill="#1560BD" />
         </svg>
       </div>
 
@@ -21,12 +21,12 @@ export function Logo({ inverted = false }: { inverted?: boolean }) {
       <div className="flex flex-col justify-center">
         <span
           className={`block text-[17px] sm:text-[19px] font-black tracking-tight leading-none ${
-            inverted ? "text-topbar-foreground" : "text-[#0B1736] dark:text-white"
+            inverted ? "text-topbar-foreground" : "text-[#102A43] dark:text-white"
           }`}
         >
           ACTE IDEA LAB
         </span>
-        <span className="block text-[11px] font-semibold text-[#52627A] dark:text-slate-400 mt-1 leading-none tracking-normal">
+        <span className="block text-[11px] font-semibold text-[#52667A] dark:text-slate-400 mt-1 leading-none tracking-normal">
           Innovate. Create. Inspire.
         </span>
       </div>

@@ -25,7 +25,7 @@ export function StudentOfferBanner() {
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true }}
         transition={{ duration: 0.45, ease: "easeOut" }}
-        className="relative overflow-hidden rounded-[22px] sm:rounded-[24px] bg-gradient-to-r from-[#03091e] via-[#071b4d] to-[#0d348a] border border-blue-500/30 text-white shadow-[0_10px_35px_rgba(7,27,77,0.35),0_0_25px_rgba(20,85,217,0.18)] isolate"
+        className="relative overflow-hidden rounded-[22px] sm:rounded-[24px] bg-gradient-to-r from-[#102A43] via-[#1560BD] to-[#2F7AD4] border border-[#2F7AD4]/40 text-white shadow-[0_10px_35px_rgba(16,42,67,0.28)] isolate"
       >
         {/* Subtle Maker Grid & Tech Dot Matrix Background */}
         <div className="absolute inset-0 opacity-20 bg-[radial-gradient(#38bdf8_1px,transparent_1px)] [background-size:16px_16px] pointer-events-none" />
@@ -80,8 +80,8 @@ export function StudentOfferBanner() {
         </motion.div>
 
         {/* Decorative Ticket Side Notches (Desktop & Tablet) */}
-        <div className="absolute -left-3.5 top-1/2 -translate-y-1/2 w-7 h-7 rounded-full bg-[#F8FAFC] dark:bg-background border border-blue-500/30 shadow-inner hidden sm:block z-20 pointer-events-none" />
-        <div className="absolute -right-3.5 top-1/2 -translate-y-1/2 w-7 h-7 rounded-full bg-[#F8FAFC] dark:bg-background border border-blue-500/30 shadow-inner hidden sm:block z-20 pointer-events-none" />
+        <div className="absolute -left-3.5 top-1/2 -translate-y-1/2 w-7 h-7 rounded-full bg-[#F0F6FC] dark:bg-background border border-[#2F7AD4]/40 shadow-inner hidden sm:block z-20 pointer-events-none" />
+        <div className="absolute -right-3.5 top-1/2 -translate-y-1/2 w-7 h-7 rounded-full bg-[#F0F6FC] dark:bg-background border border-[#2F7AD4]/40 shadow-inner hidden sm:block z-20 pointer-events-none" />
 
         {/* Main Content Layout */}
         <div className="relative z-10 px-5 py-4.5 sm:px-8 sm:py-5 lg:px-10 lg:py-6 flex flex-col md:flex-row items-center justify-between gap-5 sm:gap-6">
@@ -96,7 +96,7 @@ export function StudentOfferBanner() {
             {/* Headline with Prominent Glowing 15% Highlight */}
             <h3 className="text-lg sm:text-xl md:text-2xl font-black text-white leading-tight tracking-tight">
               Get{" "}
-              <span className="text-transparent bg-clip-text bg-gradient-to-r from-cyan-300 via-sky-200 to-blue-200 drop-shadow-[0_0_12px_rgba(56,189,248,0.4)]">
+              <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#FFE0A3] via-[#F5A623] to-[#FFD27D]">
                 15% Instant Student Discount
               </span>{" "}
               <br className="hidden sm:inline" />
@@ -150,8 +150,8 @@ export function StudentOfferBanner() {
               aria-label="Copy coupon code STUDENT15"
               className={`inline-flex items-center justify-center gap-2 rounded-xl px-4 sm:px-5 py-2 sm:py-2.5 text-xs font-black tracking-wider shadow-md cursor-pointer transition-all duration-200 border select-none ${
                 copied
-                  ? "bg-emerald-500 hover:bg-emerald-600 text-white border-emerald-400 shadow-[0_0_15px_rgba(16,185,129,0.5)]"
-                  : "bg-[#1455D9] hover:bg-[#0F44B2] text-white border-blue-400/40 shadow-[0_4px_16px_rgba(20,85,217,0.4)] hover:shadow-[0_6px_22px_rgba(20,85,217,0.6)]"
+                  ? "bg-[#1560BD] hover:bg-[#0F4C9A] text-white border-[#F5A623]"
+                  : "bg-[#F5A623] hover:bg-[#D98A10] text-[#102A43] border-[#FFE0A3]/60 shadow-[0_4px_16px_rgba(245,166,35,0.4)]"
               }`}
             >
               <AnimatePresence mode="wait">

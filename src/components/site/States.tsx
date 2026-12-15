@@ -50,21 +50,21 @@ export function EmptyState({
       transition={{ duration: 0.35, ease: "easeOut" }}
       className="flex flex-col items-center justify-center rounded-3xl border border-dashed border-slate-200 dark:border-slate-800 bg-white/80 dark:bg-card/80 backdrop-blur-md px-6 py-16 text-center shadow-xs"
     >
-      <div className="mb-4 flex h-16 w-16 items-center justify-center rounded-2xl bg-blue-50 dark:bg-blue-950/50 text-[#1455D9] shadow-inner ring-1 ring-blue-500/20">
+      <div className="mb-4 flex h-16 w-16 items-center justify-center rounded-2xl bg-blue-50 dark:bg-blue-950/50 text-[#1560BD] shadow-inner ring-1 ring-blue-500/20">
         {icon || <PackageSearch className="h-8 w-8" />}
       </div>
-      <h3 className="text-xl font-bold text-[#0B1736] dark:text-white">{title}</h3>
+      <h3 className="text-xl font-bold text-[#102A43] dark:text-white">{title}</h3>
       <p className="mt-2 max-w-md text-sm text-slate-500 dark:text-slate-400 leading-relaxed">
         {description}
       </p>
       {actionLabel && (
         <motion.div whileHover={{ scale: 1.03 }} whileTap={{ scale: 0.97 }} className="mt-6">
           {actionTo ? (
-            <Button asChild className="rounded-full bg-[#1455D9] hover:bg-[#0F44B2] text-white px-6 font-semibold shadow-sm">
+            <Button asChild className="rounded-full bg-[#1560BD] hover:bg-[#0F4C9A] text-white px-6 font-semibold shadow-sm">
               <Link to={actionTo}>{actionLabel}</Link>
             </Button>
           ) : (
-            <Button onClick={onAction} className="rounded-full bg-[#1455D9] hover:bg-[#0F44B2] text-white px-6 font-semibold shadow-sm">
+            <Button onClick={onAction} className="rounded-full bg-[#1560BD] hover:bg-[#0F4C9A] text-white px-6 font-semibold shadow-sm">
               {actionLabel}
             </Button>
           )}

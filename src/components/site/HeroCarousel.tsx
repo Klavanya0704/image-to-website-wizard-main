@@ -23,10 +23,10 @@ import {
 } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
 
-import heroInnovationImg from "@/assets/hero-emerald-innovation.jpg";
-import hero3dPrintingImg from "@/assets/hero-emerald-3dprinting.jpg";
-import heroLaserCuttingImg from "@/assets/hero-emerald-lasercutting.jpg";
-import heroCncImg from "@/assets/hero-emerald-cnc.jpg";
+import heroInnovationImg from "@/assets/hero-blue-innovation.jpg";
+import hero3dPrintingImg from "@/assets/hero-blue-3dprinting.jpg";
+import heroLaserCuttingImg from "@/assets/hero-blue-lasercutting.jpg";
+import heroCncImg from "@/assets/hero-blue-cnc.jpg";
 import heroRoboticsImg from "@/assets/hero-emerald-robotics.jpg";
 import heroDronesImg from "@/assets/hero-emerald-drones.jpg";
 import heroAcrylicImg from "@/assets/hero-emerald-acrylic.jpg";
@@ -53,6 +53,7 @@ interface SlideData {
   trustItems: TrustItem[];
   image: string;
   imageAlt: string;
+  imageFilter?: string;
   accentGradient: string;
 }
 
@@ -77,8 +78,8 @@ const SLIDES: [SlideData, ...SlideData[]] = [
     ],
     image: heroInnovationImg,
     imageAlt:
-      "AICTE IDEA Lab 3D printer, robotic arm, quadcopter drone, PCB board and innovation lightbulb showcase on glowing emerald platform",
-    accentGradient: "from-[#F5FAF8] via-[#D8F3E6] to-[#00865B]",
+      "AICTE IDEA Lab 3D printer, robotic arm, quadcopter drone, PCB board and innovation lightbulb showcase on glowing gold and royal blue platform",
+    accentGradient: "from-[#FFFFFF] via-[#F0F6FC] to-[#DCEAF7]",
   },
   {
     id: "3d-printing-prototyping",
@@ -100,8 +101,8 @@ const SLIDES: [SlideData, ...SlideData[]] = [
     ],
     image: hero3dPrintingImg,
     imageAlt:
-      "Dual-extruder 3D printer, SLA resin printer, precision filament spools and 3D printed gears on illuminated emerald podium",
-    accentGradient: "from-[#F5FAF8] via-[#CFEFE0] to-[#006B4F]",
+      "Dual-extruder 3D printer, SLA resin printer, precision filament spools and 3D printed gears on illuminated gold and blue podium",
+    accentGradient: "from-[#FFFFFF] via-[#F0F6FC] to-[#D4E6F8]",
   },
   {
     id: "laser-cutting",
@@ -123,8 +124,8 @@ const SLIDES: [SlideData, ...SlideData[]] = [
     ],
     image: heroLaserCuttingImg,
     imageAlt:
-      "Desktop laser cutting and engraving machine actively cutting an intricate mandala pattern on wood with laser-cut gears and emerald acrylic plaque",
-    accentGradient: "from-[#F5FAF8] via-[#D6F3E6] to-[#00865B]",
+      "Desktop laser cutting and engraving machine actively cutting an intricate mandala pattern on wood with laser-cut gears and blue acrylic plaque",
+    accentGradient: "from-[#FFFFFF] via-[#EEF5FC] to-[#D8E9FA]",
   },
   {
     id: "cnc-machining",
@@ -146,8 +147,8 @@ const SLIDES: [SlideData, ...SlideData[]] = [
     ],
     image: heroCncImg,
     imageAlt:
-      "Compact desktop CNC milling machine machining an aluminum aerospace bracket alongside milled gears and carbide end-mills on glowing emerald podium",
-    accentGradient: "from-[#F5FAF8] via-[#CFEFE1] to-[#006B4F]",
+      "Compact desktop CNC milling machine machining an aluminum aerospace bracket alongside milled gears and carbide end-mills on glowing gold and blue podium",
+    accentGradient: "from-[#FFFFFF] via-[#F0F6FC] to-[#D4E6F8]",
   },
   {
     id: "electronics-robotics",
@@ -169,8 +170,9 @@ const SLIDES: [SlideData, ...SlideData[]] = [
     ],
     image: heroRoboticsImg,
     imageAlt:
-      "Articulated robotic manipulator arm, emerald microcontroller PCBs, OLED module and servo actuators on glowing podium",
-    accentGradient: "from-[#F5FAF8] via-[#D4F2E4] to-[#00865B]",
+      "Articulated robotic manipulator arm, microcontroller PCBs, OLED module and servo actuators on glowing podium",
+    imageFilter: "hue-rotate(48deg) saturate(1.08)",
+    accentGradient: "from-[#FFFFFF] via-[#EEF5FC] to-[#D4E6F8]",
   },
   {
     id: "drones-diy-projects",
@@ -192,8 +194,9 @@ const SLIDES: [SlideData, ...SlideData[]] = [
     ],
     image: heroDronesImg,
     imageAlt:
-      "Autonomous carbon-white quadcopter drone, brushless motors, flight controller PCB stack and STEM rover kit on emerald podium",
-    accentGradient: "from-[#F5FAF8] via-[#C9ECE0] to-[#006B4F]",
+      "Autonomous carbon-white quadcopter drone, brushless motors, flight controller PCB stack and STEM rover kit on podium",
+    imageFilter: "hue-rotate(48deg) saturate(1.08)",
+    accentGradient: "from-[#FFFFFF] via-[#F0F6FC] to-[#DCEAF7]",
   },
   {
     id: "acrylic-products",
@@ -215,8 +218,9 @@ const SLIDES: [SlideData, ...SlideData[]] = [
     ],
     image: heroAcrylicImg,
     imageAlt:
-      "Crystal-clear and emerald edge-lit acrylic award prism, stepped display stand, clear organizer box and translucent acrylic sheets on emerald podium",
-    accentGradient: "from-[#F5FAF8] via-[#DAF4E8] to-[#00865B]",
+      "Crystal-clear and blue edge-lit acrylic award prism, stepped display stand, clear organizer box and translucent acrylic sheets on podium",
+    imageFilter: "hue-rotate(48deg) saturate(1.08)",
+    accentGradient: "from-[#FFFFFF] via-[#EEF5FC] to-[#D8E9FA]",
   },
   {
     id: "diy-kits",
@@ -238,8 +242,9 @@ const SLIDES: [SlideData, ...SlideData[]] = [
     ],
     image: heroDiyKitsImg,
     imageAlt:
-      "Open white-and-emerald modular DIY STEM robotics kit case with breadboard, jumper wires, sensors, smart robot rover and precision screwdriver",
-    accentGradient: "from-[#F5FAF8] via-[#CFEFE0] to-[#006B4F]",
+      "Open modular DIY STEM robotics kit case with breadboard, jumper wires, sensors, smart robot rover and precision screwdriver",
+    imageFilter: "hue-rotate(48deg) saturate(1.08)",
+    accentGradient: "from-[#FFFFFF] via-[#F0F6FC] to-[#D4E6F8]",
   },
 ];
 
@@ -341,7 +346,7 @@ export function HeroCarousel() {
     <>
       <section
         aria-label="AICTE IDEA Lab Innovation Showcase Carousel"
-        className="relative w-full overflow-hidden bg-[#F5FAF8] border-b border-[#B9E9D5]/70 shadow-[0_8px_32px_rgba(0,107,79,0.06)] isolate"
+        className="relative w-full overflow-hidden bg-[#F0F6FC] border-b border-[#D6E2EE] shadow-[0_8px_32px_rgba(16,42,67,0.08)] isolate"
         onTouchStart={handleTouchStart}
         onTouchEnd={handleTouchEnd}
       >
@@ -357,25 +362,32 @@ export function HeroCarousel() {
               exit="exit"
               className="absolute inset-0 w-full h-full flex flex-col md:flex-row items-stretch overflow-hidden"
             >
-              {/* ================================================================= */}
-              {/* BACKGROUND BASE GRADIENT & FUTURISTIC LAB AMBIENT GLOW            */}
-              {/* ================================================================= */}
+              {/* Background Base Gradient */}
               <div
                 className={`absolute inset-0 bg-gradient-to-br ${currentSlide.accentGradient} opacity-95 pointer-events-none`}
               />
 
-              {/* Subtle Soft Mint Radial Illumination behind 3D Podium */}
+              {/* Subtle Soft Blue Radial Illumination behind 3D Podium */}
               <div
                 className="hidden md:block absolute right-[4%] top-1/2 -translate-y-1/2 w-[56%] h-[110%] rounded-full pointer-events-none"
                 style={{
                   background:
-                    "radial-gradient(circle at center, rgba(185,233,213,0.75) 0%, rgba(0,134,91,0.22) 48%, transparent 74%)",
+                    "radial-gradient(circle at center, rgba(220,234,247,0.85) 0%, rgba(47,122,212,0.22) 48%, transparent 74%)",
                 }}
               />
 
-              {/* ================================================================= */}
-              {/* RIGHT SHOWCASE 3D ARTWORK LAYER (TABLET & DESKTOP)                */}
-              {/* ================================================================= */}
+              {/* Subtle Blueprint Grid on Left Zone */}
+              <div
+                aria-hidden="true"
+                className="hidden md:block absolute left-0 top-0 bottom-0 w-[44%] opacity-[0.35] pointer-events-none z-10"
+                style={{
+                  backgroundImage:
+                    "linear-gradient(to right, rgba(21,96,189,0.08) 1px, transparent 1px), linear-gradient(to bottom, rgba(21,96,189,0.08) 1px, transparent 1px)",
+                  backgroundSize: "34px 34px",
+                }}
+              />
+
+              {/* RIGHT SHOWCASE 3D ARTWORK LAYER (TABLET & DESKTOP) */}
               <div className="hidden md:block absolute right-0 top-0 bottom-0 md:w-[60%] lg:w-[71%] xl:w-[70%] pointer-events-none overflow-hidden">
                 <motion.img
                   src={currentSlide.image}
@@ -385,6 +397,7 @@ export function HeroCarousel() {
                   transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
                   className="w-full h-full object-cover md:object-[78%_center] lg:object-right select-none"
                   style={{
+                    filter: currentSlide.imageFilter,
                     WebkitMaskImage:
                       "linear-gradient(to right, transparent 0%, rgba(0,0,0,0.45) 14%, rgba(0,0,0,1) 30%)",
                     maskImage:
@@ -393,9 +406,7 @@ export function HeroCarousel() {
                 />
               </div>
 
-              {/* ================================================================= */}
-              {/* ORGANIC FLOWING WHITE WAVES & LAYERED EMERALD RIBBONS (SVG)       */}
-              {/* ================================================================= */}
+              {/* ORGANIC FLOWING WHITE WAVES & LAYERED ROYAL BLUE + GOLD RIBBONS (SVG) */}
               <svg
                 viewBox="0 0 1440 540"
                 preserveAspectRatio="none"
@@ -404,14 +415,14 @@ export function HeroCarousel() {
               >
                 <defs>
                   <linearGradient
-                    id={`mintCornerGrad-${currentSlide.id}`}
+                    id={`iceCornerGrad-${currentSlide.id}`}
                     x1="0%"
                     y1="0%"
                     x2="100%"
                     y2="100%"
                   >
-                    <stop offset="0%" stopColor="#9EDEC3" stopOpacity="0.95" />
-                    <stop offset="100%" stopColor="#DDF5EA" stopOpacity="0.35" />
+                    <stop offset="0%" stopColor="#DCEAF7" stopOpacity="0.95" />
+                    <stop offset="100%" stopColor="#F0F6FC" stopOpacity="0.3" />
                   </linearGradient>
                   <linearGradient
                     id={`whiteWaveGrad-${currentSlide.id}`}
@@ -420,43 +431,43 @@ export function HeroCarousel() {
                     x2="100%"
                     y2="60%"
                   >
-                    <stop offset="0%" stopColor="#FFFFFF" stopOpacity="1" />
-                    <stop offset="82%" stopColor="#FFFFFF" stopOpacity="0.98" />
-                    <stop offset="100%" stopColor="#F5FAF8" stopOpacity="0.9" />
+                    <stop offset="0%" stopColor="#FFFFFF" stopOpacity="0.96" />
+                    <stop offset="82%" stopColor="#FFFFFF" stopOpacity="0.94" />
+                    <stop offset="100%" stopColor="#F0F6FC" stopOpacity="0.72" />
                   </linearGradient>
                   <linearGradient
-                    id={`deepRibbonGrad-${currentSlide.id}`}
+                    id={`blueRibbonGrad-${currentSlide.id}`}
                     x1="0%"
                     y1="100%"
                     x2="100%"
                     y2="0%"
                   >
-                    <stop offset="0%" stopColor="#006B4F" stopOpacity="1" />
-                    <stop offset="55%" stopColor="#00865B" stopOpacity="0.95" />
-                    <stop offset="100%" stopColor="#48B88E" stopOpacity="0.7" />
+                    <stop offset="0%" stopColor="#0F4C9A" stopOpacity="1" />
+                    <stop offset="60%" stopColor="#1560BD" stopOpacity="0.95" />
+                    <stop offset="100%" stopColor="#2F7AD4" stopOpacity="0.82" />
                   </linearGradient>
                   <linearGradient
-                    id={`softMintRibbon-${currentSlide.id}`}
+                    id={`goldRibbonGrad-${currentSlide.id}`}
                     x1="0%"
                     y1="0%"
                     x2="100%"
                     y2="100%"
                   >
-                    <stop offset="0%" stopColor="#B9E9D5" stopOpacity="0.65" />
-                    <stop offset="100%" stopColor="#FFFFFF" stopOpacity="0" />
+                    <stop offset="0%" stopColor="#F5A623" stopOpacity="0.95" />
+                    <stop offset="100%" stopColor="#FFE0A3" stopOpacity="0.65" />
                   </linearGradient>
                 </defs>
 
-                {/* Top-Left Soft Mint Curved Corner */}
+                {/* Top-Left Soft Ice Blue Curved Corner */}
                 <path
                   d="M0,0 L165,0 C115,48 62,120 0,185 Z"
-                  fill={`url(#mintCornerGrad-${currentSlide.id})`}
+                  fill={`url(#iceCornerGrad-${currentSlide.id})`}
                 />
 
-                {/* Secondary Translucent Flowing White/Mint Wave (Curved Diagonal Depth) */}
+                {/* Secondary Translucent White/Ice Wave */}
                 <path
                   d="M0,40 C165,10 345,-12 515,48 C645,94 720,225 645,380 C595,475 505,522 425,540 L0,540 Z"
-                  fill="rgba(255, 255, 255, 0.58)"
+                  fill="rgba(255, 255, 255, 0.56)"
                 />
 
                 {/* Primary Sculptural White Organic S-Curve Canvas on Left */}
@@ -465,23 +476,27 @@ export function HeroCarousel() {
                   fill={`url(#whiteWaveGrad-${currentSlide.id})`}
                 />
 
-                {/* Flowing Translucent Mint Curve Sweeping Below */}
+                {/* Flowing Translucent Ice Blue Wave Sweeping Below */}
                 <path
                   d="M210,540 C360,468 545,458 765,495 C950,526 1160,515 1440,420 L1440,540 Z"
-                  fill={`url(#softMintRibbon-${currentSlide.id})`}
+                  fill="rgba(220, 234, 247, 0.55)"
                 />
 
-                {/* Bottom-Left Deep Emerald Flowing Ribbon Accent */}
+                {/* Bottom-Left Royal Blue + Gold Ribbon Swooshes */}
                 <path
-                  d="M0,440 C95,468 205,500 300,540 L0,540 Z"
-                  fill={`url(#deepRibbonGrad-${currentSlide.id})`}
+                  d="M0,435 C105,465 225,500 325,540 L0,540 Z"
+                  fill={`url(#blueRibbonGrad-${currentSlide.id})`}
                 />
-                <path d="M0,488 C75,505 140,522 205,540 L0,540 Z" fill="#004D38" opacity="0.72" />
-
-                {/* Bottom-Right Subtle White Wave Accent */}
                 <path
-                  d="M930,540 C1105,492 1280,485 1440,510 L1440,540 Z"
-                  fill="rgba(255, 255, 255, 0.85)"
+                  d="M0,425 C95,455 215,492 315,540 L285,540 C190,498 85,465 0,440 Z"
+                  fill={`url(#goldRibbonGrad-${currentSlide.id})`}
+                />
+
+                {/* Bottom-Right Royal Blue Wave Accent */}
+                <path
+                  d="M890,540 C1085,488 1280,482 1440,512 L1440,540 Z"
+                  fill={`url(#blueRibbonGrad-${currentSlide.id})`}
+                  opacity="0.88"
                 />
               </svg>
 
@@ -494,53 +509,49 @@ export function HeroCarousel() {
               >
                 <path
                   d="M0,0 L400,0 L400,265 C315,322 145,335 0,290 Z"
-                  fill="rgba(255, 255, 255, 0.92)"
+                  fill="rgba(255, 255, 255, 0.94)"
                 />
-                <path d="M0,0 L120,0 C82,36 42,76 0,110 Z" fill="rgba(185, 233, 213, 0.55)" />
+                <path d="M0,0 L120,0 C82,36 42,76 0,110 Z" fill="rgba(220, 234, 247, 0.7)" />
               </svg>
 
-              {/* Floating Translucent Geometric & Glowing Particle Accents (GPU-friendly) */}
+              {/* Floating Translucent Geometric & Gold Particle Accents */}
               <div
                 aria-hidden="true"
                 className="hidden lg:block absolute inset-0 pointer-events-none z-10 overflow-hidden"
               >
-                <div className="absolute left-[42%] top-[16%] h-4 w-4 rounded-full bg-gradient-to-br from-[#B9E9D5] to-[#00865B] shadow-[0_6px_14px_rgba(0,134,91,0.35)] animate-hero-float" />
-                <div className="absolute left-[39%] bottom-[19%] h-2.5 w-2.5 rounded-full bg-[#00865B]/80 shadow-[0_0_12px_rgba(0,134,91,0.45)] animate-hero-float-reverse" />
-                <div className="absolute left-[50%] top-[24%] h-14 w-14 rounded-full border border-[#00865B]/15 bg-white/20 backdrop-blur-[1px] animate-hero-product" />
-                <div className="absolute right-[3%] bottom-[8%] h-5 w-5 rounded-full bg-gradient-to-br from-[#6EE7B7] to-[#006B4F] shadow-[0_8px_18px_rgba(0,107,79,0.4)] animate-hero-float" />
+                <div className="absolute left-[42%] top-[16%] h-4 w-4 rounded-full bg-gradient-to-br from-[#FFE0A3] to-[#F5A623] shadow-[0_6px_14px_rgba(245,166,35,0.4)] animate-hero-float" />
+                <div className="absolute left-[39%] bottom-[19%] h-2.5 w-2.5 rounded-full bg-[#1560BD]/80 shadow-[0_0_12px_rgba(21,96,189,0.45)] animate-hero-float-reverse" />
+                <div className="absolute left-[50%] top-[24%] h-14 w-14 rounded-full border border-[#1560BD]/15 bg-white/25 backdrop-blur-[1px] animate-hero-product" />
+                <div className="absolute right-[3%] bottom-[8%] h-5 w-5 rounded-full bg-gradient-to-br from-[#FFE0A3] to-[#D98A10] shadow-[0_8px_18px_rgba(217,138,16,0.4)] animate-hero-float" />
               </div>
 
-              {/* ================================================================= */}
-              {/* FOREGROUND CONTENT WRAPPER (ALIGNED TO SITE 1440PX GRID)          */}
-              {/* ================================================================= */}
+              {/* FOREGROUND CONTENT WRAPPER */}
               <div className="relative z-20 mx-auto w-full max-w-[1440px] h-full px-4 sm:px-8 lg:px-14 flex flex-col md:flex-row items-center justify-between">
-                {/* LEFT ZONE: HEADLINE, CTA BUTTONS & TRUST INDICATORS */}
+                {/* LEFT ZONE: BADGE, HEADLINE, CTA BUTTONS & TRUST INDICATORS */}
                 <div className="w-full md:w-[46%] lg:w-[45%] xl:w-[44%] pt-6 pb-3 md:py-6 md:pl-9 lg:pl-8 text-left">
-                  {/* Top Badge */}
+                  {/* Top Royal Blue Pill Badge with Gold Star */}
                   <motion.div
                     initial={{ opacity: 0, y: 10 }}
                     animate={{ opacity: 1, y: 0 }}
                     transition={{ duration: 0.3, delay: 0.04 }}
-                    className="inline-flex items-center gap-2 rounded-full bg-white/95 border border-[#B9E9D5] px-3 py-1 sm:px-3.5 sm:py-1.5 shadow-[0_4px_16px_rgba(0,134,91,0.08)]"
+                    className="inline-flex items-center gap-2 rounded-full bg-[#1560BD] border border-[#2F7AD4] px-3 py-1 sm:px-3.5 sm:py-1.5 shadow-[0_4px_14px_rgba(21,96,189,0.22)]"
                   >
-                    <span className="flex h-4 w-4 items-center justify-center rounded-full bg-amber-100">
-                      <Star className="h-2.5 w-2.5 fill-amber-500 text-amber-500" />
-                    </span>
-                    <span className="text-[10px] sm:text-[11px] font-extrabold uppercase tracking-[0.08em] text-[#14263D]">
+                    <Star className="h-3 w-3 fill-[#F5A623] text-[#F5A623]" />
+                    <span className="text-[10px] sm:text-[11px] font-extrabold uppercase tracking-[0.08em] text-white">
                       {currentSlide.badge}
                     </span>
                   </motion.div>
 
-                  {/* Hero Heading */}
+                  {/* Hero Heading: Royal Blue + Gold Accent + Deep Navy */}
                   <motion.h1
                     initial={{ opacity: 0, y: 14 }}
                     animate={{ opacity: 1, y: 0 }}
                     transition={{ duration: 0.36, delay: 0.1 }}
-                    className="mt-3 sm:mt-4 text-[29px] sm:text-[36px] md:text-[34px] lg:text-[46px] xl:text-[52px] font-extrabold tracking-[-0.025em] leading-[1.08] text-[#14263D]"
+                    className="mt-3 sm:mt-4 text-[29px] sm:text-[36px] md:text-[34px] lg:text-[46px] xl:text-[52px] font-extrabold tracking-[-0.025em] leading-[1.08] text-[#102A43]"
                   >
-                    <span className="block">{currentSlide.headlinePrefix}</span>
+                    <span className="block text-[#1560BD]">{currentSlide.headlinePrefix}</span>
                     <span className="block">
-                      <span className="text-[#00865B]">{currentSlide.headlineHighlight}</span>
+                      <span className="text-[#F5A623]">{currentSlide.headlineHighlight}</span>
                       <span>{currentSlide.headlineSuffix}</span>
                     </span>
                   </motion.h1>
@@ -550,7 +561,7 @@ export function HeroCarousel() {
                     initial={{ opacity: 0, y: 10 }}
                     animate={{ opacity: 1, y: 0 }}
                     transition={{ duration: 0.35, delay: 0.15 }}
-                    className="mt-2.5 sm:mt-3.5 text-[13px] sm:text-[14.5px] md:text-[13.5px] lg:text-[15px] text-[#455A70] leading-relaxed font-medium max-w-[330px] lg:max-w-[430px]"
+                    className="mt-2.5 sm:mt-3.5 text-[13px] sm:text-[14.5px] md:text-[13.5px] lg:text-[15px] text-[#52667A] leading-relaxed font-medium max-w-[330px] lg:max-w-[430px]"
                   >
                     {currentSlide.description}
                   </motion.p>
@@ -564,7 +575,7 @@ export function HeroCarousel() {
                   >
                     <Link
                       to={currentSlide.primaryCtaLink}
-                      className="group/primary inline-flex items-center justify-center gap-2 rounded-full bg-[#00865B] hover:bg-[#006B4F] text-white px-5 md:px-4.5 lg:px-6 h-10 sm:h-11 lg:h-12 text-xs lg:text-sm font-bold shadow-[0_8px_22px_rgba(0,134,91,0.28)] hover:shadow-[0_12px_28px_rgba(0,107,79,0.36)] transition-all duration-200 hover:-translate-y-0.5 cursor-pointer"
+                      className="group/primary inline-flex items-center justify-center gap-2 rounded-full bg-[#F5A623] hover:bg-[#D98A10] text-white px-5 md:px-4.5 lg:px-6 h-10 sm:h-11 lg:h-12 text-xs lg:text-sm font-extrabold shadow-[0_8px_22px_rgba(245,166,35,0.34)] hover:shadow-[0_12px_28px_rgba(217,138,16,0.42)] transition-all duration-200 hover:-translate-y-0.5 cursor-pointer"
                     >
                       <span>{currentSlide.primaryCtaText}</span>
                       <ArrowRight className="h-3.5 w-3.5 lg:h-4 lg:w-4 transition-transform duration-200 group-hover/primary:translate-x-1" />
@@ -574,9 +585,9 @@ export function HeroCarousel() {
                       <button
                         type="button"
                         onClick={() => setIsDemoModalOpen(true)}
-                        className="group/secondary inline-flex items-center justify-center gap-2 rounded-full bg-white/95 hover:bg-[#F5FAF8] text-[#14263D] border border-[#00865B]/45 hover:border-[#00865B] px-4.5 md:px-4 lg:px-6 h-10 sm:h-11 lg:h-12 text-xs lg:text-sm font-bold shadow-xs hover:shadow-md transition-all duration-200 hover:-translate-y-0.5 cursor-pointer"
+                        className="group/secondary inline-flex items-center justify-center gap-2 rounded-full bg-white/95 hover:bg-[#F0F6FC] text-[#102A43] border border-[#1560BD]/40 hover:border-[#1560BD] px-4.5 md:px-4 lg:px-6 h-10 sm:h-11 lg:h-12 text-xs lg:text-sm font-bold shadow-xs hover:shadow-md transition-all duration-200 hover:-translate-y-0.5 cursor-pointer"
                       >
-                        <span className="flex h-4.5 w-4.5 lg:h-5 lg:w-5 items-center justify-center rounded-full bg-[#00865B] text-white transition-transform duration-200 group-hover/secondary:scale-110">
+                        <span className="flex h-4.5 w-4.5 lg:h-5 lg:w-5 items-center justify-center rounded-full bg-[#F5A623] text-white transition-transform duration-200 group-hover/secondary:scale-110">
                           <Play className="h-2.5 w-2.5 fill-white ml-0.5" />
                         </span>
                         <span>{currentSlide.secondaryCtaText}</span>
@@ -584,7 +595,7 @@ export function HeroCarousel() {
                     ) : (
                       <Link
                         to={currentSlide.secondaryCtaLink ?? "/makerspace"}
-                        className="group/secondary inline-flex items-center justify-center gap-2 rounded-full bg-white/95 hover:bg-[#F5FAF8] text-[#14263D] border border-[#00865B]/45 hover:border-[#00865B] px-4.5 md:px-4 lg:px-6 h-10 sm:h-11 lg:h-12 text-xs lg:text-sm font-bold shadow-xs hover:shadow-md transition-all duration-200 hover:-translate-y-0.5 cursor-pointer"
+                        className="group/secondary inline-flex items-center justify-center gap-2 rounded-full bg-white/95 hover:bg-[#F0F6FC] text-[#102A43] border border-[#1560BD]/40 hover:border-[#1560BD] px-4.5 md:px-4 lg:px-6 h-10 sm:h-11 lg:h-12 text-xs lg:text-sm font-bold shadow-xs hover:shadow-md transition-all duration-200 hover:-translate-y-0.5 cursor-pointer"
                       >
                         <span>{currentSlide.secondaryCtaText}</span>
                       </Link>
@@ -596,13 +607,13 @@ export function HeroCarousel() {
                     initial={{ opacity: 0, y: 8 }}
                     animate={{ opacity: 1, y: 0 }}
                     transition={{ duration: 0.32, delay: 0.25 }}
-                    className="mt-4 sm:mt-5 lg:mt-7 flex flex-wrap items-center gap-x-4 lg:gap-x-5 gap-y-1.5 text-[11px] lg:text-xs font-bold text-[#14263D]/85"
+                    className="mt-4 sm:mt-5 lg:mt-7 flex flex-wrap items-center gap-x-4 lg:gap-x-5 gap-y-1.5 text-[11px] lg:text-xs font-bold text-[#102A43]"
                   >
                     {currentSlide.trustItems.map((item) => {
                       const Icon = item.icon;
                       return (
                         <div key={item.label} className="flex items-center gap-1.5">
-                          <Icon className="h-3.5 w-3.5 lg:h-4 lg:w-4 text-[#00865B] shrink-0" />
+                          <Icon className="h-3.5 w-3.5 lg:h-4 lg:w-4 text-[#1560BD] shrink-0" />
                           <span>{item.label}</span>
                         </div>
                       );
@@ -611,18 +622,18 @@ export function HeroCarousel() {
                 </div>
 
                 {/* MOBILE / SMALL-SCREEN ORGANIC 3D SHOWCASE PANEL */}
-                <div className="md:hidden relative w-full flex-1 min-h-[220px] mt-1 mb-10 rounded-3xl overflow-hidden shadow-[0_12px_30px_rgba(0,107,79,0.14)] bg-gradient-to-br from-[#F5FAF8] via-[#D8F3E6] to-[#00865B]/25">
+                <div className="md:hidden relative w-full flex-1 min-h-[220px] mt-1 mb-10 rounded-3xl overflow-hidden shadow-[0_12px_30px_rgba(16,42,67,0.14)] bg-gradient-to-br from-[#FFFFFF] via-[#F0F6FC] to-[#DCEAF7]">
                   <img
                     src={currentSlide.image}
                     alt={currentSlide.imageAlt}
+                    style={{ filter: currentSlide.imageFilter }}
                     className="w-full h-full object-cover object-right select-none"
                   />
-                  {/* Soft Curved Edge Blend on Mobile */}
                   <div
                     className="absolute inset-0 pointer-events-none"
                     style={{
                       background:
-                        "radial-gradient(circle at 20% 20%, rgba(255,255,255,0.45) 0%, transparent 55%)",
+                        "radial-gradient(circle at 20% 20%, rgba(255,255,255,0.4) 0%, transparent 55%)",
                     }}
                   />
                 </div>
@@ -630,14 +641,12 @@ export function HeroCarousel() {
             </motion.div>
           </AnimatePresence>
 
-          {/* ================================================================= */}
-          {/* PREVIOUS & NEXT CAROUSEL ARROWS                                   */}
-          {/* ================================================================= */}
+          {/* PREVIOUS & NEXT CAROUSEL ARROWS */}
           <button
             type="button"
             onClick={handlePrev}
             aria-label="Previous slide"
-            className="hidden sm:flex absolute left-3 lg:left-5 top-1/2 -translate-y-1/2 z-30 h-9 w-9 lg:h-10 lg:w-10 items-center justify-center rounded-full bg-[#14263D]/35 hover:bg-[#00865B] text-white backdrop-blur-md border border-white/40 shadow-md transition-all duration-200 hover:scale-105 active:scale-95 cursor-pointer"
+            className="hidden sm:flex absolute left-3 lg:left-5 top-1/2 -translate-y-1/2 z-30 h-9 w-9 lg:h-10 lg:w-10 items-center justify-center rounded-full bg-[#1560BD]/75 hover:bg-[#0F4C9A] text-white backdrop-blur-md border border-white/50 shadow-md transition-all duration-200 hover:scale-105 active:scale-95 cursor-pointer"
           >
             <ChevronLeft className="h-5 w-5" />
           </button>
@@ -646,14 +655,12 @@ export function HeroCarousel() {
             type="button"
             onClick={handleNext}
             aria-label="Next slide"
-            className="hidden sm:flex absolute right-3 lg:right-5 top-1/2 -translate-y-1/2 z-30 h-9 w-9 lg:h-10 lg:w-10 items-center justify-center rounded-full bg-[#14263D]/35 hover:bg-[#00865B] text-white backdrop-blur-md border border-white/40 shadow-md transition-all duration-200 hover:scale-105 active:scale-95 cursor-pointer"
+            className="hidden sm:flex absolute right-3 lg:right-5 top-1/2 -translate-y-1/2 z-30 h-9 w-9 lg:h-10 lg:w-10 items-center justify-center rounded-full bg-[#1560BD]/75 hover:bg-[#0F4C9A] text-white backdrop-blur-md border border-white/50 shadow-md transition-all duration-200 hover:scale-105 active:scale-95 cursor-pointer"
           >
             <ChevronRight className="h-5 w-5" />
           </button>
 
-          {/* ================================================================= */}
-          {/* BOTTOM PAGINATION INDICATORS                                      */}
-          {/* ================================================================= */}
+          {/* BOTTOM PAGINATION INDICATORS */}
           <div
             role="tablist"
             aria-label="Hero showcase slides"
@@ -671,8 +678,8 @@ export function HeroCarousel() {
                   onClick={() => handleGoToSlide(idx)}
                   className={`h-2.5 rounded-full transition-all duration-300 cursor-pointer ${
                     isActive
-                      ? "w-7 bg-[#00865B] shadow-[0_0_0_3px_rgba(185,233,213,0.9)]"
-                      : "w-2.5 bg-[#94A3B8]/55 hover:bg-[#00865B]/70"
+                      ? "w-7 bg-[#1560BD] shadow-[0_0_0_3px_rgba(245,166,35,0.45)]"
+                      : "w-2.5 bg-[#94A3B8]/60 hover:bg-[#F5A623]"
                   }`}
                 />
               );
@@ -681,9 +688,7 @@ export function HeroCarousel() {
         </div>
       </section>
 
-      {/* ================================================================= */}
-      {/* INTERACTIVE "WATCH DEMO" LAB TOUR MODAL                           */}
-      {/* ================================================================= */}
+      {/* INTERACTIVE "WATCH DEMO" LAB TOUR MODAL */}
       {typeof document !== "undefined" &&
         createPortal(
           <AnimatePresence>
@@ -692,7 +697,7 @@ export function HeroCarousel() {
                 initial={{ opacity: 0 }}
                 animate={{ opacity: 1 }}
                 exit={{ opacity: 0 }}
-                className="fixed inset-0 z-50 flex items-center justify-center bg-[#14263D]/70 backdrop-blur-sm p-4"
+                className="fixed inset-0 z-50 flex items-center justify-center bg-[#102A43]/70 backdrop-blur-sm p-4"
                 onClick={() => setIsDemoModalOpen(false)}
               >
                 <motion.div
@@ -701,19 +706,19 @@ export function HeroCarousel() {
                   exit={{ scale: 0.94, opacity: 0, y: 12 }}
                   transition={{ duration: 0.25 }}
                   onClick={(e) => e.stopPropagation()}
-                  className="relative w-full max-w-2xl rounded-3xl bg-white border border-[#B9E9D5] shadow-2xl overflow-hidden"
+                  className="relative w-full max-w-2xl rounded-3xl bg-white border border-[#D6E2EE] shadow-2xl overflow-hidden"
                 >
                   {/* Modal Header */}
-                  <div className="flex items-center justify-between px-6 py-4 bg-[#F5FAF8] border-b border-[#B9E9D5]/70">
+                  <div className="flex items-center justify-between px-6 py-4 bg-[#F0F6FC] border-b border-[#D6E2EE]">
                     <div className="flex items-center gap-2.5">
-                      <span className="flex h-8 w-8 items-center justify-center rounded-xl bg-[#00865B] text-white">
-                        <Sparkles className="h-4 w-4" />
+                      <span className="flex h-8 w-8 items-center justify-center rounded-xl bg-[#1560BD] text-white">
+                        <Sparkles className="h-4 w-4 text-[#F5A623]" />
                       </span>
                       <div>
-                        <div className="text-[10px] font-extrabold uppercase tracking-wider text-[#00865B]">
+                        <div className="text-[10px] font-extrabold uppercase tracking-wider text-[#1560BD]">
                           AICTE IDEA LAB WALKTHROUGH
                         </div>
-                        <h3 className="text-base font-extrabold text-[#14263D]">
+                        <h3 className="text-base font-extrabold text-[#102A43]">
                           From Digital Concept to Physical Prototype
                         </h3>
                       </div>
@@ -722,7 +727,7 @@ export function HeroCarousel() {
                       type="button"
                       onClick={() => setIsDemoModalOpen(false)}
                       aria-label="Close demo preview"
-                      className="flex h-8 w-8 items-center justify-center rounded-full bg-white border border-slate-200 text-[#14263D] hover:bg-slate-100 cursor-pointer"
+                      className="flex h-8 w-8 items-center justify-center rounded-full bg-white border border-[#D6E2EE] text-[#102A43] hover:bg-[#F0F6FC] cursor-pointer"
                     >
                       <X className="h-4 w-4" />
                     </button>
@@ -730,44 +735,45 @@ export function HeroCarousel() {
 
                   {/* Visual Showcase Preview */}
                   <div className="p-6 space-y-5">
-                    <div className="relative aspect-[16/9] w-full rounded-2xl overflow-hidden border border-[#B9E9D5] bg-[#F5FAF8]">
+                    <div className="relative aspect-[16/9] w-full rounded-2xl overflow-hidden border border-[#D6E2EE] bg-[#F0F6FC]">
                       <img
                         src={heroInnovationImg}
                         alt="AICTE IDEA Lab Interactive Showcase"
                         className="w-full h-full object-cover"
                       />
-                      <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-[#14263D]/90 via-[#14263D]/45 to-transparent p-4 text-white">
-                        <div className="text-xs font-bold uppercase tracking-wider text-[#B9E9D5]">
-                          4 Fabrication Pillars
+                      <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-[#102A43]/90 via-[#102A43]/45 to-transparent p-4 text-white">
+                        <div className="text-xs font-bold uppercase tracking-wider text-[#FFE0A3]">
+                          8 Innovation Categories
                         </div>
                         <div className="text-sm font-semibold mt-0.5">
-                          3D Printing • Laser Cutting • Embedded Electronics • Autonomous Drones
+                          3D Printing • Laser Cutting • CNC Machining • Electronics • Drones &amp;
+                          DIY Kits
                         </div>
                       </div>
                     </div>
 
                     <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 text-left">
-                      <div className="rounded-xl bg-[#F5FAF8] border border-[#B9E9D5]/60 p-3">
-                        <div className="text-xs font-extrabold text-[#00865B]">
+                      <div className="rounded-xl bg-[#F0F6FC] border border-[#D6E2EE] p-3">
+                        <div className="text-xs font-extrabold text-[#1560BD]">
                           01. Design &amp; Shop
                         </div>
-                        <p className="text-xs text-[#455A70] mt-1">
+                        <p className="text-xs text-[#52667A] mt-1">
                           Select verified kits, filaments, PCBs, or upload custom CAD files.
                         </p>
                       </div>
-                      <div className="rounded-xl bg-[#F5FAF8] border border-[#B9E9D5]/60 p-3">
-                        <div className="text-xs font-extrabold text-[#00865B]">
+                      <div className="rounded-xl bg-[#F0F6FC] border border-[#D6E2EE] p-3">
+                        <div className="text-xs font-extrabold text-[#1560BD]">
                           02. Lab Fabrication
                         </div>
-                        <p className="text-xs text-[#455A70] mt-1">
+                        <p className="text-xs text-[#52667A] mt-1">
                           Printed, laser-cut, and QA-tested inside the AICTE IDEA Lab.
                         </p>
                       </div>
-                      <div className="rounded-xl bg-[#F5FAF8] border border-[#B9E9D5]/60 p-3">
-                        <div className="text-xs font-extrabold text-[#00865B]">
+                      <div className="rounded-xl bg-[#F0F6FC] border border-[#D6E2EE] p-3">
+                        <div className="text-xs font-extrabold text-[#1560BD]">
                           03. Fast Delivery
                         </div>
-                        <p className="text-xs text-[#455A70] mt-1">
+                        <p className="text-xs text-[#52667A] mt-1">
                           Campus pickup or direct shipping ready for demos and hackathons.
                         </p>
                       </div>
@@ -777,14 +783,14 @@ export function HeroCarousel() {
                       <Link
                         to="/makerspace"
                         onClick={() => setIsDemoModalOpen(false)}
-                        className="inline-flex items-center justify-center rounded-full border border-[#00865B] text-[#00865B] hover:bg-[#F5FAF8] px-5 py-2 text-xs font-bold transition-colors"
+                        className="inline-flex items-center justify-center rounded-full border border-[#1560BD] text-[#1560BD] hover:bg-[#F0F6FC] px-5 py-2 text-xs font-bold transition-colors"
                       >
                         Visit Makerspace Studio
                       </Link>
                       <Link
                         to="/shop"
                         onClick={() => setIsDemoModalOpen(false)}
-                        className="inline-flex items-center justify-center gap-1.5 rounded-full bg-[#00865B] hover:bg-[#006B4F] text-white px-5 py-2 text-xs font-bold shadow-sm transition-colors"
+                        className="inline-flex items-center justify-center gap-1.5 rounded-full bg-[#F5A623] hover:bg-[#D98A10] text-white px-5 py-2 text-xs font-bold shadow-sm transition-colors"
                       >
                         <span>Explore Store Catalog</span>
                         <ArrowRight className="h-3.5 w-3.5" />

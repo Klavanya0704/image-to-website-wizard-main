@@ -121,7 +121,7 @@ export function ActiveLaserCutterAnimation({ className = "" }: { className?: str
         sheetMarginX + sheetW,
         sheetMarginY + sheetH,
       );
-      woodGrad.addColorStop(0, "#F59E0B"); // Warm honey amber
+      woodGrad.addColorStop(0, "#F5A623"); // Warm honey amber
       woodGrad.addColorStop(0.3, "#D97706");
       woodGrad.addColorStop(0.65, "#B45309"); // Deep golden oak
       woodGrad.addColorStop(0.9, "#92400E");
@@ -252,7 +252,7 @@ export function ActiveLaserCutterAnimation({ className = "" }: { className?: str
 
       // Precision Brass Nozzle
       const nozzleTipY = headY + blockH + 12;
-      ctx.fillStyle = "#F59E0B";
+      ctx.fillStyle = "#F5A623";
       ctx.beginPath();
       ctx.moveTo(headX - 6, headY + blockH);
       ctx.lineTo(headX + 6, headY + blockH);

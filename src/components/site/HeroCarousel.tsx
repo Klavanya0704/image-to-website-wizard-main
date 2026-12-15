@@ -344,349 +344,351 @@ export function HeroCarousel() {
 
   return (
     <>
-      <section
-        aria-label="AICTE IDEA Lab Innovation Showcase Carousel"
-        className="relative w-full overflow-hidden bg-[#F0F6FC] border-b border-[#D6E2EE] shadow-[0_8px_32px_rgba(16,42,67,0.08)] isolate"
-        onTouchStart={handleTouchStart}
-        onTouchEnd={handleTouchEnd}
-      >
-        {/* Main Hero Stage Container with Fixed Responsive Height for Smooth Crossfades */}
-        <div className="relative w-full h-[615px] sm:h-[640px] md:h-[460px] lg:h-[510px] xl:h-[540px] overflow-hidden">
-          <AnimatePresence initial={false} custom={direction} mode="sync">
-            <motion.div
-              key={currentSlide.id}
-              custom={direction}
-              variants={slideVariants}
-              initial="enter"
-              animate="center"
-              exit="exit"
-              className="absolute inset-0 w-full h-full flex flex-col md:flex-row items-stretch overflow-hidden"
-            >
-              {/* Background Base Gradient */}
-              <div
-                className={`absolute inset-0 bg-gradient-to-br ${currentSlide.accentGradient} opacity-95 pointer-events-none`}
-              />
+      <div className="mx-auto max-w-[1440px] px-3 sm:px-6 lg:px-8 pt-3 sm:pt-4">
+        <section
+          aria-label="AICTE IDEA Lab Innovation Showcase Carousel"
+          className="relative w-full overflow-hidden rounded-[18px] sm:rounded-[22px] bg-[#F0F6FC] border border-[#D6E2EE] shadow-[0_10px_30px_rgba(16,42,67,0.1)] isolate"
+          onTouchStart={handleTouchStart}
+          onTouchEnd={handleTouchEnd}
+        >
+          {/* Main Hero Stage Container: Centered wide ~2.8:1 marketplace banner */}
+          <div className="relative w-full h-[560px] sm:h-[580px] md:h-[390px] lg:h-[420px] xl:h-[435px] overflow-hidden">
+            <AnimatePresence initial={false} custom={direction} mode="sync">
+              <motion.div
+                key={currentSlide.id}
+                custom={direction}
+                variants={slideVariants}
+                initial="enter"
+                animate="center"
+                exit="exit"
+                className="absolute inset-0 w-full h-full flex flex-col md:flex-row items-stretch overflow-hidden"
+              >
+                {/* Background Base Gradient */}
+                <div
+                  className={`absolute inset-0 bg-gradient-to-br ${currentSlide.accentGradient} opacity-95 pointer-events-none`}
+                />
 
-              {/* Subtle Soft Blue Radial Illumination behind 3D Podium */}
-              <div
-                className="hidden md:block absolute right-[4%] top-1/2 -translate-y-1/2 w-[56%] h-[110%] rounded-full pointer-events-none"
-                style={{
-                  background:
-                    "radial-gradient(circle at center, rgba(220,234,247,0.85) 0%, rgba(47,122,212,0.22) 48%, transparent 74%)",
-                }}
-              />
-
-              {/* Subtle Blueprint Grid on Left Zone */}
-              <div
-                aria-hidden="true"
-                className="hidden md:block absolute left-0 top-0 bottom-0 w-[44%] opacity-[0.35] pointer-events-none z-10"
-                style={{
-                  backgroundImage:
-                    "linear-gradient(to right, rgba(21,96,189,0.08) 1px, transparent 1px), linear-gradient(to bottom, rgba(21,96,189,0.08) 1px, transparent 1px)",
-                  backgroundSize: "34px 34px",
-                }}
-              />
-
-              {/* RIGHT SHOWCASE 3D ARTWORK LAYER (TABLET & DESKTOP) */}
-              <div className="hidden md:block absolute right-0 top-0 bottom-0 md:w-[60%] lg:w-[71%] xl:w-[70%] pointer-events-none overflow-hidden">
-                <motion.img
-                  src={currentSlide.image}
-                  alt={currentSlide.imageAlt}
-                  initial={{ scale: 1.03, opacity: 0.85 }}
-                  animate={{ scale: 1, opacity: 1 }}
-                  transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
-                  className="w-full h-full object-cover md:object-[78%_center] lg:object-right select-none"
+                {/* Subtle Soft Blue Radial Illumination behind 3D Podium */}
+                <div
+                  className="hidden md:block absolute right-[4%] top-1/2 -translate-y-1/2 w-[56%] h-[110%] rounded-full pointer-events-none"
                   style={{
-                    filter: currentSlide.imageFilter,
-                    WebkitMaskImage:
-                      "linear-gradient(to right, transparent 0%, rgba(0,0,0,0.45) 14%, rgba(0,0,0,1) 30%)",
-                    maskImage:
-                      "linear-gradient(to right, transparent 0%, rgba(0,0,0,0.45) 14%, rgba(0,0,0,1) 30%)",
+                    background:
+                      "radial-gradient(circle at center, rgba(220,234,247,0.85) 0%, rgba(47,122,212,0.22) 48%, transparent 74%)",
                   }}
                 />
-              </div>
 
-              {/* ORGANIC FLOWING WHITE WAVES & LAYERED ROYAL BLUE + GOLD RIBBONS (SVG) */}
-              <svg
-                viewBox="0 0 1440 540"
-                preserveAspectRatio="none"
-                aria-hidden="true"
-                className="hidden md:block absolute inset-0 w-full h-full pointer-events-none z-10"
-              >
-                <defs>
-                  <linearGradient
-                    id={`iceCornerGrad-${currentSlide.id}`}
-                    x1="0%"
-                    y1="0%"
-                    x2="100%"
-                    y2="100%"
-                  >
-                    <stop offset="0%" stopColor="#DCEAF7" stopOpacity="0.95" />
-                    <stop offset="100%" stopColor="#F0F6FC" stopOpacity="0.3" />
-                  </linearGradient>
-                  <linearGradient
-                    id={`whiteWaveGrad-${currentSlide.id}`}
-                    x1="0%"
-                    y1="0%"
-                    x2="100%"
-                    y2="60%"
-                  >
-                    <stop offset="0%" stopColor="#FFFFFF" stopOpacity="0.96" />
-                    <stop offset="82%" stopColor="#FFFFFF" stopOpacity="0.94" />
-                    <stop offset="100%" stopColor="#F0F6FC" stopOpacity="0.72" />
-                  </linearGradient>
-                  <linearGradient
-                    id={`blueRibbonGrad-${currentSlide.id}`}
-                    x1="0%"
-                    y1="100%"
-                    x2="100%"
-                    y2="0%"
-                  >
-                    <stop offset="0%" stopColor="#0F4C9A" stopOpacity="1" />
-                    <stop offset="60%" stopColor="#1560BD" stopOpacity="0.95" />
-                    <stop offset="100%" stopColor="#2F7AD4" stopOpacity="0.82" />
-                  </linearGradient>
-                  <linearGradient
-                    id={`goldRibbonGrad-${currentSlide.id}`}
-                    x1="0%"
-                    y1="0%"
-                    x2="100%"
-                    y2="100%"
-                  >
-                    <stop offset="0%" stopColor="#F5A623" stopOpacity="0.95" />
-                    <stop offset="100%" stopColor="#FFE0A3" stopOpacity="0.65" />
-                  </linearGradient>
-                </defs>
-
-                {/* Top-Left Soft Ice Blue Curved Corner */}
-                <path
-                  d="M0,0 L165,0 C115,48 62,120 0,185 Z"
-                  fill={`url(#iceCornerGrad-${currentSlide.id})`}
+                {/* Subtle Blueprint Grid on Left Zone */}
+                <div
+                  aria-hidden="true"
+                  className="hidden md:block absolute left-0 top-0 bottom-0 w-[44%] opacity-[0.35] pointer-events-none z-10"
+                  style={{
+                    backgroundImage:
+                      "linear-gradient(to right, rgba(21,96,189,0.08) 1px, transparent 1px), linear-gradient(to bottom, rgba(21,96,189,0.08) 1px, transparent 1px)",
+                    backgroundSize: "34px 34px",
+                  }}
                 />
 
-                {/* Secondary Translucent White/Ice Wave */}
-                <path
-                  d="M0,40 C165,10 345,-12 515,48 C645,94 720,225 645,380 C595,475 505,522 425,540 L0,540 Z"
-                  fill="rgba(255, 255, 255, 0.56)"
-                />
-
-                {/* Primary Sculptural White Organic S-Curve Canvas on Left */}
-                <path
-                  d="M0,110 C85,42 205,10 365,28 C505,45 588,152 608,268 C628,372 572,480 468,540 L0,540 Z"
-                  fill={`url(#whiteWaveGrad-${currentSlide.id})`}
-                />
-
-                {/* Flowing Translucent Ice Blue Wave Sweeping Below */}
-                <path
-                  d="M210,540 C360,468 545,458 765,495 C950,526 1160,515 1440,420 L1440,540 Z"
-                  fill="rgba(220, 234, 247, 0.55)"
-                />
-
-                {/* Bottom-Left Royal Blue + Gold Ribbon Swooshes */}
-                <path
-                  d="M0,435 C105,465 225,500 325,540 L0,540 Z"
-                  fill={`url(#blueRibbonGrad-${currentSlide.id})`}
-                />
-                <path
-                  d="M0,425 C95,455 215,492 315,540 L285,540 C190,498 85,465 0,440 Z"
-                  fill={`url(#goldRibbonGrad-${currentSlide.id})`}
-                />
-
-                {/* Bottom-Right Royal Blue Wave Accent */}
-                <path
-                  d="M890,540 C1085,488 1280,482 1440,512 L1440,540 Z"
-                  fill={`url(#blueRibbonGrad-${currentSlide.id})`}
-                  opacity="0.88"
-                />
-              </svg>
-
-              {/* Mobile Organic White Curved Backdrop Wave */}
-              <svg
-                viewBox="0 0 400 360"
-                preserveAspectRatio="none"
-                aria-hidden="true"
-                className="md:hidden absolute top-0 left-0 right-0 w-full h-[360px] pointer-events-none z-10"
-              >
-                <path
-                  d="M0,0 L400,0 L400,265 C315,322 145,335 0,290 Z"
-                  fill="rgba(255, 255, 255, 0.94)"
-                />
-                <path d="M0,0 L120,0 C82,36 42,76 0,110 Z" fill="rgba(220, 234, 247, 0.7)" />
-              </svg>
-
-              {/* Floating Translucent Geometric & Gold Particle Accents */}
-              <div
-                aria-hidden="true"
-                className="hidden lg:block absolute inset-0 pointer-events-none z-10 overflow-hidden"
-              >
-                <div className="absolute left-[42%] top-[16%] h-4 w-4 rounded-full bg-gradient-to-br from-[#FFE0A3] to-[#F5A623] shadow-[0_6px_14px_rgba(245,166,35,0.4)] animate-hero-float" />
-                <div className="absolute left-[39%] bottom-[19%] h-2.5 w-2.5 rounded-full bg-[#1560BD]/80 shadow-[0_0_12px_rgba(21,96,189,0.45)] animate-hero-float-reverse" />
-                <div className="absolute left-[50%] top-[24%] h-14 w-14 rounded-full border border-[#1560BD]/15 bg-white/25 backdrop-blur-[1px] animate-hero-product" />
-                <div className="absolute right-[3%] bottom-[8%] h-5 w-5 rounded-full bg-gradient-to-br from-[#FFE0A3] to-[#D98A10] shadow-[0_8px_18px_rgba(217,138,16,0.4)] animate-hero-float" />
-              </div>
-
-              {/* FOREGROUND CONTENT WRAPPER */}
-              <div className="relative z-20 mx-auto w-full max-w-[1440px] h-full px-4 sm:px-8 lg:px-14 flex flex-col md:flex-row items-center justify-between">
-                {/* LEFT ZONE: BADGE, HEADLINE, CTA BUTTONS & TRUST INDICATORS */}
-                <div className="w-full md:w-[46%] lg:w-[45%] xl:w-[44%] pt-6 pb-3 md:py-6 md:pl-9 lg:pl-8 text-left">
-                  {/* Top Royal Blue Pill Badge with Gold Star */}
-                  <motion.div
-                    initial={{ opacity: 0, y: 10 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    transition={{ duration: 0.3, delay: 0.04 }}
-                    className="inline-flex items-center gap-2 rounded-full bg-[#1560BD] border border-[#2F7AD4] px-3 py-1 sm:px-3.5 sm:py-1.5 shadow-[0_4px_14px_rgba(21,96,189,0.22)]"
-                  >
-                    <Star className="h-3 w-3 fill-[#F5A623] text-[#F5A623]" />
-                    <span className="text-[10px] sm:text-[11px] font-extrabold uppercase tracking-[0.08em] text-white">
-                      {currentSlide.badge}
-                    </span>
-                  </motion.div>
-
-                  {/* Hero Heading: Royal Blue + Gold Accent + Deep Navy */}
-                  <motion.h1
-                    initial={{ opacity: 0, y: 14 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    transition={{ duration: 0.36, delay: 0.1 }}
-                    className="mt-3 sm:mt-4 text-[29px] sm:text-[36px] md:text-[34px] lg:text-[46px] xl:text-[52px] font-extrabold tracking-[-0.025em] leading-[1.08] text-[#102A43]"
-                  >
-                    <span className="block text-[#1560BD]">{currentSlide.headlinePrefix}</span>
-                    <span className="block">
-                      <span className="text-[#F5A623]">{currentSlide.headlineHighlight}</span>
-                      <span>{currentSlide.headlineSuffix}</span>
-                    </span>
-                  </motion.h1>
-
-                  {/* Description */}
-                  <motion.p
-                    initial={{ opacity: 0, y: 10 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    transition={{ duration: 0.35, delay: 0.15 }}
-                    className="mt-2.5 sm:mt-3.5 text-[13px] sm:text-[14.5px] md:text-[13.5px] lg:text-[15px] text-[#52667A] leading-relaxed font-medium max-w-[330px] lg:max-w-[430px]"
-                  >
-                    {currentSlide.description}
-                  </motion.p>
-
-                  {/* CTA Action Buttons */}
-                  <motion.div
-                    initial={{ opacity: 0, y: 10 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    transition={{ duration: 0.35, delay: 0.2 }}
-                    className="mt-4 sm:mt-5 lg:mt-6 flex flex-wrap items-center gap-2.5 sm:gap-3"
-                  >
-                    <Link
-                      to={currentSlide.primaryCtaLink}
-                      className="group/primary inline-flex items-center justify-center gap-2 rounded-full bg-[#F5A623] hover:bg-[#D98A10] text-white px-5 md:px-4.5 lg:px-6 h-10 sm:h-11 lg:h-12 text-xs lg:text-sm font-extrabold shadow-[0_8px_22px_rgba(245,166,35,0.34)] hover:shadow-[0_12px_28px_rgba(217,138,16,0.42)] transition-all duration-200 hover:-translate-y-0.5 cursor-pointer"
-                    >
-                      <span>{currentSlide.primaryCtaText}</span>
-                      <ArrowRight className="h-3.5 w-3.5 lg:h-4 lg:w-4 transition-transform duration-200 group-hover/primary:translate-x-1" />
-                    </Link>
-
-                    {currentSlide.isDemoAction ? (
-                      <button
-                        type="button"
-                        onClick={() => setIsDemoModalOpen(true)}
-                        className="group/secondary inline-flex items-center justify-center gap-2 rounded-full bg-white/95 hover:bg-[#F0F6FC] text-[#102A43] border border-[#1560BD]/40 hover:border-[#1560BD] px-4.5 md:px-4 lg:px-6 h-10 sm:h-11 lg:h-12 text-xs lg:text-sm font-bold shadow-xs hover:shadow-md transition-all duration-200 hover:-translate-y-0.5 cursor-pointer"
-                      >
-                        <span className="flex h-4.5 w-4.5 lg:h-5 lg:w-5 items-center justify-center rounded-full bg-[#F5A623] text-white transition-transform duration-200 group-hover/secondary:scale-110">
-                          <Play className="h-2.5 w-2.5 fill-white ml-0.5" />
-                        </span>
-                        <span>{currentSlide.secondaryCtaText}</span>
-                      </button>
-                    ) : (
-                      <Link
-                        to={currentSlide.secondaryCtaLink ?? "/makerspace"}
-                        className="group/secondary inline-flex items-center justify-center gap-2 rounded-full bg-white/95 hover:bg-[#F0F6FC] text-[#102A43] border border-[#1560BD]/40 hover:border-[#1560BD] px-4.5 md:px-4 lg:px-6 h-10 sm:h-11 lg:h-12 text-xs lg:text-sm font-bold shadow-xs hover:shadow-md transition-all duration-200 hover:-translate-y-0.5 cursor-pointer"
-                      >
-                        <span>{currentSlide.secondaryCtaText}</span>
-                      </Link>
-                    )}
-                  </motion.div>
-
-                  {/* Trust Indicators */}
-                  <motion.div
-                    initial={{ opacity: 0, y: 8 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    transition={{ duration: 0.32, delay: 0.25 }}
-                    className="mt-4 sm:mt-5 lg:mt-7 flex flex-wrap items-center gap-x-4 lg:gap-x-5 gap-y-1.5 text-[11px] lg:text-xs font-bold text-[#102A43]"
-                  >
-                    {currentSlide.trustItems.map((item) => {
-                      const Icon = item.icon;
-                      return (
-                        <div key={item.label} className="flex items-center gap-1.5">
-                          <Icon className="h-3.5 w-3.5 lg:h-4 lg:w-4 text-[#1560BD] shrink-0" />
-                          <span>{item.label}</span>
-                        </div>
-                      );
-                    })}
-                  </motion.div>
-                </div>
-
-                {/* MOBILE / SMALL-SCREEN ORGANIC 3D SHOWCASE PANEL */}
-                <div className="md:hidden relative w-full flex-1 min-h-[220px] mt-1 mb-10 rounded-3xl overflow-hidden shadow-[0_12px_30px_rgba(16,42,67,0.14)] bg-gradient-to-br from-[#FFFFFF] via-[#F0F6FC] to-[#DCEAF7]">
-                  <img
+                {/* RIGHT SHOWCASE 3D ARTWORK LAYER (TABLET & DESKTOP) */}
+                <div className="hidden md:block absolute right-0 top-0 bottom-0 md:w-[60%] lg:w-[71%] xl:w-[70%] pointer-events-none overflow-hidden">
+                  <motion.img
                     src={currentSlide.image}
                     alt={currentSlide.imageAlt}
-                    style={{ filter: currentSlide.imageFilter }}
-                    className="w-full h-full object-cover object-right select-none"
-                  />
-                  <div
-                    className="absolute inset-0 pointer-events-none"
+                    initial={{ scale: 1.03, opacity: 0.85 }}
+                    animate={{ scale: 1, opacity: 1 }}
+                    transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
+                    className="w-full h-full object-cover md:object-[78%_center] lg:object-right select-none"
                     style={{
-                      background:
-                        "radial-gradient(circle at 20% 20%, rgba(255,255,255,0.4) 0%, transparent 55%)",
+                      filter: currentSlide.imageFilter,
+                      WebkitMaskImage:
+                        "linear-gradient(to right, transparent 0%, rgba(0,0,0,0.45) 14%, rgba(0,0,0,1) 30%)",
+                      maskImage:
+                        "linear-gradient(to right, transparent 0%, rgba(0,0,0,0.45) 14%, rgba(0,0,0,1) 30%)",
                     }}
                   />
                 </div>
-              </div>
-            </motion.div>
-          </AnimatePresence>
 
-          {/* PREVIOUS & NEXT CAROUSEL ARROWS */}
-          <button
-            type="button"
-            onClick={handlePrev}
-            aria-label="Previous slide"
-            className="hidden sm:flex absolute left-3 lg:left-5 top-1/2 -translate-y-1/2 z-30 h-9 w-9 lg:h-10 lg:w-10 items-center justify-center rounded-full bg-[#1560BD]/75 hover:bg-[#0F4C9A] text-white backdrop-blur-md border border-white/50 shadow-md transition-all duration-200 hover:scale-105 active:scale-95 cursor-pointer"
-          >
-            <ChevronLeft className="h-5 w-5" />
-          </button>
+                {/* ORGANIC FLOWING WHITE WAVES & LAYERED ROYAL BLUE + GOLD RIBBONS (SVG) */}
+                <svg
+                  viewBox="0 0 1440 540"
+                  preserveAspectRatio="none"
+                  aria-hidden="true"
+                  className="hidden md:block absolute inset-0 w-full h-full pointer-events-none z-10"
+                >
+                  <defs>
+                    <linearGradient
+                      id={`iceCornerGrad-${currentSlide.id}`}
+                      x1="0%"
+                      y1="0%"
+                      x2="100%"
+                      y2="100%"
+                    >
+                      <stop offset="0%" stopColor="#DCEAF7" stopOpacity="0.95" />
+                      <stop offset="100%" stopColor="#F0F6FC" stopOpacity="0.3" />
+                    </linearGradient>
+                    <linearGradient
+                      id={`whiteWaveGrad-${currentSlide.id}`}
+                      x1="0%"
+                      y1="0%"
+                      x2="100%"
+                      y2="60%"
+                    >
+                      <stop offset="0%" stopColor="#FFFFFF" stopOpacity="0.96" />
+                      <stop offset="82%" stopColor="#FFFFFF" stopOpacity="0.94" />
+                      <stop offset="100%" stopColor="#F0F6FC" stopOpacity="0.72" />
+                    </linearGradient>
+                    <linearGradient
+                      id={`blueRibbonGrad-${currentSlide.id}`}
+                      x1="0%"
+                      y1="100%"
+                      x2="100%"
+                      y2="0%"
+                    >
+                      <stop offset="0%" stopColor="#0F4C9A" stopOpacity="1" />
+                      <stop offset="60%" stopColor="#1560BD" stopOpacity="0.95" />
+                      <stop offset="100%" stopColor="#2F7AD4" stopOpacity="0.82" />
+                    </linearGradient>
+                    <linearGradient
+                      id={`goldRibbonGrad-${currentSlide.id}`}
+                      x1="0%"
+                      y1="0%"
+                      x2="100%"
+                      y2="100%"
+                    >
+                      <stop offset="0%" stopColor="#F5A623" stopOpacity="0.95" />
+                      <stop offset="100%" stopColor="#FFE0A3" stopOpacity="0.65" />
+                    </linearGradient>
+                  </defs>
 
-          <button
-            type="button"
-            onClick={handleNext}
-            aria-label="Next slide"
-            className="hidden sm:flex absolute right-3 lg:right-5 top-1/2 -translate-y-1/2 z-30 h-9 w-9 lg:h-10 lg:w-10 items-center justify-center rounded-full bg-[#1560BD]/75 hover:bg-[#0F4C9A] text-white backdrop-blur-md border border-white/50 shadow-md transition-all duration-200 hover:scale-105 active:scale-95 cursor-pointer"
-          >
-            <ChevronRight className="h-5 w-5" />
-          </button>
+                  {/* Top-Left Soft Ice Blue Curved Corner */}
+                  <path
+                    d="M0,0 L165,0 C115,48 62,120 0,185 Z"
+                    fill={`url(#iceCornerGrad-${currentSlide.id})`}
+                  />
 
-          {/* BOTTOM PAGINATION INDICATORS */}
-          <div
-            role="tablist"
-            aria-label="Hero showcase slides"
-            className="absolute bottom-3 sm:bottom-4 inset-x-0 z-30 flex items-center justify-center gap-2.5"
-          >
-            {SLIDES.map((slide, idx) => {
-              const isActive = currentSlideIndex === idx;
-              return (
-                <button
-                  key={slide.id}
-                  type="button"
-                  role="tab"
-                  aria-selected={isActive}
-                  aria-label={`Go to slide ${idx + 1}: ${slide.categoryName}`}
-                  onClick={() => handleGoToSlide(idx)}
-                  className={`h-2.5 rounded-full transition-all duration-300 cursor-pointer ${
-                    isActive
-                      ? "w-7 bg-[#1560BD] shadow-[0_0_0_3px_rgba(245,166,35,0.45)]"
-                      : "w-2.5 bg-[#94A3B8]/60 hover:bg-[#F5A623]"
-                  }`}
-                />
-              );
-            })}
+                  {/* Secondary Translucent White/Ice Wave */}
+                  <path
+                    d="M0,40 C165,10 345,-12 515,48 C645,94 720,225 645,380 C595,475 505,522 425,540 L0,540 Z"
+                    fill="rgba(255, 255, 255, 0.56)"
+                  />
+
+                  {/* Primary Sculptural White Organic S-Curve Canvas on Left */}
+                  <path
+                    d="M0,110 C85,42 205,10 365,28 C505,45 588,152 608,268 C628,372 572,480 468,540 L0,540 Z"
+                    fill={`url(#whiteWaveGrad-${currentSlide.id})`}
+                  />
+
+                  {/* Flowing Translucent Ice Blue Wave Sweeping Below */}
+                  <path
+                    d="M210,540 C360,468 545,458 765,495 C950,526 1160,515 1440,420 L1440,540 Z"
+                    fill="rgba(220, 234, 247, 0.55)"
+                  />
+
+                  {/* Bottom-Left Royal Blue + Gold Ribbon Swooshes */}
+                  <path
+                    d="M0,435 C105,465 225,500 325,540 L0,540 Z"
+                    fill={`url(#blueRibbonGrad-${currentSlide.id})`}
+                  />
+                  <path
+                    d="M0,425 C95,455 215,492 315,540 L285,540 C190,498 85,465 0,440 Z"
+                    fill={`url(#goldRibbonGrad-${currentSlide.id})`}
+                  />
+
+                  {/* Bottom-Right Royal Blue Wave Accent */}
+                  <path
+                    d="M890,540 C1085,488 1280,482 1440,512 L1440,540 Z"
+                    fill={`url(#blueRibbonGrad-${currentSlide.id})`}
+                    opacity="0.88"
+                  />
+                </svg>
+
+                {/* Mobile Organic White Curved Backdrop Wave */}
+                <svg
+                  viewBox="0 0 400 360"
+                  preserveAspectRatio="none"
+                  aria-hidden="true"
+                  className="md:hidden absolute top-0 left-0 right-0 w-full h-[360px] pointer-events-none z-10"
+                >
+                  <path
+                    d="M0,0 L400,0 L400,265 C315,322 145,335 0,290 Z"
+                    fill="rgba(255, 255, 255, 0.94)"
+                  />
+                  <path d="M0,0 L120,0 C82,36 42,76 0,110 Z" fill="rgba(220, 234, 247, 0.7)" />
+                </svg>
+
+                {/* Floating Translucent Geometric & Gold Particle Accents */}
+                <div
+                  aria-hidden="true"
+                  className="hidden lg:block absolute inset-0 pointer-events-none z-10 overflow-hidden"
+                >
+                  <div className="absolute left-[42%] top-[16%] h-4 w-4 rounded-full bg-gradient-to-br from-[#FFE0A3] to-[#F5A623] shadow-[0_6px_14px_rgba(245,166,35,0.4)] animate-hero-float" />
+                  <div className="absolute left-[39%] bottom-[19%] h-2.5 w-2.5 rounded-full bg-[#1560BD]/80 shadow-[0_0_12px_rgba(21,96,189,0.45)] animate-hero-float-reverse" />
+                  <div className="absolute left-[50%] top-[24%] h-14 w-14 rounded-full border border-[#1560BD]/15 bg-white/25 backdrop-blur-[1px] animate-hero-product" />
+                  <div className="absolute right-[3%] bottom-[8%] h-5 w-5 rounded-full bg-gradient-to-br from-[#FFE0A3] to-[#D98A10] shadow-[0_8px_18px_rgba(217,138,16,0.4)] animate-hero-float" />
+                </div>
+
+                {/* FOREGROUND CONTENT WRAPPER */}
+                <div className="relative z-20 mx-auto w-full max-w-[1440px] h-full px-4 sm:px-8 lg:px-14 flex flex-col md:flex-row items-center justify-between">
+                  {/* LEFT ZONE: BADGE, HEADLINE, CTA BUTTONS & TRUST INDICATORS */}
+                  <div className="w-full md:w-[46%] lg:w-[45%] xl:w-[44%] pt-6 pb-3 md:py-6 md:pl-9 lg:pl-8 text-left">
+                    {/* Top Royal Blue Pill Badge with Gold Star */}
+                    <motion.div
+                      initial={{ opacity: 0, y: 10 }}
+                      animate={{ opacity: 1, y: 0 }}
+                      transition={{ duration: 0.3, delay: 0.04 }}
+                      className="inline-flex items-center gap-2 rounded-full bg-[#1560BD] border border-[#2F7AD4] px-3 py-1 sm:px-3.5 sm:py-1.5 shadow-[0_4px_14px_rgba(21,96,189,0.22)]"
+                    >
+                      <Star className="h-3 w-3 fill-[#F5A623] text-[#F5A623]" />
+                      <span className="text-[10px] sm:text-[11px] font-extrabold uppercase tracking-[0.08em] text-white">
+                        {currentSlide.badge}
+                      </span>
+                    </motion.div>
+
+                    {/* Hero Heading: Royal Blue + Gold Accent + Deep Navy */}
+                    <motion.h1
+                      initial={{ opacity: 0, y: 14 }}
+                      animate={{ opacity: 1, y: 0 }}
+                      transition={{ duration: 0.36, delay: 0.1 }}
+                      className="mt-2.5 sm:mt-3 text-[28px] sm:text-[34px] md:text-[32px] lg:text-[42px] xl:text-[46px] font-extrabold tracking-[-0.025em] leading-[1.07] text-[#102A43]"
+                    >
+                      <span className="block text-[#1560BD]">{currentSlide.headlinePrefix}</span>
+                      <span className="block">
+                        <span className="text-[#F5A623]">{currentSlide.headlineHighlight}</span>
+                        <span>{currentSlide.headlineSuffix}</span>
+                      </span>
+                    </motion.h1>
+
+                    {/* Description */}
+                    <motion.p
+                      initial={{ opacity: 0, y: 10 }}
+                      animate={{ opacity: 1, y: 0 }}
+                      transition={{ duration: 0.35, delay: 0.15 }}
+                      className="mt-2 sm:mt-2.5 text-[12.5px] sm:text-[14px] md:text-[13px] lg:text-[14.5px] text-[#52667A] leading-snug font-medium max-w-[330px] lg:max-w-[410px]"
+                    >
+                      {currentSlide.description}
+                    </motion.p>
+
+                    {/* CTA Action Buttons */}
+                    <motion.div
+                      initial={{ opacity: 0, y: 10 }}
+                      animate={{ opacity: 1, y: 0 }}
+                      transition={{ duration: 0.35, delay: 0.2 }}
+                      className="mt-3.5 sm:mt-4 lg:mt-5 flex flex-wrap items-center gap-2.5 sm:gap-3"
+                    >
+                      <Link
+                        to={currentSlide.primaryCtaLink}
+                        className="group/primary inline-flex items-center justify-center gap-2 rounded-full bg-[#F5A623] hover:bg-[#D98A10] text-white px-5 md:px-4.5 lg:px-6 h-10 lg:h-11 text-xs lg:text-sm font-extrabold shadow-[0_8px_22px_rgba(245,166,35,0.34)] hover:shadow-[0_12px_28px_rgba(217,138,16,0.42)] transition-all duration-200 hover:-translate-y-0.5 cursor-pointer"
+                      >
+                        <span>{currentSlide.primaryCtaText}</span>
+                        <ArrowRight className="h-3.5 w-3.5 lg:h-4 lg:w-4 transition-transform duration-200 group-hover/primary:translate-x-1" />
+                      </Link>
+
+                      {currentSlide.isDemoAction ? (
+                        <button
+                          type="button"
+                          onClick={() => setIsDemoModalOpen(true)}
+                          className="group/secondary inline-flex items-center justify-center gap-2 rounded-full bg-white/95 hover:bg-[#F0F6FC] text-[#102A43] border border-[#1560BD]/40 hover:border-[#1560BD] px-4.5 md:px-4 lg:px-5 h-10 lg:h-11 text-xs lg:text-sm font-bold shadow-xs hover:shadow-md transition-all duration-200 hover:-translate-y-0.5 cursor-pointer"
+                        >
+                          <span className="flex h-4.5 w-4.5 lg:h-5 lg:w-5 items-center justify-center rounded-full bg-[#F5A623] text-white transition-transform duration-200 group-hover/secondary:scale-110">
+                            <Play className="h-2.5 w-2.5 fill-white ml-0.5" />
+                          </span>
+                          <span>{currentSlide.secondaryCtaText}</span>
+                        </button>
+                      ) : (
+                        <Link
+                          to={currentSlide.secondaryCtaLink ?? "/makerspace"}
+                          className="group/secondary inline-flex items-center justify-center gap-2 rounded-full bg-white/95 hover:bg-[#F0F6FC] text-[#102A43] border border-[#1560BD]/40 hover:border-[#1560BD] px-4.5 md:px-4 lg:px-5 h-10 lg:h-11 text-xs lg:text-sm font-bold shadow-xs hover:shadow-md transition-all duration-200 hover:-translate-y-0.5 cursor-pointer"
+                        >
+                          <span>{currentSlide.secondaryCtaText}</span>
+                        </Link>
+                      )}
+                    </motion.div>
+
+                    {/* Trust Indicators */}
+                    <motion.div
+                      initial={{ opacity: 0, y: 8 }}
+                      animate={{ opacity: 1, y: 0 }}
+                      transition={{ duration: 0.32, delay: 0.25 }}
+                      className="mt-3.5 sm:mt-4 lg:mt-5 flex flex-wrap items-center gap-x-4 lg:gap-x-5 gap-y-1.5 text-[11px] lg:text-xs font-bold text-[#102A43]"
+                    >
+                      {currentSlide.trustItems.map((item) => {
+                        const Icon = item.icon;
+                        return (
+                          <div key={item.label} className="flex items-center gap-1.5">
+                            <Icon className="h-3.5 w-3.5 lg:h-4 lg:w-4 text-[#1560BD] shrink-0" />
+                            <span>{item.label}</span>
+                          </div>
+                        );
+                      })}
+                    </motion.div>
+                  </div>
+
+                  {/* MOBILE / SMALL-SCREEN ORGANIC 3D SHOWCASE PANEL */}
+                  <div className="md:hidden relative w-full flex-1 min-h-[220px] mt-1 mb-10 rounded-3xl overflow-hidden shadow-[0_12px_30px_rgba(16,42,67,0.14)] bg-gradient-to-br from-[#FFFFFF] via-[#F0F6FC] to-[#DCEAF7]">
+                    <img
+                      src={currentSlide.image}
+                      alt={currentSlide.imageAlt}
+                      style={{ filter: currentSlide.imageFilter }}
+                      className="w-full h-full object-cover object-right select-none"
+                    />
+                    <div
+                      className="absolute inset-0 pointer-events-none"
+                      style={{
+                        background:
+                          "radial-gradient(circle at 20% 20%, rgba(255,255,255,0.4) 0%, transparent 55%)",
+                      }}
+                    />
+                  </div>
+                </div>
+              </motion.div>
+            </AnimatePresence>
+
+            {/* PREVIOUS & NEXT CAROUSEL ARROWS */}
+            <button
+              type="button"
+              onClick={handlePrev}
+              aria-label="Previous slide"
+              className="hidden sm:flex absolute left-3 lg:left-5 top-1/2 -translate-y-1/2 z-30 h-9 w-9 lg:h-10 lg:w-10 items-center justify-center rounded-full bg-[#1560BD]/75 hover:bg-[#0F4C9A] text-white backdrop-blur-md border border-white/50 shadow-md transition-all duration-200 hover:scale-105 active:scale-95 cursor-pointer"
+            >
+              <ChevronLeft className="h-5 w-5" />
+            </button>
+
+            <button
+              type="button"
+              onClick={handleNext}
+              aria-label="Next slide"
+              className="hidden sm:flex absolute right-3 lg:right-5 top-1/2 -translate-y-1/2 z-30 h-9 w-9 lg:h-10 lg:w-10 items-center justify-center rounded-full bg-[#1560BD]/75 hover:bg-[#0F4C9A] text-white backdrop-blur-md border border-white/50 shadow-md transition-all duration-200 hover:scale-105 active:scale-95 cursor-pointer"
+            >
+              <ChevronRight className="h-5 w-5" />
+            </button>
+
+            {/* BOTTOM PAGINATION INDICATORS */}
+            <div
+              role="tablist"
+              aria-label="Hero showcase slides"
+              className="absolute bottom-3 sm:bottom-4 inset-x-0 z-30 flex items-center justify-center gap-2.5"
+            >
+              {SLIDES.map((slide, idx) => {
+                const isActive = currentSlideIndex === idx;
+                return (
+                  <button
+                    key={slide.id}
+                    type="button"
+                    role="tab"
+                    aria-selected={isActive}
+                    aria-label={`Go to slide ${idx + 1}: ${slide.categoryName}`}
+                    onClick={() => handleGoToSlide(idx)}
+                    className={`h-2.5 rounded-full transition-all duration-300 cursor-pointer ${
+                      isActive
+                        ? "w-7 bg-[#1560BD] shadow-[0_0_0_3px_rgba(245,166,35,0.45)]"
+                        : "w-2.5 bg-[#94A3B8]/60 hover:bg-[#F5A623]"
+                    }`}
+                  />
+                );
+              })}
+            </div>
           </div>
-        </div>
-      </section>
+        </section>
+      </div>
 
       {/* INTERACTIVE "WATCH DEMO" LAB TOUR MODAL */}
       {typeof document !== "undefined" &&

@@ -10,14 +10,18 @@ import {
   LogOut,
   LayoutDashboard,
   X,
-  Home,
-  Store,
-  Sparkles,
+  Sun,
+  Printer,
+  Scissors,
+  Cog,
+  Cpu,
+  Plane,
+  Layers,
+  Gift,
 } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
 
-import { useStore } from "@/lib/store";
-import { useAuth } from "@/lib/store";
+import { useStore, useAuth } from "@/lib/store";
 import { Logo } from "@/components/site/Logo";
 import { Button } from "@/components/ui/button";
 import {
@@ -29,84 +33,64 @@ import {
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
 import { Sheet, SheetContent, SheetTrigger } from "@/components/ui/sheet";
-import {
-  Icon3DPrinter,
-  IconLaserCutter,
-  IconCncMilling,
-  IconElectronics,
-  IconDrone,
-  IconAcrylic,
-  IconDiyKit,
-} from "@/components/site/CategoryIcons";
+
+const MAIN_NAV_LINKS = [
+  { name: "Home", to: "/" },
+  { name: "Shop", to: "/shop" },
+  { name: "About Us", to: "/about" },
+  { name: "Services", to: "/services" },
+  { name: "Bulk Orders", to: "/bulk-orders" },
+  { name: "Contact Us", to: "/contact" },
+];
 
 const CATEGORIES = [
   {
-    id: "home",
-    name: "Home",
-    to: "/",
-    isHome: true,
-  },
-  {
     id: "3d-printing",
     name: "3D Printing",
-    to: "/category/$slug",
-    params: { slug: "3d-printing" },
-    icon: Icon3DPrinter,
-    bgClass: "bg-[#E8F1FA] text-[#1560BD]",
+    slug: "3d-printing",
+    icon: Printer,
   },
   {
     id: "laser-cutting",
     name: "Laser Cutting",
-    to: "/category/$slug",
-    params: { slug: "laser-cutting" },
-    icon: IconLaserCutter,
-    bgClass: "bg-[#FFF4DC] text-[#D98A10]",
+    slug: "laser-cutting",
+    icon: Scissors,
   },
   {
     id: "cnc-machining",
     name: "CNC Machining",
-    to: "/category/$slug",
-    params: { slug: "cnc-machining" },
-    icon: IconCncMilling,
-    bgClass: "bg-[#E8F1FA] text-[#0F4C9A]",
+    slug: "cnc-machining",
+    icon: Cog,
   },
   {
     id: "electronics",
     name: "Electronics",
-    to: "/category/$slug",
-    params: { slug: "electronics" },
-    icon: IconElectronics,
-    bgClass: "bg-[#E8F1FA] text-[#1560BD]",
+    slug: "electronics",
+    icon: Cpu,
   },
   {
     id: "drones-parts",
     name: "Drones & Parts",
-    to: "/category/$slug",
-    params: { slug: "drones-parts" },
-    icon: IconDrone,
-    bgClass: "bg-[#E8F1FA] text-[#2F7AD4]",
+    slug: "drones-parts",
+    icon: Plane,
   },
   {
     id: "acrylic-products",
     name: "Acrylic Products",
-    to: "/category/$slug",
-    params: { slug: "acrylic-products" },
-    icon: IconAcrylic,
-    bgClass: "bg-[#F0F6FC] text-[#102A43]",
+    slug: "acrylic-products",
+    icon: Layers,
   },
   {
     id: "diy-kits",
     name: "DIY Kits",
-    to: "/category/$slug",
-    params: { slug: "diy-kits" },
-    icon: IconDiyKit,
-    bgClass: "bg-[#FFF4DC] text-[#D98A10]",
+    slug: "diy-kits",
+    icon: Gift,
   },
 ];
 
 const MOBILE_NAV_LINKS = [
   { name: "Home", to: "/" },
-  { name: "Store", to: "/shop" },
+  { name: "Shop", to: "/shop" },
   { name: "Makerspace", to: "/makerspace" },
   { name: "3D Printing", to: "/category/3d-printing" },
   { name: "Laser Cutting", to: "/category/laser-cutting" },
@@ -122,44 +106,64 @@ const MOBILE_NAV_LINKS = [
 ];
 
 export function Header() {
-  const { cartCount, wishlistCount } = useStore();
+  const { cartCount, wishlist } = useStore();
+  const wishlistCount = Array.isArray(wishlist) ? wishlist.length : 0;
   const { user, isAdmin, displayName, signOut } = useAuth();
   const [searchTerm, setSearchTerm] = useState("");
+  const [selectedCategory, setSelectedCategory] = useState<string>("all");
   const [searchFocused, setSearchFocused] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
   const navigate = useNavigate();
 
   const pathname = useRouterState({ select: (s) => s.location.pathname });
-  const isMakerspaceActive = pathname.startsWith("/makerspace") || pathname.startsWith("/services");
-  const isStoreActive = !isMakerspaceActive;
+
+  const selectedCategoryLabel =
+    selectedCategory === "all"
+      ? "All Categories"
+      : (CATEGORIES.find((c) => c.slug === selectedCategory)?.name ?? "All Categories");
 
   const handleSearch = (e: React.FormEvent) => {
     e.preventDefault();
-    if (searchTerm.trim()) {
+    const trimmed = searchTerm.trim();
+    if (selectedCategory !== "all" && !trimmed) {
+      navigate({ to: "/category/$slug", params: { slug: selectedCategory } });
+      return;
+    }
+    if (trimmed) {
       navigate({
         to: "/shop",
-        search: { q: searchTerm.trim() },
+        search: { q: trimmed },
       });
+    } else {
+      navigate({ to: "/shop" });
     }
   };
 
   return (
-    <header className="sticky top-0 z-40 w-full bg-white/95 dark:bg-card/95 backdrop-blur-md border-b border-[#D6E2EE] dark:border-border shadow-xs transition-colors">
-      {/* Top Royal Blue Announcement Bar */}
-      <div className="w-full bg-gradient-to-r from-[#0F4C9A] via-[#1560BD] to-[#2F7AD4] text-white">
-        <div className="mx-auto flex max-w-[1440px] items-center justify-between px-4 sm:px-6 lg:px-10 h-9 text-[11px] sm:text-xs font-medium">
+    <header className="sticky top-0 z-40 w-full bg-white dark:bg-[#102A43] border-b border-[#DCE6F0] dark:border-white/10 shadow-[0_2px_12px_rgba(16,42,67,0.06)] transition-colors">
+      {/* =========================================================================
+          ROW 1 — COMPACT ANNOUNCEMENT BAR
+         ========================================================================= */}
+      <div className="relative overflow-hidden w-full bg-gradient-to-r from-[#0F4C9A] via-[#1560BD] to-[#2F7AD4] text-white">
+        {/* Subtle luminous light sweep highlights */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0"
+          style={{
+            background:
+              "radial-gradient(ellipse 35% 180% at 50% 0%, rgba(160,220,255,0.42) 0%, transparent 70%), radial-gradient(ellipse 25% 140% at 15% 50%, rgba(255,255,255,0.14) 0%, transparent 70%)",
+          }}
+        />
+        <div className="relative z-10 mx-auto flex max-w-[1440px] items-center justify-between px-4 sm:px-6 lg:px-10 h-9 text-[11px] sm:text-xs font-medium">
           <div className="flex items-center gap-2 truncate">
-            <Sparkles className="h-3.5 w-3.5 text-[#F5A623] shrink-0" />
-            <span className="truncate">
-              Welcome to AICTE IDEA Lab —{" "}
-              <span className="font-bold text-[#FFE0A3]">Innovation Meets Creation</span>
-            </span>
+            <Sun className="h-3.5 w-3.5 text-[#FFE0A3] shrink-0" />
+            <span className="truncate">Welcome to AICTE IDEA Lab — Innovation Meets Creation</span>
           </div>
-          <div className="hidden sm:flex items-center gap-3 shrink-0 font-semibold text-white/90">
+          <div className="hidden sm:flex items-center gap-3 shrink-0 font-semibold text-white/95">
             <Link to="/track-order" className="hover:text-[#FFE0A3] transition-colors">
               Track Order
             </Link>
-            <span className="text-white/40">|</span>
+            <span className="text-white/45">|</span>
             <Link to="/contact" className="hover:text-[#FFE0A3] transition-colors">
               Support
             </Link>
@@ -168,160 +172,137 @@ export function Header() {
       </div>
 
       {/* =========================================================================
-          ROW 1 — TOP PRIMARY MAIN HEADER ROW (~86px Height)
+          ROW 2 — MAIN HEADER (Logo | Search with Categories | Account, Wishlist, Cart)
          ========================================================================= */}
-      <div className="mx-auto flex max-w-[1440px] items-center justify-between gap-4 lg:gap-6 px-4 sm:px-6 lg:px-10 h-[86px]">
-        {/* Mobile Hamburger Menu */}
-        <div className="flex items-center gap-2 md:hidden">
-          <Sheet open={mobileOpen} onOpenChange={setMobileOpen}>
-            <SheetTrigger asChild>
-              <Button variant="ghost" size="icon" className="h-11 w-11 text-slate-800">
-                <Menu className="h-6 w-6 text-[#102A43] dark:text-white" />
-                <span className="sr-only">Toggle menu</span>
-              </Button>
-            </SheetTrigger>
-            <SheetContent side="left" className="w-[300px] p-0 flex flex-col bg-card">
-              <div className="border-b border-border p-5 flex items-center justify-between">
-                <Logo />
-                <SheetTrigger asChild>
-                  <Button variant="ghost" size="icon" className="h-9 w-9">
-                    <X className="h-5 w-5" />
-                  </Button>
-                </SheetTrigger>
-              </div>
-
-              {/* Mobile Switcher */}
-              <div className="p-3 border-b border-border bg-slate-50 flex items-center gap-2">
-                <Link
-                  to="/"
-                  onClick={() => setMobileOpen(false)}
-                  className={`flex-1 flex items-center justify-center gap-2 py-2.5 rounded-full text-xs font-semibold ${
-                    isStoreActive
-                      ? "border border-[#D6E2EE] bg-white text-[#102A43] shadow-xs"
-                      : "bg-transparent text-[#52667A]"
-                  }`}
+      <div className="mx-auto flex max-w-[1440px] items-center justify-between gap-2 sm:gap-4 lg:gap-8 px-3 sm:px-6 lg:px-10 h-[72px] sm:h-[80px] bg-white dark:bg-[#102A43]">
+        {/* Mobile Hamburger + Logo */}
+        <div className="flex items-center gap-2 sm:gap-3 shrink-0">
+          <div className="flex items-center md:hidden">
+            <Sheet open={mobileOpen} onOpenChange={setMobileOpen}>
+              <SheetTrigger asChild>
+                <Button
+                  variant="ghost"
+                  size="icon"
+                  className="h-10 w-10 text-[#102A43] dark:text-white"
                 >
-                  <Store className="h-4 w-4 text-[#1560BD]" />
-                  <span>Store</span>
-                </Link>
-
-                <Link
-                  to="/makerspace"
-                  onClick={() => setMobileOpen(false)}
-                  className={`flex-1 flex items-center justify-center gap-2 py-2.5 rounded-full text-xs font-semibold ${
-                    isMakerspaceActive
-                      ? "bg-[#1560BD] text-white shadow-sm"
-                      : "bg-transparent text-[#52667A]"
-                  }`}
-                >
-                  <Sparkles className="h-4 w-4" />
-                  <span>Makerspace</span>
-                </Link>
-              </div>
-
-              {/* Mobile Nav Links */}
-              <nav className="flex-1 overflow-y-auto px-5 py-4 space-y-1">
-                {MOBILE_NAV_LINKS.map((link) => (
-                  <Link
-                    key={link.name}
-                    to={link.to}
-                    onClick={() => setMobileOpen(false)}
-                    className="block py-2.5 px-3 text-sm font-semibold rounded-lg text-[#52667A] hover:text-[#1560BD] hover:bg-[#F0F6FC] transition-all"
-                    activeProps={{ className: "text-[#1560BD] bg-[#E8F1FA] font-bold" }}
-                  >
-                    {link.name}
-                  </Link>
-                ))}
-              </nav>
-            </SheetContent>
-          </Sheet>
-        </div>
-
-        {/* Left: ACTE IDEA LAB Brand + Portal Switcher Buttons */}
-        <div className="flex items-center gap-5 lg:gap-6 shrink-0">
-          <motion.div whileHover={{ scale: 1.02 }} whileTap={{ scale: 0.98 }}>
-            <Logo />
-          </motion.div>
-
-          {/* Portal Switcher Buttons Side-by-Side */}
-          <div className="hidden lg:flex items-center gap-2.5">
-            <motion.div whileHover={{ y: -2, scale: 1.02 }} whileTap={{ scale: 0.98 }}>
-              <Link
-                to="/"
-                className={`h-[46px] border border-[#D6E2EE] bg-white text-[#102A43] px-5 rounded-full font-semibold flex items-center gap-2 hover:bg-[#F0F6FC] hover:border-[#1560BD]/40 transition-all text-sm cursor-pointer shadow-2xs ${
-                  isStoreActive ? "ring-2 ring-[#F5A623]/30 border-[#1560BD]/40 font-bold" : ""
-                }`}
-              >
-                <Store className="h-4.5 w-4.5 text-[#1560BD]" />
-                <span>Store</span>
-              </Link>
-            </motion.div>
-
-            <motion.div whileHover={{ y: -2, scale: 1.02 }} whileTap={{ scale: 0.98 }}>
-              <Link
-                to="/makerspace"
-                className="h-[46px] bg-[#1560BD] hover:bg-[#0F4C9A] text-white px-5 rounded-full font-semibold flex items-center gap-2 shadow-xs hover:shadow transition-all text-sm cursor-pointer"
-              >
-                <Sparkles className="h-4.5 w-4.5 text-[#F5A623]" />
-                <span>Makerspace</span>
-              </Link>
-            </motion.div>
+                  <Menu className="h-5 w-5" />
+                  <span className="sr-only">Toggle menu</span>
+                </Button>
+              </SheetTrigger>
+              <SheetContent side="left" className="w-[300px] p-0 flex flex-col bg-card">
+                <div className="border-b border-border p-5 flex items-center justify-between">
+                  <Logo />
+                  <SheetTrigger asChild>
+                    <Button variant="ghost" size="icon" className="h-9 w-9">
+                      <X className="h-5 w-5" />
+                    </Button>
+                  </SheetTrigger>
+                </div>
+                <nav className="flex-1 overflow-y-auto px-5 py-4 space-y-1">
+                  {MOBILE_NAV_LINKS.map((link) => (
+                    <Link
+                      key={link.name}
+                      to={link.to}
+                      onClick={() => setMobileOpen(false)}
+                      className="block py-2.5 px-3 text-sm font-semibold rounded-lg text-[#52667A] hover:text-[#1560BD] hover:bg-[#F0F6FC] transition-all"
+                      activeProps={{ className: "text-[#1560BD] bg-[#E8F1FA] font-bold" }}
+                    >
+                      {link.name}
+                    </Link>
+                  ))}
+                </nav>
+              </SheetContent>
+            </Sheet>
           </div>
+
+          <Logo />
         </div>
 
-        {/* Center: Interactive Expanding Search Bar */}
+        {/* Center Search Bar with "All Categories" Dropdown + Gold Search Button */}
         <form
           onSubmit={handleSearch}
-          className={`hidden md:flex relative flex-1 mx-2 lg:mx-4 items-center transition-all duration-300 ${
-            searchFocused ? "max-w-2xl" : "max-w-xl"
+          className={`hidden md:flex relative flex-1 max-w-[680px] items-center rounded-full h-[46px] transition-all duration-200 ${
+            searchFocused
+              ? "bg-white border-2 border-[#1560BD] shadow-[0_4px_18px_rgba(21,96,189,0.12)]"
+              : "bg-[#F8FBFE] dark:bg-white/10 border border-[#CBD8E6] dark:border-white/20 hover:border-[#2F7AD4]"
           }`}
         >
-          <div className="w-full relative flex items-center">
-            <input
-              type="search"
-              placeholder="Search for products, materials, services..."
-              value={searchTerm}
-              onFocus={() => setSearchFocused(true)}
-              onBlur={() => setSearchFocused(false)}
-              onChange={(e) => setSearchTerm(e.target.value)}
-              className={`w-full h-[52px] rounded-full pl-6 pr-14 text-sm font-medium text-[#102A43] placeholder:text-[#52667A]/70 outline-none transition-all duration-300 shadow-2xs ${
-                searchFocused
-                  ? "bg-white border-2 border-[#1560BD] shadow-lg shadow-[#1560BD]/10 ring-4 ring-[#1560BD]/15"
-                  : "bg-[#F0F6FC]/90 border border-[#D6E2EE] hover:border-[#2F7AD4]/50"
-              }`}
-            />
-            <motion.button
-              type="submit"
-              whileTap={{ scale: 0.92 }}
-              whileHover={{ scale: 1.08 }}
-              aria-label="Search"
-              className="h-10 w-10 bg-[#F5A623] hover:bg-[#D98A10] rounded-full text-white absolute right-1.5 top-1/2 -translate-y-1/2 transition-colors cursor-pointer flex items-center justify-center shadow-sm"
-            >
-              <Search
-                className={`h-4.5 w-4.5 transition-transform duration-200 ${searchFocused ? "scale-110" : ""}`}
-              />
-            </motion.button>
-          </div>
-        </form>
-
-        {/* Right: Action Controls */}
-        <div className="flex items-center gap-4 sm:gap-5 lg:gap-6 shrink-0">
-          {/* Login / Signup */}
+          {/* All Categories Dropdown */}
           <DropdownMenu>
             <DropdownMenuTrigger asChild>
-              <motion.button
-                whileHover={{ scale: 1.02 }}
-                whileTap={{ scale: 0.98 }}
-                className="h-[46px] px-3.5 rounded-full flex items-center gap-2 text-sm font-semibold text-[#102A43] dark:text-white hover:text-[#1560BD] dark:hover:text-[#FFE0A3] hover:bg-[#F0F6FC] dark:hover:bg-white/10 transition-colors focus:outline-none cursor-pointer"
+              <button
+                type="button"
+                className="flex items-center gap-1.5 pl-4 pr-3 h-full text-xs lg:text-[13px] font-semibold text-[#102A43] dark:text-white whitespace-nowrap hover:text-[#1560BD] dark:hover:text-[#FFE0A3] transition-colors cursor-pointer shrink-0"
               >
-                <div className="h-8 w-8 rounded-full bg-[#E8F1FA] dark:bg-white/15 flex items-center justify-center shrink-0">
-                  <User className="h-4.5 w-4.5 text-[#1560BD] dark:text-[#FFE0A3]" />
+                <span>{selectedCategoryLabel}</span>
+                <ChevronDown className="h-3.5 w-3.5 text-[#52667A] dark:text-slate-300" />
+              </button>
+            </DropdownMenuTrigger>
+            <DropdownMenuContent align="start" className="w-48">
+              <DropdownMenuItem
+                onClick={() => setSelectedCategory("all")}
+                className="cursor-pointer font-semibold"
+              >
+                All Categories
+              </DropdownMenuItem>
+              <DropdownMenuSeparator />
+              {CATEGORIES.map((cat) => (
+                <DropdownMenuItem
+                  key={cat.id}
+                  onClick={() => setSelectedCategory(cat.slug)}
+                  className="cursor-pointer"
+                >
+                  {cat.name}
+                </DropdownMenuItem>
+              ))}
+            </DropdownMenuContent>
+          </DropdownMenu>
+
+          {/* Thin Vertical Divider */}
+          <span className="h-5 w-px bg-[#D6E2EE] dark:bg-white/20 shrink-0" />
+
+          {/* Search Icon + Input */}
+          <Search className="h-4 w-4 text-[#1560BD] dark:text-slate-300 ml-3 shrink-0 pointer-events-none" />
+          <input
+            type="search"
+            placeholder="Search for products, materials, specs..."
+            value={searchTerm}
+            onFocus={() => setSearchFocused(true)}
+            onBlur={() => setSearchFocused(false)}
+            onChange={(e) => setSearchTerm(e.target.value)}
+            className="flex-1 h-full bg-transparent pl-2.5 pr-12 text-xs lg:text-[13.5px] font-medium text-[#102A43] dark:text-white placeholder:text-[#64748B] dark:placeholder:text-slate-300/80 outline-none"
+          />
+
+          {/* Circular Gold Search Button */}
+          <button
+            type="submit"
+            aria-label="Search"
+            className="h-9 w-9 rounded-full bg-[#F5A623] hover:bg-[#D98A10] text-white absolute right-1 top-1/2 -translate-y-1/2 transition-colors cursor-pointer flex items-center justify-center shadow-sm"
+          >
+            <Search className="h-4 w-4" />
+          </button>
+        </form>
+
+        {/* Right: My Account | Wishlist | My Cart */}
+        <div className="flex items-center gap-1.5 sm:gap-4 lg:gap-5 pr-1 sm:pr-0 shrink-0">
+          {/* Account Dropdown */}
+          <DropdownMenu>
+            <DropdownMenuTrigger asChild>
+              <button
+                type="button"
+                className="flex items-center gap-2 px-2 py-1.5 rounded-xl text-left text-[#102A43] dark:text-white hover:bg-[#F0F6FC] dark:hover:bg-white/10 transition-colors cursor-pointer"
+              >
+                <User className="h-5.5 w-5.5 text-[#1560BD] dark:text-[#FFE0A3] shrink-0" />
+                <div className="hidden lg:flex flex-col leading-tight">
+                  <span className="text-[12px] font-extrabold text-[#102A43] dark:text-white">
+                    {user ? `Hi, ${displayName.split(" ")[0]}` : "My Account"}
+                  </span>
+                  <span className="text-[10.5px] font-medium text-[#52667A] dark:text-slate-300 flex items-center gap-0.5">
+                    {user ? "Manage Account" : "Login & Signup"}
+                    <ChevronDown className="h-3 w-3" />
+                  </span>
                 </div>
-                <span className="hidden sm:inline">
-                  {user ? `Hi, ${displayName.split(" ")[0]}` : "Login / Signup"}
-                </span>
-                <ChevronDown className="h-3.5 w-3.5 text-[#52667A] dark:text-slate-300 hidden sm:inline" />
-              </motion.button>
+              </button>
             </DropdownMenuTrigger>
             <DropdownMenuContent align="end" className="w-56 mt-2">
               <DropdownMenuLabel>My Account</DropdownMenuLabel>
@@ -333,7 +314,7 @@ export function Header() {
                       <DropdownMenuItem asChild>
                         <Link
                           to="/admin"
-                          className="flex items-center gap-2 font-semibold text-blue-600"
+                          className="flex items-center gap-2 font-semibold text-[#1560BD]"
                         >
                           <LayoutDashboard className="h-4 w-4" /> Admin Dashboard
                         </Link>
@@ -367,7 +348,7 @@ export function Header() {
               ) : (
                 <>
                   <DropdownMenuItem asChild>
-                    <Link to="/login" className="font-bold text-blue-600">
+                    <Link to="/login" className="font-bold text-[#1560BD]">
                       Login
                     </Link>
                   </DropdownMenuItem>
@@ -383,133 +364,116 @@ export function Header() {
             </DropdownMenuContent>
           </DropdownMenu>
 
-          {/* Wishlist Heart Icon */}
+          {/* Wishlist */}
           <Link
             to="/wishlist"
-            className="relative h-11 w-11 rounded-full flex items-center justify-center text-[#102A43] dark:text-white hover:text-[#1560BD] dark:hover:text-[#FFE0A3] hover:bg-[#F0F6FC] dark:hover:bg-white/10 transition-colors"
+            className="relative flex flex-col items-center justify-center px-2 py-1 rounded-xl text-[#102A43] dark:text-white hover:text-[#1560BD] dark:hover:text-[#FFE0A3] hover:bg-[#F0F6FC] dark:hover:bg-white/10 transition-colors"
             title="Wishlist"
           >
-            <motion.div whileHover={{ scale: 1.15 }} whileTap={{ scale: 0.85 }}>
-              <Heart className="h-5 w-5" />
-            </motion.div>
-            {wishlistCount > 0 && (
-              <span className="absolute top-1 right-1 flex h-4 min-w-[16px] px-1 items-center justify-center rounded-full bg-[#F5A623] text-[10px] font-bold text-[#102A43] shadow-xs">
+            <div className="relative">
+              <Heart className="h-5.5 w-5.5" />
+              <span className="absolute -top-2 -right-2.5 flex h-4.5 min-w-[18px] px-1 items-center justify-center rounded-full bg-[#F5A623] text-[10px] font-extrabold text-[#102A43] shadow-xs">
                 {wishlistCount}
               </span>
-            )}
+            </div>
           </Link>
 
-          {/* Cart Icon with Bounce Micro-Interaction */}
+          {/* Cart */}
           <Link
             to="/cart"
-            className="relative h-11 w-11 rounded-full flex items-center justify-center text-[#102A43] dark:text-white hover:text-[#1560BD] dark:hover:text-[#FFE0A3] hover:bg-[#F0F6FC] dark:hover:bg-white/10 transition-colors group"
-            title="Cart"
+            className="relative flex flex-col items-center justify-center px-2 py-1 rounded-xl text-[#102A43] dark:text-white hover:text-[#1560BD] dark:hover:text-[#FFE0A3] hover:bg-[#F0F6FC] dark:hover:bg-white/10 transition-colors"
+            title="My Cart"
           >
-            <motion.div whileHover={{ scale: 1.15 }} whileTap={{ scale: 0.85 }}>
-              <ShoppingCart className="h-5 w-5 group-hover:text-[#1560BD] dark:group-hover:text-[#FFE0A3] transition-colors" />
-            </motion.div>
-            <AnimatePresence mode="wait">
-              <motion.span
-                key={cartCount}
-                initial={{ scale: 0.4, opacity: 0 }}
-                animate={{ scale: 1, opacity: 1 }}
-                exit={{ scale: 0.4, opacity: 0 }}
-                transition={{ type: "spring", stiffness: 600, damping: 20 }}
-                className="absolute top-1 right-1 flex h-5 min-w-[20px] px-1 items-center justify-center rounded-full bg-[#F5A623] text-[11px] font-extrabold text-[#102A43] shadow-xs"
-              >
-                {cartCount > 0 ? cartCount : 0}
-              </motion.span>
-            </AnimatePresence>
+            <div className="relative">
+              <ShoppingCart className="h-5.5 w-5.5" />
+              <AnimatePresence mode="wait">
+                <motion.span
+                  key={cartCount}
+                  initial={{ scale: 0.5, opacity: 0 }}
+                  animate={{ scale: 1, opacity: 1 }}
+                  exit={{ scale: 0.5, opacity: 0 }}
+                  transition={{ type: "spring", stiffness: 550, damping: 22 }}
+                  className="absolute -top-2 -right-2.5 flex h-4.5 min-w-[18px] px-1 items-center justify-center rounded-full bg-[#F5A623] text-[10px] font-extrabold text-[#102A43] shadow-xs"
+                >
+                  {cartCount}
+                </motion.span>
+              </AnimatePresence>
+            </div>
+            <span className="hidden sm:block text-[10px] font-bold mt-0.5 leading-none">
+              My Cart
+            </span>
           </Link>
         </div>
       </div>
 
       {/* =========================================================================
-          ROW 2 — CATEGORY NAVIGATION BAR with Interactive Hover Physics & layoutId
+          ROW 3 — MAIN NAVIGATION (Centered | Gold Active Underline)
          ========================================================================= */}
-      <div className="border-t border-[#D6E2EE] dark:border-white/10 bg-white dark:bg-[#102A43] shadow-2xs">
-        <div className="mx-auto flex max-w-[1440px] items-center justify-between h-[66px] px-4 sm:px-8 overflow-x-auto no-scrollbar gap-2 sm:gap-3 lg:gap-4">
-          {CATEGORIES.map((cat) => {
-            const isCatActive =
-              cat.id === "home"
-                ? pathname === "/" || pathname === "/shop"
-                : pathname === `/category/${cat.id}` || pathname.startsWith(`/category/${cat.id}`);
-
-            if (cat.isHome) {
-              return (
-                <Link key={cat.id} to="/" className="relative group shrink-0 py-1">
-                  <motion.div
-                    whileHover={{ y: -3 }}
-                    transition={{ duration: 0.2, ease: "easeOut" }}
-                    className={`relative z-10 flex items-center gap-2.5 px-4 py-2.5 rounded-xl cursor-pointer transition-all duration-200 ${
-                      isCatActive
-                        ? "text-[#1560BD] dark:text-[#FFE0A3] font-black"
-                        : "text-[#102A43] dark:text-slate-100 hover:text-[#1560BD] dark:hover:text-[#FFE0A3] font-bold"
-                    }`}
-                  >
-                    <Home
-                      className={`w-4.5 h-4.5 category-icon transition-transform duration-200 group-hover:scale-115 ${
-                        isCatActive
-                          ? "text-[#1560BD] dark:text-[#FFE0A3]"
-                          : "text-[#52667A] dark:text-slate-300 group-hover:text-[#1560BD] dark:group-hover:text-[#FFE0A3]"
-                      }`}
-                    />
-                    <span className="category-text text-[13px] sm:text-sm group-hover:translate-x-0.5 transition-transform duration-200">
-                      {cat.name}
-                    </span>
-                  </motion.div>
-
-                  {/* Animated Background Pill + Gold Underline Indicator */}
-                  {isCatActive && (
-                    <motion.div
-                      layoutId="activeCategoryHeaderPill"
-                      transition={{ type: "spring", stiffness: 400, damping: 30 }}
-                      className="absolute inset-0 rounded-xl bg-[#F0F6FC] dark:bg-white/10 border border-[#D6E2EE] dark:border-white/20 border-b-2 border-b-[#F5A623] shadow-2xs"
-                    />
-                  )}
-                </Link>
-              );
-            }
-
-            const IconComponent = cat.icon!;
-
+      <nav
+        aria-label="Primary navigation"
+        className="hidden md:block w-full bg-white dark:bg-[#102A43] border-t border-b border-[#E5ECF3] dark:border-white/10"
+      >
+        <div className="mx-auto flex max-w-[1440px] items-center justify-center gap-8 lg:gap-11 h-[44px] px-6">
+          {MAIN_NAV_LINKS.map((link) => {
+            const isActive = link.to === "/" ? pathname === "/" : pathname.startsWith(link.to);
             return (
               <Link
-                key={cat.id}
-                to={cat.to as any}
-                params={cat.params as any}
-                className="relative group shrink-0 py-1"
+                key={link.name}
+                to={link.to}
+                className={`relative h-full flex items-center text-[13px] lg:text-[13.5px] font-bold transition-colors whitespace-nowrap ${
+                  isActive
+                    ? "text-[#D98A10] dark:text-[#F5A623]"
+                    : "text-[#102A43] dark:text-slate-100 hover:text-[#1560BD] dark:hover:text-[#FFE0A3]"
+                }`}
               >
-                <motion.div
-                  whileHover={{ y: -3 }}
-                  transition={{ duration: 0.2, ease: "easeOut" }}
-                  className={`relative z-10 flex items-center gap-2.5 px-4 py-2.5 rounded-xl cursor-pointer transition-all duration-200 ${
-                    isCatActive
-                      ? "text-[#1560BD] dark:text-[#FFE0A3] font-black"
-                      : "text-[#102A43] dark:text-slate-100 hover:text-[#1560BD] dark:hover:text-[#FFE0A3] font-bold"
-                  }`}
-                >
-                  <div
-                    className={`category-icon p-1.5 rounded-lg ${cat.bgClass} flex items-center justify-center shrink-0 transition-transform duration-200 group-hover:scale-115 shadow-2xs`}
-                  >
-                    <IconComponent className="w-4 h-4" />
-                  </div>
-                  <span className="category-text text-[13px] sm:text-sm whitespace-nowrap group-hover:translate-x-0.5 transition-transform duration-200">
-                    {cat.name}
-                  </span>
-                </motion.div>
-
-                {/* Animated Background Pill + Gold Underline Indicator */}
-                {isCatActive && (
-                  <motion.div
-                    layoutId="activeCategoryHeaderPill"
-                    transition={{ type: "spring", stiffness: 400, damping: 30 }}
-                    className="absolute inset-0 rounded-xl bg-[#F0F6FC] dark:bg-blue-950/70 border border-[#D6E2EE] border-b-2 border-b-[#F5A623] shadow-2xs"
+                <span>{link.name}</span>
+                {isActive && (
+                  <motion.span
+                    layoutId="activeMainNavUnderline"
+                    transition={{ type: "spring", stiffness: 450, damping: 32 }}
+                    className="absolute bottom-0 inset-x-0 h-[2.5px] rounded-full bg-[#F5A623]"
                   />
                 )}
               </Link>
             );
           })}
+        </div>
+      </nav>
+
+      {/* =========================================================================
+          ROW 4 — CATEGORY NAVIGATION (Icon Above Label + Vertical Separators)
+         ========================================================================= */}
+      <div className="w-full bg-white dark:bg-[#0C2136] border-t md:border-t-0 border-[#E5ECF3] dark:border-white/10">
+        <div className="mx-auto max-w-[1440px] overflow-x-auto no-scrollbar">
+          <div className="grid grid-flow-col auto-cols-[minmax(108px,1fr)] md:grid-cols-7 items-center divide-x divide-[#E2E8F0] dark:divide-white/10 py-2.5 sm:py-3">
+            {CATEGORIES.map((cat) => {
+              const Icon = cat.icon;
+              const isCatActive = pathname.startsWith(`/category/${cat.slug}`);
+              return (
+                <Link
+                  key={cat.id}
+                  to="/category/$slug"
+                  params={{ slug: cat.slug }}
+                  className={`group flex flex-col items-center justify-center gap-1.5 px-2 py-1 text-center transition-colors ${
+                    isCatActive
+                      ? "text-[#1560BD] dark:text-[#FFE0A3]"
+                      : "text-[#102A43] dark:text-slate-100 hover:text-[#1560BD] dark:hover:text-[#FFE0A3]"
+                  }`}
+                >
+                  <Icon
+                    className={`h-6 w-6 sm:h-[26px] sm:w-[26px] stroke-[1.6] transition-transform duration-200 group-hover:-translate-y-0.5 ${
+                      isCatActive
+                        ? "text-[#1560BD] dark:text-[#F5A623]"
+                        : "text-[#1560BD] dark:text-[#93C5FD] group-hover:text-[#F5A623]"
+                    }`}
+                  />
+                  <span className="text-[11px] sm:text-[12.5px] font-bold leading-tight whitespace-nowrap">
+                    {cat.name}
+                  </span>
+                </Link>
+              );
+            })}
+          </div>
         </div>
       </div>
     </header>

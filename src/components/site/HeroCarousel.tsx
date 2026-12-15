@@ -310,21 +310,45 @@ export function HeroCarousel() {
                 className="hidden md:block absolute inset-0 w-full h-full pointer-events-none z-10"
               >
                 <defs>
-                  <linearGradient id={`mintCornerGrad-${currentSlide.id}`} x1="0%" y1="0%" x2="100%" y2="100%">
+                  <linearGradient
+                    id={`mintCornerGrad-${currentSlide.id}`}
+                    x1="0%"
+                    y1="0%"
+                    x2="100%"
+                    y2="100%"
+                  >
                     <stop offset="0%" stopColor="#9EDEC3" stopOpacity="0.95" />
                     <stop offset="100%" stopColor="#DDF5EA" stopOpacity="0.35" />
                   </linearGradient>
-                  <linearGradient id={`whiteWaveGrad-${currentSlide.id}`} x1="0%" y1="0%" x2="100%" y2="60%">
+                  <linearGradient
+                    id={`whiteWaveGrad-${currentSlide.id}`}
+                    x1="0%"
+                    y1="0%"
+                    x2="100%"
+                    y2="60%"
+                  >
                     <stop offset="0%" stopColor="#FFFFFF" stopOpacity="1" />
                     <stop offset="82%" stopColor="#FFFFFF" stopOpacity="0.98" />
                     <stop offset="100%" stopColor="#F5FAF8" stopOpacity="0.9" />
                   </linearGradient>
-                  <linearGradient id={`deepRibbonGrad-${currentSlide.id}`} x1="0%" y1="100%" x2="100%" y2="0%">
+                  <linearGradient
+                    id={`deepRibbonGrad-${currentSlide.id}`}
+                    x1="0%"
+                    y1="100%"
+                    x2="100%"
+                    y2="0%"
+                  >
                     <stop offset="0%" stopColor="#006B4F" stopOpacity="1" />
                     <stop offset="55%" stopColor="#00865B" stopOpacity="0.95" />
                     <stop offset="100%" stopColor="#48B88E" stopOpacity="0.7" />
                   </linearGradient>
-                  <linearGradient id={`softMintRibbon-${currentSlide.id}`} x1="0%" y1="0%" x2="100%" y2="100%">
+                  <linearGradient
+                    id={`softMintRibbon-${currentSlide.id}`}
+                    x1="0%"
+                    y1="0%"
+                    x2="100%"
+                    y2="100%"
+                  >
                     <stop offset="0%" stopColor="#B9E9D5" stopOpacity="0.65" />
                     <stop offset="100%" stopColor="#FFFFFF" stopOpacity="0" />
                   </linearGradient>
@@ -359,11 +383,7 @@ export function HeroCarousel() {
                   d="M0,440 C95,468 205,500 300,540 L0,540 Z"
                   fill={`url(#deepRibbonGrad-${currentSlide.id})`}
                 />
-                <path
-                  d="M0,488 C75,505 140,522 205,540 L0,540 Z"
-                  fill="#004D38"
-                  opacity="0.72"
-                />
+                <path d="M0,488 C75,505 140,522 205,540 L0,540 Z" fill="#004D38" opacity="0.72" />
 
                 {/* Bottom-Right Subtle White Wave Accent */}
                 <path
@@ -383,14 +403,14 @@ export function HeroCarousel() {
                   d="M0,0 L400,0 L400,265 C315,322 145,335 0,290 Z"
                   fill="rgba(255, 255, 255, 0.92)"
                 />
-                <path
-                  d="M0,0 L120,0 C82,36 42,76 0,110 Z"
-                  fill="rgba(185, 233, 213, 0.55)"
-                />
+                <path d="M0,0 L120,0 C82,36 42,76 0,110 Z" fill="rgba(185, 233, 213, 0.55)" />
               </svg>
 
               {/* Floating Translucent Geometric & Glowing Particle Accents (GPU-friendly) */}
-              <div aria-hidden="true" className="hidden lg:block absolute inset-0 pointer-events-none z-10 overflow-hidden">
+              <div
+                aria-hidden="true"
+                className="hidden lg:block absolute inset-0 pointer-events-none z-10 overflow-hidden"
+              >
                 <div className="absolute left-[42%] top-[16%] h-4 w-4 rounded-full bg-gradient-to-br from-[#B9E9D5] to-[#00865B] shadow-[0_6px_14px_rgba(0,134,91,0.35)] animate-hero-float" />
                 <div className="absolute left-[39%] bottom-[19%] h-2.5 w-2.5 rounded-full bg-[#00865B]/80 shadow-[0_0_12px_rgba(0,134,91,0.45)] animate-hero-float-reverse" />
                 <div className="absolute left-[50%] top-[24%] h-14 w-14 rounded-full border border-[#00865B]/15 bg-white/20 backdrop-blur-[1px] animate-hero-product" />
@@ -635,19 +655,25 @@ export function HeroCarousel() {
 
                     <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 text-left">
                       <div className="rounded-xl bg-[#F5FAF8] border border-[#B9E9D5]/60 p-3">
-                        <div className="text-xs font-extrabold text-[#00865B]">01. Design &amp; Shop</div>
+                        <div className="text-xs font-extrabold text-[#00865B]">
+                          01. Design &amp; Shop
+                        </div>
                         <p className="text-xs text-[#455A70] mt-1">
                           Select verified kits, filaments, PCBs, or upload custom CAD files.
                         </p>
                       </div>
                       <div className="rounded-xl bg-[#F5FAF8] border border-[#B9E9D5]/60 p-3">
-                        <div className="text-xs font-extrabold text-[#00865B]">02. Lab Fabrication</div>
+                        <div className="text-xs font-extrabold text-[#00865B]">
+                          02. Lab Fabrication
+                        </div>
                         <p className="text-xs text-[#455A70] mt-1">
                           Printed, laser-cut, and QA-tested inside the AICTE IDEA Lab.
                         </p>
                       </div>
                       <div className="rounded-xl bg-[#F5FAF8] border border-[#B9E9D5]/60 p-3">
-                        <div className="text-xs font-extrabold text-[#00865B]">03. Fast Delivery</div>
+                        <div className="text-xs font-extrabold text-[#00865B]">
+                          03. Fast Delivery
+                        </div>
                         <p className="text-xs text-[#455A70] mt-1">
                           Campus pickup or direct shipping ready for demos and hackathons.
                         </p>
@@ -676,7 +702,7 @@ export function HeroCarousel() {
               </motion.div>
             )}
           </AnimatePresence>,
-          document.body
+          document.body,
         )}
     </>
   );

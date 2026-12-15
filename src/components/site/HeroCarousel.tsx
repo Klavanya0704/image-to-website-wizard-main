@@ -16,14 +16,21 @@ import {
   Layers,
   CheckCircle2,
   Sparkles,
+  Scissors,
+  Settings,
+  Wrench,
   X,
 } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
 
 import heroInnovationImg from "@/assets/hero-emerald-innovation.jpg";
 import hero3dPrintingImg from "@/assets/hero-emerald-3dprinting.jpg";
+import heroLaserCuttingImg from "@/assets/hero-emerald-lasercutting.jpg";
+import heroCncImg from "@/assets/hero-emerald-cnc.jpg";
 import heroRoboticsImg from "@/assets/hero-emerald-robotics.jpg";
 import heroDronesImg from "@/assets/hero-emerald-drones.jpg";
+import heroAcrylicImg from "@/assets/hero-emerald-acrylic.jpg";
+import heroDiyKitsImg from "@/assets/hero-emerald-diykits.jpg";
 
 interface TrustItem {
   icon: React.ComponentType<{ className?: string }>;
@@ -75,7 +82,7 @@ const SLIDES: [SlideData, ...SlideData[]] = [
   },
   {
     id: "3d-printing-prototyping",
-    categoryName: "3D Printing & Prototyping",
+    categoryName: "3D Printing",
     badge: "PRECISION ADDITIVE LAB",
     headlinePrefix: "Design & Print",
     headlineHighlight: "Rapid",
@@ -97,8 +104,54 @@ const SLIDES: [SlideData, ...SlideData[]] = [
     accentGradient: "from-[#F5FAF8] via-[#CFEFE0] to-[#006B4F]",
   },
   {
+    id: "laser-cutting",
+    categoryName: "Laser Cutting",
+    badge: "PRECISION LASER LAB",
+    headlinePrefix: "Precision That Brings",
+    headlineHighlight: "Ideas",
+    headlineSuffix: " to Life",
+    description:
+      "Explore precision laser cutting machines, acrylic designs, engraving materials and maker essentials.",
+    primaryCtaText: "Explore Laser Cutting",
+    primaryCtaLink: "/category/laser-cutting",
+    secondaryCtaText: "Browse Products",
+    secondaryCtaLink: "/shop",
+    trustItems: [
+      { icon: Scissors, label: "High Precision" },
+      { icon: CheckCircle2, label: "Clean Finishing" },
+      { icon: Sparkles, label: "Creative Freedom" },
+    ],
+    image: heroLaserCuttingImg,
+    imageAlt:
+      "Desktop laser cutting and engraving machine actively cutting an intricate mandala pattern on wood with laser-cut gears and emerald acrylic plaque",
+    accentGradient: "from-[#F5FAF8] via-[#D6F3E6] to-[#00865B]",
+  },
+  {
+    id: "cnc-machining",
+    categoryName: "CNC Machining",
+    badge: "PRECISION CNC STUDIO",
+    headlinePrefix: "Engineered For",
+    headlineHighlight: "Exact",
+    headlineSuffix: " Tolerances",
+    description:
+      "Desktop CNC mills, aluminum enclosures, precision gears and hardened carbide end-mills for hardware builds.",
+    primaryCtaText: "Explore CNC Machining",
+    primaryCtaLink: "/category/cnc-machining",
+    secondaryCtaText: "Custom Orders",
+    secondaryCtaLink: "/makerspace",
+    trustItems: [
+      { icon: Settings, label: "Sub-mm Accuracy" },
+      { icon: ShieldCheck, label: "Aluminum & Alloy" },
+      { icon: Wrench, label: "Production Ready" },
+    ],
+    image: heroCncImg,
+    imageAlt:
+      "Compact desktop CNC milling machine machining an aluminum aerospace bracket alongside milled gears and carbide end-mills on glowing emerald podium",
+    accentGradient: "from-[#F5FAF8] via-[#CFEFE1] to-[#006B4F]",
+  },
+  {
     id: "electronics-robotics",
-    categoryName: "Electronics & Robotics",
+    categoryName: "Electronics",
     badge: "EMBEDDED & ROBOTICS HUB",
     headlinePrefix: "Build Smart",
     headlineHighlight: "Connected",
@@ -107,8 +160,8 @@ const SLIDES: [SlideData, ...SlideData[]] = [
       "Microcontrollers, multi-layer PCB boards, sensor modules and articulated robotics actuators for innovators.",
     primaryCtaText: "Shop Electronics",
     primaryCtaLink: "/category/electronics",
-    secondaryCtaText: "Explore Robotics",
-    secondaryCtaLink: "/category/diy-kits",
+    secondaryCtaText: "Browse Products",
+    secondaryCtaLink: "/shop",
     trustItems: [
       { icon: Cpu, label: "ESP32 & Arduino" },
       { icon: CheckCircle2, label: "Tested Modules" },
@@ -121,20 +174,20 @@ const SLIDES: [SlideData, ...SlideData[]] = [
   },
   {
     id: "drones-diy-projects",
-    categoryName: "Drones & DIY Projects",
-    badge: "AERIAL & DIY ENGINEERING",
+    categoryName: "Drones & Parts",
+    badge: "AERIAL ENGINEERING",
     headlinePrefix: "Launch Your",
     headlineHighlight: "Next",
     headlineSuffix: " Drone Build",
     description:
-      "Carbon-fiber quadcopter frames, brushless propulsion systems, flight controllers and complete STEM DIY kits.",
+      "Carbon-fiber quadcopter frames, brushless propulsion systems, flight controllers and aerial hardware.",
     primaryCtaText: "Shop Drones & Parts",
     primaryCtaLink: "/category/drones-parts",
-    secondaryCtaText: "Browse DIY Kits",
-    secondaryCtaLink: "/category/diy-kits",
+    secondaryCtaText: "Browse Products",
+    secondaryCtaLink: "/shop",
     trustItems: [
       { icon: Plane, label: "Flight Tested" },
-      { icon: Zap, label: "Modular STEM Kits" },
+      { icon: Zap, label: "High Efficiency" },
       { icon: ShieldCheck, label: "Fast Dispatch" },
     ],
     image: heroDronesImg,
@@ -142,14 +195,59 @@ const SLIDES: [SlideData, ...SlideData[]] = [
       "Autonomous carbon-white quadcopter drone, brushless motors, flight controller PCB stack and STEM rover kit on emerald podium",
     accentGradient: "from-[#F5FAF8] via-[#C9ECE0] to-[#006B4F]",
   },
+  {
+    id: "acrylic-products",
+    categoryName: "Acrylic Products",
+    badge: "OPTICAL ACRYLIC STUDIO",
+    headlinePrefix: "Crystal Clear",
+    headlineHighlight: "Acrylic",
+    headlineSuffix: " Creations",
+    description:
+      "Custom laser-cut acrylic stands, illuminated trophies, display organizers and precision optical sheets.",
+    primaryCtaText: "Shop Acrylic Products",
+    primaryCtaLink: "/category/acrylic-products",
+    secondaryCtaText: "Browse Products",
+    secondaryCtaLink: "/shop",
+    trustItems: [
+      { icon: Layers, label: "Optical Clarity" },
+      { icon: Sparkles, label: "Edge-Lit Finish" },
+      { icon: CheckCircle2, label: "Custom Sizes" },
+    ],
+    image: heroAcrylicImg,
+    imageAlt:
+      "Crystal-clear and emerald edge-lit acrylic award prism, stepped display stand, clear organizer box and translucent acrylic sheets on emerald podium",
+    accentGradient: "from-[#F5FAF8] via-[#DAF4E8] to-[#00865B]",
+  },
+  {
+    id: "diy-kits",
+    categoryName: "DIY Kits",
+    badge: "HANDS-ON STEM KITS",
+    headlinePrefix: "Learn, Build &",
+    headlineHighlight: "Innovate",
+    headlineSuffix: " Faster",
+    description:
+      "All-in-one modular robotics, IoT and electronics starter kits curated for student makers and hackathons.",
+    primaryCtaText: "Explore DIY Kits",
+    primaryCtaLink: "/category/diy-kits",
+    secondaryCtaText: "Browse Products",
+    secondaryCtaLink: "/shop",
+    trustItems: [
+      { icon: Wrench, label: "All Parts Included" },
+      { icon: Zap, label: "Beginner Friendly" },
+      { icon: Headphones, label: "Step-by-Step Guides" },
+    ],
+    image: heroDiyKitsImg,
+    imageAlt:
+      "Open white-and-emerald modular DIY STEM robotics kit case with breadboard, jumper wires, sensors, smart robot rover and precision screwdriver",
+    accentGradient: "from-[#F5FAF8] via-[#CFEFE0] to-[#006B4F]",
+  },
 ];
 
-const AUTOPLAY_INTERVAL_MS = 6500;
+const AUTOPLAY_INTERVAL_MS = 10000;
 
 export function HeroCarousel() {
   const [currentSlideIndex, setCurrentSlideIndex] = useState<number>(0);
   const [direction, setDirection] = useState<number>(1);
-  const [isHovered, setIsHovered] = useState<boolean>(false);
   const [isDemoModalOpen, setIsDemoModalOpen] = useState<boolean>(false);
   const touchStartX = useRef<number | null>(null);
   const touchStartY = useRef<number | null>(null);
@@ -164,15 +262,15 @@ export function HeroCarousel() {
     });
   }, []);
 
-  // Auto-rotation paused on hover or while demo modal is open
+  // Continuous 10-second auto-slide timer; automatically resets on any manual slide change
   useEffect(() => {
-    if (isHovered || isDemoModalOpen) return;
-    const interval = setInterval(() => {
+    if (isDemoModalOpen) return;
+    const timer = window.setTimeout(() => {
       setDirection(1);
       setCurrentSlideIndex((prev) => (prev + 1) % SLIDES.length);
     }, AUTOPLAY_INTERVAL_MS);
-    return () => clearInterval(interval);
-  }, [isHovered, isDemoModalOpen]);
+    return () => window.clearTimeout(timer);
+  }, [currentSlideIndex, isDemoModalOpen]);
 
   const handleNext = () => {
     setDirection(1);
@@ -191,7 +289,6 @@ export function HeroCarousel() {
   };
 
   const handleTouchStart = (e: React.TouchEvent) => {
-    setIsHovered(true);
     const touch = e.touches[0];
     if (!touch) return;
     touchStartX.current = touch.clientX;
@@ -201,7 +298,6 @@ export function HeroCarousel() {
   const handleTouchEnd = (e: React.TouchEvent) => {
     const touch = e.changedTouches[0];
     if (touchStartX.current === null || touchStartY.current === null || !touch) {
-      setIsHovered(false);
       return;
     }
     const diffX = touchStartX.current - touch.clientX;
@@ -216,7 +312,6 @@ export function HeroCarousel() {
     }
     touchStartX.current = null;
     touchStartY.current = null;
-    setIsHovered(false);
   };
 
   const slideVariants = {
@@ -247,8 +342,6 @@ export function HeroCarousel() {
       <section
         aria-label="AICTE IDEA Lab Innovation Showcase Carousel"
         className="relative w-full overflow-hidden bg-[#F5FAF8] border-b border-[#B9E9D5]/70 shadow-[0_8px_32px_rgba(0,107,79,0.06)] isolate"
-        onMouseEnter={() => setIsHovered(true)}
-        onMouseLeave={() => setIsHovered(false)}
         onTouchStart={handleTouchStart}
         onTouchEnd={handleTouchEnd}
       >

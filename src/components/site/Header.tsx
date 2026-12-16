@@ -11,6 +11,7 @@ import {
   LayoutDashboard,
   X,
   Sun,
+  Moon,
   Printer,
   Scissors,
   Cog,
@@ -106,7 +107,7 @@ const MOBILE_NAV_LINKS = [
 ];
 
 export function Header() {
-  const { cartCount, wishlist } = useStore();
+  const { cartCount, wishlist, theme, toggleTheme } = useStore();
   const wishlistCount = Array.isArray(wishlist) ? wishlist.length : 0;
   const { user, isAdmin, displayName, signOut } = useAuth();
   const [searchTerm, setSearchTerm] = useState("");
@@ -140,7 +141,7 @@ export function Header() {
   };
 
   return (
-    <header className="sticky top-0 z-40 w-full bg-white dark:bg-[#102A43] border-b border-[#DCE6F0] dark:border-white/10 shadow-[0_2px_12px_rgba(16,42,67,0.06)] transition-colors">
+    <header className="sticky top-0 z-40 w-full bg-white dark:bg-[#102A43] border-b border-[#D6E2EE] dark:border-[#294660] shadow-[0_2px_12px_rgba(16,42,67,0.06)] dark:shadow-[0_4px_20px_rgba(2,8,18,0.45)] transition-colors">
       {/* =========================================================================
           ROW 1 — COMPACT ANNOUNCEMENT BAR
          ========================================================================= */}
@@ -218,13 +219,13 @@ export function Header() {
           <Logo />
         </div>
 
-        {/* Center Search Bar with "All Categories" Dropdown + Gold Search Button */}
+        {/* Search Input Container */}
         <form
           onSubmit={handleSearch}
           className={`hidden md:flex relative flex-1 max-w-[680px] items-center rounded-full h-[46px] transition-all duration-200 ${
             searchFocused
-              ? "bg-white border-2 border-[#1560BD] shadow-[0_4px_18px_rgba(21,96,189,0.12)]"
-              : "bg-[#F8FBFE] dark:bg-white/10 border border-[#CBD8E6] dark:border-white/20 hover:border-[#2F7AD4]"
+              ? "bg-white dark:bg-[#193B5B] border-2 border-[#1560BD] dark:border-[#4B91E8] shadow-[0_4px_18px_rgba(21,96,189,0.12)]"
+              : "bg-[#F8FBFE] dark:bg-[#142F4A] border border-[#CBD8E6] dark:border-[#294660] hover:border-[#2F7AD4] dark:hover:border-[#4B91E8]"
           }`}
         >
           {/* All Categories Dropdown */}
@@ -283,8 +284,18 @@ export function Header() {
           </button>
         </form>
 
-        {/* Right: My Account | Wishlist | My Cart */}
-        <div className="flex items-center gap-1.5 sm:gap-4 lg:gap-5 pr-1 sm:pr-0 shrink-0">
+        {/* Right: Theme Toggle | My Account | Wishlist | My Cart */}
+        <div className="flex items-center gap-1 sm:gap-3 lg:gap-4 pr-1 sm:pr-0 shrink-0">
+          {/* Global Light / Dark Theme Toggle */}
+          <button
+            type="button"
+            onClick={toggleTheme}
+            aria-label={theme === "dark" ? "Switch to light mode" : "Switch to dark mode"}
+            title={theme === "dark" ? "Switch to light mode" : "Switch to dark mode"}
+            className="flex h-9 w-9 sm:h-10 sm:w-10 items-center justify-center rounded-full border border-[#D6E2EE] dark:border-[#294660] bg-[#F0F6FC] dark:bg-[#193B5B] text-[#102A43] dark:text-[#F5A623] hover:border-[#1560BD] dark:hover:border-[#F5A623] hover:bg-[#E8F1FA] dark:hover:bg-[#1F4970] transition-all cursor-pointer shrink-0"
+          >
+            {theme === "dark" ? <Sun className="h-4.5 w-4.5" /> : <Moon className="h-4.5 w-4.5" />}
+          </button>
           {/* Account Dropdown */}
           <DropdownMenu>
             <DropdownMenuTrigger asChild>
@@ -411,7 +422,7 @@ export function Header() {
          ========================================================================= */}
       <nav
         aria-label="Primary navigation"
-        className="hidden md:block w-full bg-white dark:bg-[#102A43] border-t border-b border-[#E5ECF3] dark:border-white/10"
+        className="hidden md:block w-full bg-white dark:bg-[#071525] border-t border-b border-[#D6E2EE] dark:border-[#294660]"
       >
         <div className="mx-auto flex max-w-[1440px] items-center justify-center gap-8 lg:gap-11 h-[44px] px-6">
           {MAIN_NAV_LINKS.map((link) => {
@@ -443,9 +454,9 @@ export function Header() {
       {/* =========================================================================
           ROW 4 — CATEGORY NAVIGATION (Icon Above Label + Vertical Separators)
          ========================================================================= */}
-      <div className="w-full bg-white dark:bg-[#0C2136] border-t md:border-t-0 border-[#E5ECF3] dark:border-white/10">
+      <div className="w-full bg-white dark:bg-[#102A43] border-t md:border-t-0 border-[#D6E2EE] dark:border-[#294660]">
         <div className="mx-auto max-w-[1440px] overflow-x-auto no-scrollbar">
-          <div className="grid grid-flow-col auto-cols-[minmax(108px,1fr)] md:grid-cols-7 items-center divide-x divide-[#E2E8F0] dark:divide-white/10 py-2.5 sm:py-3">
+          <div className="grid grid-flow-col auto-cols-[minmax(108px,1fr)] md:grid-cols-7 items-center divide-x divide-[#D6E2EE] dark:divide-[#294660] py-2.5 sm:py-3">
             {CATEGORIES.map((cat) => {
               const Icon = cat.icon;
               const isCatActive = pathname.startsWith(`/category/${cat.slug}`);

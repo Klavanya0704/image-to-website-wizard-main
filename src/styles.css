@@ -75,6 +75,8 @@
   --color-brand-navy: var(--brand-navy);
   --color-brand-ice: var(--brand-ice);
   --color-brand-ice-strong: var(--brand-ice-strong);
+  --color-section: var(--section);
+  --color-elevated: var(--elevated);
   --color-surface: var(--surface);
   --color-surface-foreground: var(--surface-foreground);
   --color-success: var(--success);
@@ -96,16 +98,19 @@
   --brand-grey-border: #d6e2ee;
   --brand-grey-text: #52667a;
 
-  --background: #f0f6fc;
+  /* Light Mode Semantic Surfaces */
+  --background: #ffffff;
+  --section: #f0f6fc;
   --foreground: #102a43;
   --card: #ffffff;
   --card-foreground: #102a43;
+  --elevated: #f0f6fc;
   --popover: #ffffff;
   --popover-foreground: #102a43;
-  --primary: #1560bd; /* Primary Royal Blue */
+  --primary: #1560bd; /* Primary Brand Blue */
   --primary-foreground: #ffffff;
   --primary-glow: #2f7ad4;
-  --secondary: #e8f1fa; /* Ice Blue Secondary */
+  --secondary: #f0f6fc; /* Secondary Section / Ice Blue */
   --secondary-foreground: #1560bd;
   --muted: #f0f6fc;
   --muted-foreground: #52667a;
@@ -118,7 +123,7 @@
   --ring: #1560bd;
   --topbar: #102a43;
   --topbar-foreground: #ffffff;
-  --hero: #e8f1fa;
+  --hero: #f0f6fc;
   --hero-foreground: #102a43;
   --price: #102a43;
   --gold: #f5a623;
@@ -142,57 +147,62 @@
   --sidebar-foreground: #102a43;
   --sidebar-primary: #1560bd;
   --sidebar-primary-foreground: #ffffff;
-  --sidebar-accent: #e8f1fa;
+  --sidebar-accent: #f0f6fc;
   --sidebar-accent-foreground: #1560bd;
   --sidebar-border: #d6e2ee;
   --sidebar-ring: #1560bd;
 }
 
 .dark {
-  --background: #080f22;
-  --foreground: #ffffff;
-  --card: #0d1a38;
-  --card-foreground: #e2e8f0;
-  --popover: #0d1a38;
-  --popover-foreground: #e2e8f0;
-  --primary: #3b82f6;
+  /* Dark Mode Semantic Surfaces (Deep Layered Navy) */
+  --background: #071525;
+  --section: #102a43;
+  --foreground: #f0f6fc;
+  --card: #142f4a;
+  --card-foreground: #f0f6fc;
+  --elevated: #193b5b;
+  --popover: #193b5b;
+  --popover-foreground: #f0f6fc;
+  --primary: #4b91e8;
   --primary-foreground: #ffffff;
-  --primary-glow: #60a5fa;
-  --secondary: #13244c;
-  --secondary-foreground: #ffffff;
-  --muted: #13244c;
-  --muted-foreground: #94a3b8;
-  --accent: #13244c;
-  --accent-foreground: #3b82f6;
+  --primary-glow: #69a7f0;
+  --secondary: #102a43;
+  --secondary-foreground: #f0f6fc;
+  --muted: #102a43;
+  --muted-foreground: #b7c9da;
+  --accent: #193b5b;
+  --accent-foreground: #f5a623;
   --destructive: #ef4444;
   --destructive-foreground: #ffffff;
-  --border: #1e325c;
-  --input: #1e325c;
-  --ring: #3b82f6;
-  --topbar: #080f22;
-  --topbar-foreground: #ffffff;
-  --hero: #0d1a38;
-  --hero-foreground: #ffffff;
-  --price: #38bdf8;
-  --gold: #F5A623;
-  --gold-foreground: #080f22;
-  --surface: #0d1a38;
-  --surface-foreground: #cbd5e1;
-  --success: #22c55e;
-  --warning: #F5A623;
-  --chart-1: #3b82f6;
-  --chart-2: #60a5fa;
-  --chart-3: #22c55e;
-  --chart-4: #F5A623;
-  --chart-5: #38bdf8;
-  --sidebar: #0d1a38;
-  --sidebar-foreground: #cbd5e1;
-  --sidebar-primary: #3b82f6;
-  --sidebar-primary-foreground: #080f22;
-  --sidebar-accent: #13244c;
-  --sidebar-accent-foreground: #3b82f6;
-  --sidebar-border: #1e325c;
-  --sidebar-ring: #3b82f6;
+  --border: #294660;
+  --input: #294660;
+  --ring: #4b91e8;
+  --topbar: #071525;
+  --topbar-foreground: #f0f6fc;
+  --hero: #102a43;
+  --hero-foreground: #f0f6fc;
+  --price: #f0f6fc;
+  --gold: #f5a623;
+  --gold-foreground: #071525;
+  --surface: #142f4a;
+  --surface-foreground: #b7c9da;
+  --success: #4b91e8;
+  --warning: #f5a623;
+  --shadow-card: 0 4px 16px rgba(2, 8, 18, 0.35);
+  --shadow-elevated: 0 12px 32px rgba(2, 8, 18, 0.5);
+  --chart-1: #4b91e8;
+  --chart-2: #69a7f0;
+  --chart-3: #f5a623;
+  --chart-4: #b7c9da;
+  --chart-5: #294660;
+  --sidebar: #102a43;
+  --sidebar-foreground: #f0f6fc;
+  --sidebar-primary: #4b91e8;
+  --sidebar-primary-foreground: #ffffff;
+  --sidebar-accent: #193b5b;
+  --sidebar-accent-foreground: #f5a623;
+  --sidebar-border: #294660;
+  --sidebar-ring: #4b91e8;
 }
 
 @layer base {
@@ -214,6 +224,16 @@
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
     overflow-x: hidden;
+    transition: background-color 220ms ease, color 180ms ease;
+  }
+
+  header,
+  footer,
+  main,
+  section,
+  article,
+  nav {
+    transition: background-color 220ms ease, border-color 220ms ease, color 180ms ease;
   }
 
   h1,

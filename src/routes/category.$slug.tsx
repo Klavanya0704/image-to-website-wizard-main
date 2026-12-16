@@ -317,7 +317,7 @@ function CategoryDetail() {
                       placeholder="Filter title or spec..."
                       value={searchTerm}
                       onChange={(e) => setSearchTerm(e.target.value)}
-                      className="w-full rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50/70 dark:bg-card pl-8.5 pr-3 py-2 text-xs font-medium text-slate-800 dark:text-slate-200 placeholder:text-slate-400 focus:border-[#1560BD] hover:border-slate-300 focus:bg-white focus:outline-none transition-all"
+                      className="w-full rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50/70 dark:bg-card pl-8.5 pr-3 py-2 text-xs font-medium text-slate-800 dark:text-slate-200 placeholder:text-slate-400 focus:border-[#1560BD] hover:border-slate-300 focus:bg-white dark:bg-[#142F4A] focus:outline-none transition-all"
                     />
                   </div>
                 </div>
@@ -397,12 +397,12 @@ function CategoryDetail() {
             <div className="flex-1 min-w-0">
               {/* Mobile Filter Toggle Button */}
               <div className="flex lg:hidden items-center justify-between pb-4 mb-4 border-b border-slate-200 dark:border-slate-800">
-                <span className="text-xs font-semibold text-[#52667A]">
+                <span className="text-xs font-semibold text-[#52667A] dark:text-[#B7C9DA]">
                   {sortedProducts.length} Products
                 </span>
                 <button
                   onClick={() => setMobileFiltersOpen(true)}
-                  className="flex items-center gap-1.5 rounded-xl border border-slate-200 bg-white px-3.5 py-2 text-xs font-bold text-[#102A43] shadow-2xs cursor-pointer hover:border-blue-400 transition-colors"
+                  className="flex items-center gap-1.5 rounded-xl border border-slate-200 bg-white dark:bg-[#142F4A] px-3.5 py-2 text-xs font-bold text-[#102A43] dark:text-[#F0F6FC] shadow-2xs cursor-pointer hover:border-blue-400 transition-colors"
                 >
                   <SlidersHorizontal className="h-3.5 w-3.5" /> Filters
                 </button>

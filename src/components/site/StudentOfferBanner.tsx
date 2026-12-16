@@ -80,8 +80,8 @@ export function StudentOfferBanner() {
         </motion.div>
 
         {/* Decorative Ticket Side Notches (Desktop & Tablet) */}
-        <div className="absolute -left-3.5 top-1/2 -translate-y-1/2 w-7 h-7 rounded-full bg-[#F0F6FC] dark:bg-background border border-[#2F7AD4]/40 shadow-inner hidden sm:block z-20 pointer-events-none" />
-        <div className="absolute -right-3.5 top-1/2 -translate-y-1/2 w-7 h-7 rounded-full bg-[#F0F6FC] dark:bg-background border border-[#2F7AD4]/40 shadow-inner hidden sm:block z-20 pointer-events-none" />
+        <div className="absolute -left-3.5 top-1/2 -translate-y-1/2 w-7 h-7 rounded-full bg-background border border-[#2F7AD4]/40 shadow-inner hidden sm:block z-20 pointer-events-none" />
+        <div className="absolute -right-3.5 top-1/2 -translate-y-1/2 w-7 h-7 rounded-full bg-background border border-[#2F7AD4]/40 shadow-inner hidden sm:block z-20 pointer-events-none" />
 
         {/* Main Content Layout */}
         <div className="relative z-10 px-5 py-4.5 sm:px-8 sm:py-5 lg:px-10 lg:py-6 flex flex-col md:flex-row items-center justify-between gap-5 sm:gap-6">

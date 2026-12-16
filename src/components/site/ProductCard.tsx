@@ -103,17 +103,17 @@ export function ProductCard({ product, index = 0 }: ProductCardProps) {
           ? "transform 100ms ease-out, box-shadow 250ms ease-out, border-color 250ms ease-out"
           : "transform 250ms ease-out, box-shadow 250ms ease-out, border-color 250ms ease-out",
       }}
-      className={`interactive-product-card group relative flex flex-col justify-between overflow-hidden rounded-2xl border bg-white dark:bg-card p-3.5 cursor-pointer ${
+      className={`interactive-product-card group relative flex flex-col justify-between overflow-hidden rounded-2xl border bg-card p-3.5 cursor-pointer ${
         isHovered
-          ? "border-[#2F7AD4] shadow-[0_16px_30px_-6px_rgba(21,96,189,0.18),0_8px_14px_-4px_rgba(16,42,67,0.06)]"
-          : "border-[#D6E2EE] dark:border-slate-800/80 shadow-xs"
+          ? "border-[#2F7AD4] dark:border-[#4B91E8] shadow-[0_16px_30px_-6px_rgba(21,96,189,0.18),0_8px_14px_-4px_rgba(16,42,67,0.06)]"
+          : "border-border shadow-xs"
       }`}
     >
       {/* Clickable Image Stage with Discount Badge & Animated Wishlist Button */}
       <Link
         to="/product/$slug"
         params={{ slug: safeSlug }}
-        className="relative block h-56 w-full overflow-hidden rounded-xl bg-[#F0F6FC] dark:bg-slate-900/80 cursor-pointer isolate"
+        className="relative block h-56 w-full overflow-hidden rounded-xl bg-section dark:bg-[#193B5B] cursor-pointer isolate"
       >
         <img
           src={
@@ -201,7 +201,7 @@ export function ProductCard({ product, index = 0 }: ProductCardProps) {
               transition: "transform 200ms ease-out, color 200ms ease-out",
             }}
             className={`interactive-product-title text-[15px] font-bold line-clamp-2 leading-snug min-h-[42px] flex items-start ${
-              isHovered ? "text-[#1560BD] dark:text-blue-400" : "text-[#102A43] dark:text-white"
+              isHovered ? "text-primary" : "text-foreground"
             }`}
             title={product.name}
           >
@@ -229,11 +229,11 @@ export function ProductCard({ product, index = 0 }: ProductCardProps) {
 
           {/* Price */}
           <div className="flex items-baseline gap-2 mt-1">
-            <span className="text-base font-extrabold text-[#102A43] dark:text-white tracking-tight">
+            <span className="text-base font-extrabold text-foreground tracking-tight">
               {inr(finalPrice)}
             </span>
             {product.price > finalPrice && (
-              <span className="text-xs font-semibold text-[#52667A]/70 line-through">
+              <span className="text-xs font-semibold text-muted-foreground line-through">
                 {inr(product.price)}
               </span>
             )}

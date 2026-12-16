@@ -3,7 +3,7 @@ import { Facebook, Instagram, Linkedin, Youtube } from "lucide-react";
 
 export function Footer() {
   return (
-    <footer className="bg-[#102A43] text-white border-t border-[#1D3E60]">
+    <footer className="bg-[#102A43] dark:bg-[#071525] text-[#F0F6FC] border-t border-[#1D3E60] dark:border-[#294660]">
       {/* Main Footer Links */}
       <div className="mx-auto max-w-[1400px] grid gap-8 px-6 py-12 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-5">
         {/* Col 1: Brand Info */}

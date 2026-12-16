@@ -200,7 +200,7 @@ function Shop() {
                 onClick={() => handleKeywordClick(kw)}
                 className={`px-3 py-1 rounded-full text-xs font-semibold backdrop-blur-md transition-all cursor-pointer ${
                   q.toLowerCase() === kw.toLowerCase()
-                    ? "bg-white text-blue-900 font-bold shadow-xs"
+                    ? "bg-white dark:bg-[#142F4A] text-blue-900 font-bold shadow-xs"
                     : "bg-white/15 text-white hover:bg-white/25 border border-white/10"
                 }`}
               >
@@ -337,7 +337,7 @@ function Shop() {
                 <div className="flex items-center gap-3">
                   <button
                     onClick={() => setMobileFiltersOpen(true)}
-                    className="flex lg:hidden items-center gap-1.5 rounded-xl border border-slate-200 bg-white px-3.5 py-2 text-xs font-bold text-[#102A43] shadow-2xs cursor-pointer"
+                    className="flex lg:hidden items-center gap-1.5 rounded-xl border border-slate-200 bg-white dark:bg-[#142F4A] px-3.5 py-2 text-xs font-bold text-[#102A43] dark:text-[#F0F6FC] shadow-2xs cursor-pointer"
                   >
                     <SlidersHorizontal className="h-3.5 w-3.5" /> Filters
                   </button>

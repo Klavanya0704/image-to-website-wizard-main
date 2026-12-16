@@ -433,7 +433,7 @@ function AnimatedTruckOrderButton({
         {/* State 3: Order Placed Success */}
         {buttonState === "placed" && (
           <div className="flex items-center justify-center gap-2 text-xs sm:text-sm font-black text-white animate-placed-text">
-            <span className="flex h-6 w-6 items-center justify-center rounded-full bg-white text-[#16A34A] text-xs font-black shadow">
+            <span className="flex h-6 w-6 items-center justify-center rounded-full bg-white dark:bg-[#142F4A] text-[#16A34A] text-xs font-black shadow">
               ✓
             </span>
             <span className="tracking-wide">Order Placed!</span>
@@ -1047,7 +1047,7 @@ function Checkout() {
                 <div className="flex items-center gap-3">
                   <span
                     className={`flex h-6 w-6 items-center justify-center rounded-full text-xs font-black ${
-                      activeStep === 1 ? "bg-white text-primary" : "bg-success text-white"
+                      activeStep === 1 ? "bg-white dark:bg-[#142F4A] text-primary" : "bg-success text-white"
                     }`}
                   >
                     {activeStep === 1 ? "1" : "✓"}
@@ -1134,7 +1134,7 @@ function Checkout() {
                   <span
                     className={`flex h-6 w-6 items-center justify-center rounded-full text-xs font-black ${
                       activeStep === 2
-                        ? "bg-white text-primary"
+                        ? "bg-white dark:bg-[#142F4A] text-primary"
                         : activeStep > 2
                           ? "bg-success text-white"
                           : "bg-muted text-muted-foreground"
@@ -1471,7 +1471,7 @@ function Checkout() {
                   <span
                     className={`flex h-6 w-6 items-center justify-center rounded-full text-xs font-black ${
                       activeStep === 3
-                        ? "bg-white text-primary"
+                        ? "bg-white dark:bg-[#142F4A] text-primary"
                         : activeStep > 3
                           ? "bg-success text-white"
                           : "bg-muted text-muted-foreground"
@@ -1606,7 +1606,7 @@ function Checkout() {
                 <div className="flex items-center gap-3">
                   <span
                     className={`flex h-6 w-6 items-center justify-center rounded-full text-xs font-black ${
-                      activeStep === 4 ? "bg-white text-primary" : "bg-muted text-muted-foreground"
+                      activeStep === 4 ? "bg-white dark:bg-[#142F4A] text-primary" : "bg-muted text-muted-foreground"
                     }`}
                   >
                     4
@@ -1917,7 +1917,7 @@ function Checkout() {
 
                         {recommendedSub === "qr" && (
                           <div className="p-4 rounded-xl bg-muted/20 border border-border text-center space-y-2">
-                            <div className="mx-auto flex h-28 w-28 items-center justify-center bg-white p-2 rounded-lg border border-border shadow-sm">
+                            <div className="mx-auto flex h-28 w-28 items-center justify-center bg-white dark:bg-[#142F4A] p-2 rounded-lg border border-border shadow-sm">
                               <QrCode className="h-24 w-24 text-slate-800" />
                             </div>
                             <p className="text-[11px] font-bold text-foreground">
